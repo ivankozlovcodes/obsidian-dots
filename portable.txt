@@ -1,0 +1,44 @@
+# Core Obsidian settings
+app.json
+appearance.json
+backlink.json
+canvas.json
+community-plugins.json
+core-plugins.json
+core-plugins-migration.json
+daily-notes.json
+global-search.json
+graph.json
+hotkeys.json
+note-composer.json
+switcher.json
+types.json
+
+# CSS snippets
+snippets/*.css
+
+# Installed plugins and themes (code and CSS are downloaded on apply from manifests)
+plugins/*/manifest.json
+themes/*/manifest.json
+
+# Portable plugin settings (machine/UI state and private overlays are excluded)
+plugins/advanced-canvas/data.json
+plugins/bases-toolbox/data.json
+plugins/better-inline-fields/data.json
+plugins/colored-text/data.json
+plugins/dataview/data.json
+plugins/document-comments/data.json
+plugins/drift/data.json
+plugins/editor-width-slider/data.json
+plugins/folder-links/data.json
+plugins/folders2graph/data.json
+plugins/force-read-mode/data.json
+plugins/homepage/data.json
+plugins/iconic/data.json
+plugins/nldates-redux/data.json
+plugins/obsidian-footnotes/data.json
+plugins/obsidian-graph-presets/data.json
+plugins/obsidian-tasks-plugin/data.json
+plugins/quickadd/data.json
+plugins/single-choice-property/data.json
+plugins/templater-obsidian/data.json

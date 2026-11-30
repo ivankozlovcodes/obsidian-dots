@@ -1,0 +1,9 @@
+.DS_Store
+*.tmp
+*.swp
+*~
+__pycache__/
+obsidian/plugins/*/main.js
+obsidian/plugins/*/styles.css
+obsidian/plugins/*/data.json.backup*
+obsidian/themes/*/theme.css
