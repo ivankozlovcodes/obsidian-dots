@@ -1,0 +1,216 @@
+{
+  "biggerIcons": "mobile",
+  "clickableIcons": "desktop",
+  "showAllFileIcons": true,
+  "showAllFolderIcons": true,
+  "minimalFolderIcons": false,
+  "showMarkdownTabIcons": true,
+  "showTitleIcons": true,
+  "showTagPillIcons": true,
+  "showMenuActions": true,
+  "showSuggestionIcons": false,
+  "showQuickSwitcherIcons": true,
+  "showMoveFileIcons": true,
+  "showItemName": "desktop",
+  "useSearchKeywords": "on",
+  "maxSearchResults": 100,
+  "colorPicker1": "list",
+  "colorPicker2": "rgb",
+  "uncolorHover": false,
+  "uncolorDrag": false,
+  "uncolorSelect": false,
+  "uncolorQuick": false,
+  "maxBackups": 2,
+  "dialogState": {
+    "iconMode": true,
+    "emojiMode": true,
+    "rulePage": "file"
+  },
+  "appIcons": {},
+  "tabIcons": {
+    "bookmarks": {
+      "color": "orange"
+    }
+  },
+  "fileIcons": {
+    "HOME.md": {
+      "icon": "lucide-home",
+      "color": "cyan"
+    },
+    "README.md": {
+      "icon": "lucide-bot",
+      "color": "pink"
+    },
+    "SCRATCHPAD.md": {
+      "icon": "lucide-pencil",
+      "color": "orange"
+    },
+    "TASKS.md": {
+      "icon": "lucide-circle-check",
+      "color": "cyan"
+    },
+    "_": {
+      "icon": "lucide-wrench"
+    },
+    "archive": {
+      "icon": "lucide-archive",
+      "color": "#151619"
+    },
+    "inbox": {
+      "icon": "lucide-mail-open",
+      "color": "yellow"
+    },
+    "projects": {
+      "icon": "lucide-briefcase",
+      "color": "red"
+    },
+    "skills": {
+      "icon": "lucide-book-a",
+      "color": "pink"
+    },
+    "wiki": {
+      "icon": "🌎",
+      "color": "pink"
+    }
+  },
+  "bookmarkIcons": {},
+  "tagIcons": {},
+  "propertyIcons": {
+    "status": {
+      "icon": "lucide-info",
+      "color": "red"
+    }
+  },
+  "ribbonIcons": {},
+  "fileRules": [
+    {
+      "id": "2KxOQ",
+      "name": "SKILL.md",
+      "match": "all",
+      "conditions": [
+        {
+          "source": "name",
+          "operator": "is",
+          "value": "SKILL"
+        },
+        {
+          "source": "extension",
+          "operator": "is",
+          "value": "md"
+        }
+      ],
+      "enabled": true,
+      "icon": "lucide-square-pilcrow",
+      "color": "pink"
+    },
+    {
+      "id": "scryTask",
+      "name": "Task (T)",
+      "match": "all",
+      "conditions": [
+        {
+          "source": "name",
+          "operator": "startsWith",
+          "value": "(T) "
+        },
+        {
+          "source": "extension",
+          "operator": "is",
+          "value": "md"
+        }
+      ],
+      "enabled": true,
+      "icon": "lucide-circle-check-big",
+      "color": "green"
+    },
+    {
+      "id": "scryIssue",
+      "name": "Issue (F)",
+      "match": "all",
+      "conditions": [
+        {
+          "source": "name",
+          "operator": "startsWith",
+          "value": "(F) "
+        },
+        {
+          "source": "extension",
+          "operator": "is",
+          "value": "md"
+        }
+      ],
+      "enabled": true,
+      "icon": "lucide-bug",
+      "color": "red"
+    },
+    {
+      "id": "scryDaily",
+      "name": "Daily Note",
+      "match": "all",
+      "conditions": [
+        {
+          "source": "tree",
+          "operator": "startsWith",
+          "value": "inbox/2026/"
+        },
+        {
+          "source": "extension",
+          "operator": "is",
+          "value": "md"
+        }
+      ],
+      "enabled": true,
+      "icon": "lucide-calendar-days",
+      "color": "yellow"
+    },
+    {
+      "id": "scryBase",
+      "name": "Base",
+      "match": "all",
+      "conditions": [
+        {
+          "source": "extension",
+          "operator": "is",
+          "value": "base"
+        }
+      ],
+      "enabled": true,
+      "icon": "lucide-database",
+      "color": "purple"
+    },
+    {
+      "id": "scryCanvas",
+      "name": "Canvas",
+      "match": "all",
+      "conditions": [
+        {
+          "source": "extension",
+          "operator": "is",
+          "value": "canvas"
+        }
+      ],
+      "enabled": true,
+      "icon": "lucide-layout-dashboard",
+      "color": "cyan"
+    },
+    {
+      "id": "X36E0",
+      "name": "Default md",
+      "match": "all",
+      "conditions": [
+        {
+          "source": "extension",
+          "operator": "is",
+          "value": "md"
+        },
+        {
+          "source": "icon",
+          "operator": "!hasValue"
+        }
+      ],
+      "enabled": true,
+      "icon": "lucide-notebook-text"
+    }
+  ],
+  "folderRules": []
+}

@@ -1,0 +1,24 @@
+{
+  "alwaysUpdateLinks": true,
+  "promptDelete": false,
+  "showInlineTitle": true,
+  "showLineNumber": true,
+  "vimMode": true,
+  "pdfExportSettings": {
+    "includeName": true,
+    "pageSize": "Letter",
+    "landscape": false,
+    "margin": "0",
+    "downscalePercent": 100
+  },
+  "newFileLocation": "folder",
+  "newFileFolderPath": "inbox",
+  "attachmentFolderPath": "_/resources",
+  "readableLineLength": true,
+  "rightToLeft": false,
+  "openBehavior": "daily",
+  "tabSize": 4,
+  "trashOption": "local",
+  "newLinkFormat": "absolute",
+  "showUnsupportedFiles": true
+}

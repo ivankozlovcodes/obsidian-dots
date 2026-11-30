@@ -1,0 +1,44 @@
+/* Subtle, Minimal-compatible accents: headings, links, and inline code (Live Preview & Reading mode) */
+body {
+  /* Headings */
+  --h1-color: var(--text-accent);
+  --h2-color: var(--color-orange);
+  --h3-color: var(--color-cyan);
+
+  --h1-size: 1.55em;
+  --h2-size: 1.3em;
+  --h3-size: 1.12em;
+
+  /* Internal wikilinks (purple) */
+  --link-color: var(--color-purple);
+  --link-color-hover: color-mix(in srgb, var(--color-purple) 80%, var(--text-normal));
+  --link-unresolved-color: color-mix(in srgb, var(--color-purple) 55%, var(--text-muted));
+
+  /* HTTP / external links (blue) */
+  --link-external-color: var(--color-blue);
+  --link-external-color-hover: color-mix(in srgb, var(--color-blue) 80%, var(--text-normal));
+}
+
+/* HTTP / external links (blue) */
+a.external-link:not(.linkified),
+.markdown-source-view.mod-cm6 .cm-url:not(.cm-formatting):not(.linkified) {
+  color: var(--color-blue);
+}
+
+/* Linkify plugin links (muted off-blue / steel blue) */
+a.linkified,
+.markdown-source-view.mod-cm6 .cm-link.linkified {
+  color: color-mix(in srgb, var(--color-blue) 58%, var(--text-muted));
+}
+
+a.linkified:hover,
+.markdown-source-view.mod-cm6 .cm-link.linkified:hover {
+  color: color-mix(in srgb, var(--color-blue) 78%, var(--text-normal));
+}
+
+/* Inline code (green, leaving fenced code block syntax highlighting untouched) */
+.markdown-rendered :not(pre) > code,
+.markdown-source-view.mod-cm6 .cm-inline-code:not(.cm-formatting) {
+  color: var(--color-green);
+  background-color: color-mix(in srgb, var(--color-green) 10%, var(--background-secondary));
+}

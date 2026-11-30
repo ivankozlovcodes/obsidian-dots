@@ -1,0 +1,9 @@
+{
+	"id": "inline-vars",
+	"name": "Inline Vars",
+	"version": "0.1.0",
+	"minAppVersion": "1.5.0",
+	"description": "Inline text inputs that live-substitute $var placeholders inside fenced code blocks without modifying raw Markdown.",
+	"author": "ivankozlov",
+	"isDesktopOnly": false
+}

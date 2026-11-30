@@ -1,0 +1,15 @@
+/* Cap height of embedded Bases, Kanban Bases, and Markdown notes via alias tokens.
+   Usage: ![[_/bases/Tasks.base#In Flight|Tasks h400]]
+   Supported presets: h200, h300, h400, h500, h600 */
+
+.internal-embed[alt~="h200"] { max-height: 200px; overflow-y: auto; }
+.internal-embed[alt~="h300"] { max-height: 300px; overflow-y: auto; }
+.internal-embed[alt~="h400"] { max-height: 400px; overflow-y: auto; }
+.internal-embed[alt~="h500"] { max-height: 500px; overflow-y: auto; }
+.internal-embed[alt~="h600"] { max-height: 600px; overflow-y: auto; }
+
+.internal-embed[alt~="h200"] .bases-view { max-height: 200px; overflow-y: auto; }
+.internal-embed[alt~="h300"] .bases-view { max-height: 300px; overflow-y: auto; }
+.internal-embed[alt~="h400"] .bases-view { max-height: 400px; overflow-y: auto; }
+.internal-embed[alt~="h500"] .bases-view { max-height: 500px; overflow-y: auto; }
+.internal-embed[alt~="h600"] .bases-view { max-height: 600px; overflow-y: auto; }

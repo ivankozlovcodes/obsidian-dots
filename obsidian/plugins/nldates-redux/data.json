@@ -1,0 +1,14 @@
+{
+  "autosuggestToggleLink": true,
+  "autocompleteTriggerPhrase": "@",
+  "isAutosuggestEnabled": true,
+  "appendTimeToDateWhenRelated": true,
+  "format": "YYYY-MM-DD",
+  "defaultAlias": "",
+  "timeFormat": "HH:mm",
+  "separator": " ",
+  "weekStart": "monday",
+  "modalToggleTime": false,
+  "modalToggleLink": false,
+  "modalMomentFormat": "YYYY-MM-DD HH:mm"
+}

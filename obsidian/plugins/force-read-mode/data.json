@@ -1,0 +1,6 @@
+{
+  "targetFolderPaths": [
+    "HOME.md",
+    "projects/**/*.md"
+  ]
+}
