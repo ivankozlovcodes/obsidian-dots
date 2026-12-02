@@ -13,12 +13,20 @@
       "1782771554590": {
         "applied": 1795475401254,
         "target": "local"
+      },
+      "1795251339458": {
+        "applied": 1795301061365,
+        "target": "global"
+      },
+      "1795252563638": {
+        "applied": 1795307587230,
+        "target": "local"
       }
     }
   },
   "preferences": {
-    "enablePresetCommands": false,
-    "presetsFolder": "_/graph_presets",
+    "enablePresetCommands": true,
+    "presetsFolder": "_/graph-presets",
     "sortBy": "presetNameAsc",
     "markdownPresets": {
       "inlineSearchQuery": false,
@@ -26,7 +34,7 @@
     },
     "restoreZoom": true,
     "restoreCollapsedState": false,
-    "globalFilter": "-path:audit",
-    "autoApplyPreset": true
+    "globalFilter": "",
+    "autoApplyPreset": false
   }
 }

@@ -8,114 +8,86 @@
   "collapse-color-groups": false,
   "colorGroups": [
     {
-      "query": "tag:#anno-hominis  OR file:human OR path:human",
+      "query": "path:\"1 Areas/DEN\"  ",
       "color": {
         "a": 1,
-        "rgb": 2588065
+        "rgb": 11621088
+      }
+    },
+    {
+      "query": "path:\"0 Inbox\"",
+      "color": {
+        "a": 1,
+        "rgb": 15113984
+      }
+    },
+    {
+      "query": "path:\"2 Projects\"",
+      "color": {
+        "a": 1,
+        "rgb": 15787074
+      }
+    },
+    {
+      "query": "path:\"1 Areas\"",
+      "color": {
+        "a": 1,
+        "rgb": 13400487
+      }
+    },
+    {
+      "query": "path:\"3 Resources\"",
+      "color": {
+        "a": 1,
+        "rgb": 40563
+      }
+    },
+    {
+      "query": "path:\"8 Journal\"",
+      "color": {
+        "a": 1,
+        "rgb": 10133670
+      }
+    },
+    {
+      "query": "path:\"9 Archives\"",
+      "color": {
+        "a": 1,
+        "rgb": 5263440
+      }
+    },
+    {
+      "query": "path:/^(pi|claude)\\//",
+      "color": {
+        "a": 1,
+        "rgb": 54984
+      }
+    },
+    {
+      "query": "file\"AI at home\" OR tag:#ai OR [\"area\":AI at home]",
+      "color": {
+        "a": 1,
+        "rgb": 14701233
       }
     },
     {
       "query": "path:wiki/",
       "color": {
         "a": 1,
-        "rgb": 5431473
-      }
-    },
-    {
-      "query": "[\"type\":project]",
-      "color": {
-        "a": 1,
-        "rgb": 15954476
-      }
-    },
-    {
-      "query": "path:projects -[\"type\":projects]",
-      "color": {
-        "a": 1,
-        "rgb": 16291358
-      }
-    },
-    {
-      "query": "path:tasks",
-      "color": {
-        "a": 1,
-        "rgb": 16335172
-      }
-    },
-    {
-      "query": "path:issues",
-      "color": {
-        "a": 1,
-        "rgb": 16369488
-      }
-    },
-    {
-      "query": "path:context/people",
-      "color": {
-        "a": 1,
-        "rgb": 5083278
-      }
-    },
-    {
-      "query": "path:tmp",
-      "color": {
-        "a": 1,
-        "rgb": 5731728
-      }
-    },
-    {
-      "query": "path:skills",
-      "color": {
-        "a": 1,
-        "rgb": 10616586
-      }
-    },
-    {
-      "query": "path:inbox",
-      "color": {
-        "a": 1,
-        "rgb": 14614282
-      }
-    },
-    {
-      "query": "path:archive/tasks",
-      "color": {
-        "a": 1,
-        "rgb": 9119527
-      }
-    },
-    {
-      "query": "path:archive/issues",
-      "color": {
-        "a": 1,
-        "rgb": 6770978
-      }
-    },
-    {
-      "query": "path:archive",
-      "color": {
-        "a": 1,
-        "rgb": 3158064
-      }
-    },
-    {
-      "query": "path:archive/projects",
-      "color": {
-        "a": 1,
-        "rgb": 9388569
+        "rgb": 13998746
       }
     }
   ],
   "collapse-display": true,
   "showArrow": false,
-  "textFadeMultiplier": -1.9,
-  "nodeSizeMultiplier": 2.2,
-  "lineSizeMultiplier": 0.7,
+  "textFadeMultiplier": 0,
+  "nodeSizeMultiplier": 1,
+  "lineSizeMultiplier": 1,
   "collapse-forces": false,
-  "centerStrength": 0.3,
-  "repelStrength": 20,
-  "linkStrength": 0.652591599642538,
-  "linkDistance": 454,
-  "scale": 0.03549746972774344,
-  "close": true
+  "centerStrength": 0.27520141481627,
+  "repelStrength": 14.0547775947282,
+  "linkStrength": 0.96816663391629,
+  "linkDistance": 250,
+  "scale": 0.0435864656944622,
+  "close": false
 }

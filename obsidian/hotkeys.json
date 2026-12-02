@@ -1,17 +1,35 @@
 {
-  "command-palette:open": [
+  "app:toggle-left-sidebar": [
+    {
+      "modifiers": [
+        "Mod"
+      ],
+      "key": "B"
+    }
+  ],
+  "app:toggle-right-sidebar": [
     {
       "modifiers": [
         "Mod",
         "Shift"
       ],
-      "key": "P"
+      "key": "B"
     }
   ],
-  "switcher:open": [
+  "bookmarks:bookmark-current-view": [
     {
       "modifiers": [
-        "Mod"
+        "Mod",
+        "Shift"
+      ],
+      "key": "K"
+    }
+  ],
+  "command-palette:open": [
+    {
+      "modifiers": [
+        "Mod",
+        "Shift"
       ],
       "key": "P"
     }
@@ -25,6 +43,15 @@
       "key": "D"
     }
   ],
+  "daily-notes:goto-next": [
+    {
+      "modifiers": [
+        "Mod",
+        "Shift"
+      ],
+      "key": "ArrowRight"
+    }
+  ],
   "daily-notes:goto-prev": [
     {
       "modifiers": [
@@ -34,13 +61,31 @@
       "key": "ArrowLeft"
     }
   ],
-  "properties:open-local": [
+  "document-comments:add-comment": [
     {
       "modifiers": [
         "Alt",
-        "Shift"
+        "Meta"
       ],
-      "key": "P"
+      "key": "M"
+    }
+  ],
+  "document-comments:open-comments-sidebar": [
+    {
+      "modifiers": [
+        "Alt",
+        "Mod"
+      ],
+      "key": "\\"
+    }
+  ],
+  "editor:toggle-bold": [
+    {
+      "modifiers": [
+        "Alt",
+        "Mod"
+      ],
+      "key": "B"
     }
   ],
   "editor:toggle-bullet-list": [
@@ -52,101 +97,21 @@
       "key": "L"
     }
   ],
-  "obsidian-tasks-plugin:edit-task": [
-    {
-      "modifiers": [
-        "Mod",
-        "Shift"
-      ],
-      "key": "R"
-    }
-  ],
-  "app:toggle-left-sidebar": [
+  "editor:toggle-highlight-yellow": [
     {
       "modifiers": [
         "Mod"
       ],
-      "key": "B"
+      "key": "H"
     }
   ],
-  "editor:toggle-bold": [
-    {
-      "modifiers": [
-        "Alt",
-        "Shift"
-      ],
-      "key": "B"
-    }
-  ],
-  "workspace:split-vertical": [
-    {
-      "modifiers": [
-        "Mod"
-      ],
-      "key": "\\"
-    }
-  ],
-  "app:toggle-right-sidebar": [
+  "file-explorer:move-file": [
     {
       "modifiers": [
         "Mod",
         "Shift"
       ],
-      "key": "B"
-    }
-  ],
-  "templater-obsidian:insert-templater": [
-    {
-      "modifiers": [
-        "Alt",
-        "Shift"
-      ],
-      "key": "E"
-    }
-  ],
-  "daily-notes:goto-next": [
-    {
-      "modifiers": [
-        "Mod",
-        "Shift"
-      ],
-      "key": "ArrowRight"
-    }
-  ],
-  "obsidian-tasks-plugin:toggle-done": [
-    {
-      "modifiers": [
-        "Mod",
-        "Shift"
-      ],
-      "key": "A"
-    }
-  ],
-  "editor:cycle-list-checklist": [
-    {
-      "modifiers": [
-        "Mod",
-        "Shift"
-      ],
-      "key": "C"
-    }
-  ],
-  "workspace:copy-path": [
-    {
-      "modifiers": [
-        "Ctrl",
-        "Shift"
-      ],
-      "key": "C"
-    }
-  ],
-  "app:delete-file": [
-    {
-      "modifiers": [
-        "Ctrl",
-        "Shift"
-      ],
-      "key": "D"
+      "key": "M"
     }
   ],
   "file-explorer:reveal-active-file": [
@@ -158,39 +123,14 @@
       "key": "E"
     }
   ],
-  "workspace:move-to-new-window": [
+  "folders2graph:toggle-heading-nodes": [],
+  "homepage:open-homepage": [
     {
       "modifiers": [
         "Mod",
         "Shift"
       ],
-      "key": "\\"
-    }
-  ],
-  "comments:add": [
-    {
-      "modifiers": [
-        "Alt",
-        "Mod"
-      ],
-      "key": "M"
-    }
-  ],
-  "side-comments:add-highlight": [
-    {
-      "modifiers": [
-        "Alt",
-        "Mod"
-      ],
-      "key": "M"
-    }
-  ],
-  "file-explorer:move-file": [
-    {
-      "modifiers": [
-        "Mod"
-      ],
-      "key": "M"
+      "key": "H"
     }
   ],
   "note-composer:split-file": [
@@ -200,22 +140,6 @@
         "Shift"
       ],
       "key": "X"
-    }
-  ],
-  "editor:toggle-highlight-yellow": [
-    {
-      "modifiers": [
-        "Mod"
-      ],
-      "key": "H"
-    }
-  ],
-  "obsidian-footnotes:insert-named-footnote": [
-    {
-      "modifiers": [
-        "Alt"
-      ],
-      "key": "-"
     }
   ],
   "obsidian-footnotes:insert-autonumbered-footnote": [
@@ -234,6 +158,14 @@
       "key": "="
     }
   ],
+  "obsidian-footnotes:insert-named-footnote": [
+    {
+      "modifiers": [
+        "Alt"
+      ],
+      "key": "-"
+    }
+  ],
   "obsidian-footnotes:paste-inline-footnote": [
     {
       "modifiers": [
@@ -243,22 +175,31 @@
       "key": "="
     }
   ],
-  "document-comments:add-comment": [
+  "obsidian-tasks-plugin:edit-task": [
     {
       "modifiers": [
-        "Alt",
-        "Mod"
+        "Mod",
+        "Shift"
       ],
-      "key": "M"
+      "key": "R"
     }
   ],
-  "document-comments:open-comments-sidebar": [
+  "obsidian-tasks-plugin:toggle-done": [
+    {
+      "modifiers": [
+        "Mod",
+        "Shift"
+      ],
+      "key": "A"
+    }
+  ],
+  "properties:open-local": [
     {
       "modifiers": [
         "Alt",
-        "Mod"
+        "Shift"
       ],
-      "key": "\\"
+      "key": "P"
     }
   ],
   "qmd-search:search": [
@@ -267,15 +208,6 @@
         "Alt"
       ],
       "key": "F"
-    }
-  ],
-  "bookmarks:bookmark-current-view": [
-    {
-      "modifiers": [
-        "Mod",
-        "Shift"
-      ],
-      "key": "K"
     }
   ],
   "quickadd:choice:73fd4e76-b9db-4494-999a-b6e716230696": [
@@ -287,14 +219,47 @@
       "key": "S"
     }
   ],
-  "homepage:open-homepage": [
+  "switcher:open": [
+    {
+      "modifiers": [
+        "Mod"
+      ],
+      "key": "P"
+    }
+  ],
+  "templater-obsidian:insert-templater": [
+    {
+      "modifiers": [
+        "Alt",
+        "Shift"
+      ],
+      "key": "E"
+    }
+  ],
+  "workspace:copy-path": [
     {
       "modifiers": [
         "Mod",
         "Shift"
       ],
-      "key": "H"
+      "key": "C"
     }
   ],
-  "folders2graph:toggle-heading-nodes": []
+  "workspace:move-to-new-window": [
+    {
+      "modifiers": [
+        "Mod",
+        "Shift"
+      ],
+      "key": "\\"
+    }
+  ],
+  "workspace:split-vertical": [
+    {
+      "modifiers": [
+        "Mod"
+      ],
+      "key": "\\"
+    }
+  ]
 }

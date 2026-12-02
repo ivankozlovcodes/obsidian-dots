@@ -1,0 +1,10 @@
+{
+  "id": "qmd-semantic-search",
+  "name": "QMD Semantic Search",
+  "version": "0.1.8",
+  "minAppVersion": "1.1.0",
+  "description": "Search your vault locally with QMD semantic and keyword search.",
+  "author": "winboost",
+  "authorUrl": "https://github.com/winboost",
+  "isDesktopOnly": true
+}
