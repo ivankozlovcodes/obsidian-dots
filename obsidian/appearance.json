@@ -10,7 +10,8 @@
     "embed-height",
     "wide-embeds",
     "heading-colors",
-    "breadcrumbs"
+    "breadcrumbs",
+    "better-backlinks-align"
   ],
   "baseFontSize": 15,
   "showViewHeader": true,

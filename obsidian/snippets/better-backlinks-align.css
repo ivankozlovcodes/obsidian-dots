@@ -1,0 +1,15 @@
+/* Align Better Backlinks cards with the note's text column.
+   The plugin measures the column in JS, which misfires with Minimal +
+   editor-width-slider and shifts the cards right. Use the line width instead. */
+.better-backlinks-panel {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+.better-backlinks-panel > * {
+  max-width: min(var(--file-line-width), 100%);
+  margin-left: auto !important;
+  margin-right: auto !important;
+  box-sizing: border-box;
+  padding-left: var(--size-4-4, 16px);
+  padding-right: var(--size-4-4, 16px);
+}
