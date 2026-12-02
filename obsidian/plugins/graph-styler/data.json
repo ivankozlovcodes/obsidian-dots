@@ -1,0 +1,10 @@
+{
+  "custom": [],
+  "graph3dLook": "deep-space",
+  "graph3dLayout": "force",
+  "resumeSnippet": null,
+  "experimental3d": false,
+  "rotate3d": true,
+  "rotate3dSpeed": 0.16,
+  "keepColorGroups": false
+}

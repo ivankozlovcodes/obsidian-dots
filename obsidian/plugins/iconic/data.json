@@ -67,10 +67,6 @@
     "skills": {
       "icon": "lucide-book-a",
       "color": "pink"
-    },
-    "wiki": {
-      "icon": "🌎",
-      "color": "pink"
     }
   },
   "bookmarkIcons": {},

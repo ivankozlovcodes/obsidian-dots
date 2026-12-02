@@ -12,6 +12,7 @@ graph.json
 hotkeys.json
 note-composer.json
 switcher.json
+templates.json
 types.json
 
 # CSS snippets
@@ -26,18 +27,25 @@ plugins/advanced-canvas/data.json
 plugins/bases-toolbox/data.json
 plugins/better-inline-fields/data.json
 plugins/colored-text/data.json
+plugins/custom-folder-links/data.json
 plugins/dataview/data.json
 plugins/document-comments/data.json
 plugins/drift/data.json
+plugins/easy-copy/data.json
 plugins/editor-width-slider/data.json
+plugins/extended-graph/data.json
 plugins/folder-links/data.json
 plugins/folders2graph/data.json
 plugins/force-read-mode/data.json
+plugins/graph-styler/data.json
 plugins/homepage/data.json
 plugins/iconic/data.json
 plugins/nldates-redux/data.json
 plugins/obsidian-footnotes/data.json
 plugins/obsidian-graph-presets/data.json
+plugins/obsidian-meta-bind-plugin/data.json
+plugins/obsidian-minimal-settings/data.json
+plugins/obsidian-style-settings/data.json
 plugins/obsidian-tasks-plugin/data.json
 plugins/quickadd/data.json
 plugins/single-choice-property/data.json

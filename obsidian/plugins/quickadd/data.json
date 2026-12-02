@@ -65,6 +65,46 @@
         "afterCapture": "none"
       },
       "icon": "pencil"
+    },
+    {
+      "id": "21f3292d-58f3-4047-842c-5f88e597eecd",
+      "name": "QuickCapture",
+      "type": "Capture",
+      "command": false,
+      "appendLink": false,
+      "captureTo": "0 Inbox/QuickNote - {{DATE:YYYY-MM-DD_HH-mm-ss}}",
+      "captureToActiveFile": false,
+      "activeFileWritePosition": "cursor",
+      "createFileIfItDoesntExist": {
+        "enabled": true,
+        "createWithTemplate": false,
+        "template": ""
+      },
+      "format": {
+        "enabled": false,
+        "format": ""
+      },
+      "insertAfter": {
+        "enabled": false,
+        "after": "",
+        "insertAtEnd": false,
+        "considerSubsections": false,
+        "createIfNotFound": false,
+        "createIfNotFoundLocation": "top"
+      },
+      "newLineCapture": {
+        "enabled": false,
+        "direction": "below"
+      },
+      "prepend": false,
+      "task": false,
+      "openFile": true,
+      "fileOpening": {
+        "location": "tab",
+        "direction": "vertical",
+        "mode": "default",
+        "focus": true
+      }
     }
   ],
   "inputPrompt": "single-line",

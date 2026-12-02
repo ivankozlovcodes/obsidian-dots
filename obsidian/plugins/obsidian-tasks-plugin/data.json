@@ -8,10 +8,10 @@
   "setDoneDate": true,
   "setCancelledDate": true,
   "autoSuggestInEditor": true,
-  "autoSuggestMinMatch": 1,
-  "autoSuggestMaxItems": 6,
+  "autoSuggestMinMatch": 0,
+  "autoSuggestMaxItems": 20,
   "provideAccessKeys": true,
-  "useFilenameAsScheduledDate": false,
+  "useFilenameAsScheduledDate": true,
   "filenameAsScheduledDateFormat": "",
   "filenameAsDateFolders": [],
   "recurrenceOnNextLine": false,
@@ -73,5 +73,40 @@
       "tasks.Query": "info",
       "tasks.Task": "info"
     }
+  },
+  "presets": {
+    "this_file": "path includes {{query.file.path}}",
+    "this_folder": "folder includes {{query.file.folder}}",
+    "this_folder_only": "filter by function task.file.folder === query.file.folder",
+    "this_root": "root includes {{query.file.root}}",
+    "hide_date_fields": "# Hide any values for all date fields\nhide due date\nhide scheduled date\nhide start date\nhide created date\nhide done date\nhide cancelled date",
+    "hide_non_date_fields": "# Hide all the non-date fields, but not tags\nhide id\nhide depends on\nhide recurrence rule\nhide on completion\nhide priority",
+    "hide_query_elements": "# Hide toolbar, postpone, edit, backlinks and task count\nhide toolbar\nhide postpone button\nhide edit button\nhide backlinks\nhide task count",
+    "hide_everything": "# Hide everything except description and any tags\npreset hide_date_fields\npreset hide_non_date_fields\npreset hide_query_elements"
+  },
+  "postpone": {
+    "dateField": "due-scheduled-start"
+  },
+  "searchResults": {
+    "taskCountLocation": "bottom"
+  },
+  "quickSearch": {
+    "fuzzyMatching": true
+  },
+  "isShownInEditModal": {
+    "priority": true,
+    "recurrence": true,
+    "due": true,
+    "scheduled": true,
+    "start": true,
+    "before_this": true,
+    "after_this": true,
+    "status": true,
+    "created": true,
+    "done": true,
+    "cancelled": true
+  },
+  "dismissedNotices": {
+    "live-preview-callout-warning": false
   }
 }

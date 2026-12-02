@@ -1,10 +1,10 @@
 {
   "showFolderNodes": true,
   "hideRootNode": true,
-  "nodeColor": "#5c8af5",
-  "showHeadingNodes": true,
+  "nodeColor": "#eebaba",
+  "showHeadingNodes": false,
   "headingNodeColor": "#f5a55c",
-  "headingLinkAnchorMode": "heading-heading",
+  "headingLinkAnchorMode": "file-file",
   "hiddenNodes": {},
   "weightNodesBySubtree": false,
   "folderFilterMode": "exclude",
