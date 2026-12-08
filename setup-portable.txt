@@ -27,7 +27,7 @@ bases/Weekly.base
 bases/Wiki.base
 
 # Graph presets
-graph_presets/*.md
+graph-presets/*.md
 
 # Command scripts for QuickAdd (they use the helpers of the widgets plugin)
 scripts/*.js

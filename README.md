@@ -23,7 +23,7 @@ Version-controlled Obsidian vault configuration (`.obsidian/`), setup folder (`_
 
 ## What travels, what is per vault, and what never travels
 
-- **Travels both ways (portable)**: `obsidian/` settings and community plugin/theme manifests, `ik-widgets/` (one-way repo -> vault on `apply.sh`), `_/bases/*.base` and `HOME-Blocks.md`, `_/graph_presets/*.md`, `_/tasks/queries.md`, portable `_/templates/`, and `_/Vault health.md`.
+- **Travels both ways (portable)**: `obsidian/` settings and community plugin/theme manifests, `ik-widgets/` (one-way repo -> vault on `apply.sh`), `_/bases/*.base` and `HOME-Blocks.md`, `_/graph-presets/*.md`, `_/tasks/queries.md`, portable `_/templates/`, and `_/Vault health.md`.
 - **Work-only overlay (private branch only)**: work-only manifests, work-only plugin settings, work-only bases/templates/scripts, `overlay/` file replacements, and `ik-widgets/extensions/` work extensions.
 - **Widget settings**: shared defaults travel in `ik-widgets/defaults.json`. Each vault's `.obsidian/plugins/ik-widgets/data.json` keeps only the values that differ (owner, scratchpad, archive and skip folders, agent sessions, and any field changed in **Settings -> ik/widgets**), and `apply.sh` never overwrites it. A blank field uses the default.
 - **Legacy settings notes (`_/settings/**`)**: no longer shipped or pulled. A vault that still has them keeps them; `apply.sh` never overwrites or prunes them.
