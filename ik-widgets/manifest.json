@@ -1,0 +1,9 @@
+{
+  "id": "ik-widgets",
+  "name": "ik/widgets",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "Vault settings and portable widgets for tasks, projects, and meeting prep.",
+  "author": "Ivan Kozlov",
+  "isDesktopOnly": true
+}
