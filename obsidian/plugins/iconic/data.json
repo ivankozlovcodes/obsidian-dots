@@ -77,12 +77,12 @@
       "icon": "lucide-pencil",
       "color": "orange"
     },
-    "TASKS.md": {
-      "icon": "lucide-circle-check",
-      "color": "cyan"
-    },
     "_": {
       "icon": "lucide-wrench"
+    },
+    "_/Vault health.md": {
+      "icon": "lucide-cross",
+      "color": "red"
     },
     "projects": {
       "icon": "lucide-briefcase",

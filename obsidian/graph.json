@@ -11,63 +11,7 @@
       "query": "path:\"1 Areas/DEN\"  ",
       "color": {
         "a": 1,
-        "rgb": 11621088
-      }
-    },
-    {
-      "query": "path:\"0 Inbox\"",
-      "color": {
-        "a": 1,
-        "rgb": 15113984
-      }
-    },
-    {
-      "query": "path:\"2 Projects\"",
-      "color": {
-        "a": 1,
-        "rgb": 15787074
-      }
-    },
-    {
-      "query": "path:\"1 Areas\"",
-      "color": {
-        "a": 1,
-        "rgb": 13400487
-      }
-    },
-    {
-      "query": "path:\"3 Resources\"",
-      "color": {
-        "a": 1,
-        "rgb": 40563
-      }
-    },
-    {
-      "query": "path:\"8 Journal\"",
-      "color": {
-        "a": 1,
-        "rgb": 10133670
-      }
-    },
-    {
-      "query": "path:\"9 Archives\"",
-      "color": {
-        "a": 1,
-        "rgb": 5263440
-      }
-    },
-    {
-      "query": "path:/^(pi|claude)\\//",
-      "color": {
-        "a": 1,
-        "rgb": 54984
-      }
-    },
-    {
-      "query": "file\"AI at home\" OR tag:#ai OR [\"area\":AI at home]",
-      "color": {
-        "a": 1,
-        "rgb": 14701233
+        "rgb": 16777215
       }
     },
     {
@@ -88,6 +32,6 @@
   "repelStrength": 20,
   "linkStrength": 0.744487996080353,
   "linkDistance": 454,
-  "scale": 0.05197838776903087,
-  "close": true
+  "scale": 0.026697791987077456,
+  "close": false
 }
