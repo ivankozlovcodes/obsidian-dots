@@ -15,6 +15,13 @@
       }
     },
     {
+      "query": "path:wiki/people  ",
+      "color": {
+        "a": 1,
+        "rgb": 5083278
+      }
+    },
+    {
       "query": "path:wiki/",
       "color": {
         "a": 1,
@@ -36,42 +43,28 @@
       }
     },
     {
-      "query": "path:tasks",
+      "query": "path:81-issues  ",
       "color": {
         "a": 1,
-        "rgb": 16335172
+        "rgb": 16711693
       }
     },
     {
-      "query": "path:issues",
+      "query": "path:80-ai  ",
       "color": {
         "a": 1,
-        "rgb": 16369488
+        "rgb": 12019144
       }
     },
     {
-      "query": "path:context/people",
-      "color": {
-        "a": 1,
-        "rgb": 5083278
-      }
-    },
-    {
-      "query": "path:tmp",
-      "color": {
-        "a": 1,
-        "rgb": 5731728
-      }
-    },
-    {
-      "query": "path:skills",
+      "query": "path:82-skills  ",
       "color": {
         "a": 1,
         "rgb": 10616586
       }
     },
     {
-      "query": "path:inbox",
+      "query": "path:00-inbox  ",
       "color": {
         "a": 1,
         "rgb": 14614282
@@ -92,17 +85,17 @@
       }
     },
     {
-      "query": "path:archive",
-      "color": {
-        "a": 1,
-        "rgb": 3158064
-      }
-    },
-    {
       "query": "path:archive/projects",
       "color": {
         "a": 1,
         "rgb": 9388569
+      }
+    },
+    {
+      "query": "path:90-archives  ",
+      "color": {
+        "a": 1,
+        "rgb": 3158064
       }
     }
   ],
@@ -116,6 +109,6 @@
   "repelStrength": 20,
   "linkStrength": 0.744487996080353,
   "linkDistance": 454,
-  "scale": 0.029503766613142274,
+  "scale": 0.026697791987077432,
   "close": false
 }
