@@ -1,0 +1,51 @@
+# Portable setup files under _/ (paths relative to _/)
+# Widgets live in the ik-widgets plugin (./ik-widgets), not under _/.
+
+Vault health.md
+
+# Bases and dashboard embed snippets (listed explicitly so work-only bases never travel)
+bases/Agents.base
+bases/Areas.base
+bases/Chats.base
+bases/Daily notes.base
+bases/Daily.base
+bases/HOME-Blocks.md
+bases/Inbox.base
+bases/Issues.base
+bases/Meetings.base
+bases/Notes.base
+bases/People.base
+bases/ProjectArchive.base
+bases/Projects.base
+bases/Resources.base
+bases/Review.base
+bases/Skills.base
+bases/TaskArchive.base
+bases/Tasks.base
+bases/Vault Notes.base
+bases/Weekly.base
+bases/Wiki.base
+
+# Graph presets
+graph_presets/*.md
+
+# Per-vault settings notes (seeded on first apply if absent, never overwritten;
+# skipped on pull unless --include-settings is passed)
+settings/*.md
+
+# Obsidian Tasks query blocks
+tasks/queries.md
+
+# Portable templates (private overlay templates live in overlay manifests)
+templates/00-daily-note.md
+templates/10-area.md
+templates/20-project.md
+templates/20-task.md
+templates/30-resource.md
+templates/81-issue.md
+templates/wiki/*.md
+
+# Never travel (generated outputs, widget state, logs, OS metadata)
+!**/state.json
+!**/*.log
+!**/.DS_Store

@@ -19,7 +19,9 @@ types.json
 snippets/*.css
 
 # Installed plugins and themes (code and CSS are downloaded on apply from manifests)
+# ik-widgets is installed directly from ./ik-widgets/, not via community-plugins.json
 plugins/*/manifest.json
+!plugins/ik-widgets/**
 themes/*/manifest.json
 
 # Portable plugin settings (machine/UI state and private overlays are excluded)

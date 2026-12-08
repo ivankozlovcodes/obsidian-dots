@@ -7,3 +7,6 @@ obsidian/plugins/*/main.js
 obsidian/plugins/*/styles.css
 obsidian/plugins/*/data.json.backup*
 obsidian/themes/*/theme.css
+setup/widgets/Health.md
+setup/**/state.json
+setup/**/*.log
