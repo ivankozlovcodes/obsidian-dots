@@ -1,11 +1,9 @@
 [
   "obsidian-tasks-plugin",
-  "calendar",
   "dataview",
   "obsidian-kanban",
   "templater-obsidian",
   "homepage",
-  "cm-editor-syntax-highlight-obsidian",
   "linkify",
   "buttons",
   "better-inline-fields",

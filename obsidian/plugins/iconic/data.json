@@ -57,6 +57,9 @@
       "icon": "lucide-bug",
       "color": "orange"
     },
+    "82-audit": {
+      "icon": "🔍"
+    },
     "82-skills": {
       "icon": "lucide-book-a",
       "color": "pink"

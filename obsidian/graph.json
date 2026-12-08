@@ -29,7 +29,7 @@
       }
     },
     {
-      "query": "path:projects -[\"type\":projects]",
+      "query": "path:projects path:tasks/ ",
       "color": {
         "a": 1,
         "rgb": 16291358
@@ -116,6 +116,6 @@
   "repelStrength": 20,
   "linkStrength": 0.744487996080353,
   "linkDistance": 454,
-  "scale": 0.026697791987077456,
+  "scale": 0.029503766613142274,
   "close": false
 }

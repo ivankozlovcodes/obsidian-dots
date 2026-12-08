@@ -18,7 +18,7 @@ project-bar
 <% tp.file.cursor() %>
 
 # Active Tasks
-![[_/bases/Tasks.base#Project Tasks|Tasks h400]]
+![[20-projects/Tasks.base#Project Tasks|Tasks h400]]
 
 # Notes
 ![[_/bases/Notes.base#Project Notes|Notes h400]]
