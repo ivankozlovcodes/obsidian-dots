@@ -1536,7 +1536,8 @@ function createLib(plugin) {
       return agentsProvider.label || "agent";
     },
     get emptyMessage() {
-      return agentsProvider.emptyMessage || "No agents working or waiting on you.";
+      const m = agentsProvider.emptyMessage;
+      return (typeof m === "function" ? m() : m) || "No agents working or waiting on you.";
     },
     isLiveAgent(terminal) {
       return typeof agentsProvider.isLiveAgent === "function" ? Boolean(agentsProvider.isLiveAgent(terminal)) : Boolean(terminal);

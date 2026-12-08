@@ -11,7 +11,7 @@ All 21 portable widgets live under `widgets/` and render from `ik-widgets` fence
 
 ## Extensions
 
-Core loads every `extensions/<name>/index.js` present inside the plugin folder. When no `extensions/` folder is present, the plugin runs cleanly for a personal vault.
+Core loads every `extensions/<name>/index.js` present inside the plugin folder. The public repo includes `extensions/herdr/` (Herdr agent sessions, launcher integration, and the `notification-center` widget); when disabled in Settings (default), the plugin runs cleanly without Herdr.
 
 An extension receives a registration API (`register(api)`) to contribute extra widgets, commands, note kinds, frontmatter properties, settings sections, and providers for two neutral core interfaces:
 
@@ -37,3 +37,7 @@ A code block naming an unknown widget renders one neutral line (`Unknown widget:
 
 - **File and folder renames**: the plugin listens to Obsidian's vault `rename` event and updates stored note, base, and folder paths automatically (including children of a renamed folder), as well as active widget blocks in open notes.
 - **Template heading renames**: Obsidian does not expose heading-rename events to plugins, so renaming a heading inside a template cannot be followed automatically. When a stored heading no longer exists in the chosen template, **Settings -> ik/widgets** marks it as missing in the dropdown and shows an inline warning line under the row.
+
+## Insert widget command
+
+The command "ik/widgets: Insert widget" opens a searchable list of the widgets and puts the block of the chosen one at the cursor. The list shows the options each widget takes; add them by hand as `key: value` lines under the widget name.

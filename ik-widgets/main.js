@@ -248,6 +248,7 @@ class IkWidgetsPlugin extends obsidian.Plugin {
     }
 
     this.addSettingTab(new this.settingsMod.IkWidgetsSettingTab(this.app, this));
+    loadSibling("insert.js").registerInsertCommand(this, obsidian);
 
     const mpWidget = this.widgets.get("meeting-prep");
     if (mpWidget && typeof mpWidget.createMeetingPrepExtras === "function") {

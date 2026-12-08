@@ -8,7 +8,7 @@ Version-controlled Obsidian vault configuration (`.obsidian/`), setup folder (`_
 - `obsidian/` — mirrored `.obsidian/` files: core JSON settings, CSS snippets, community plugin/theme `manifest.json` files, and portable plugin `data.json` settings.
 - `setup-portable.txt` — `_/` paths (relative to `_/`) for portable setup: bases, dashboard embed snippets, graph presets, task queries, portable templates, `Vault health.md`, and per-vault settings seeds.
 - `setup/` — mirrored `_/` files matching the active setup manifests.
-- `ik-widgets/` — repo-local Obsidian plugin (plain JS, no build step). Installed directly into `<vault>/.obsidian/plugins/ik-widgets/` by `apply.sh` (including any `extensions/` present on a private overlay branch).
+- `ik-widgets/` — repo-local Obsidian plugin (plain JS, no build step). Installed directly into `<vault>/.obsidian/plugins/ik-widgets/` by `apply.sh` (including public extensions such as `extensions/herdr/` and any work-only extensions on a private overlay branch).
 - `lib/manifest.py` — shared manifest, glob, keep-list, `.base` `cardOrders`, and destination-safety helpers used by `pull.sh` and `apply.sh`.
 - `pull.sh` — copies matched files from `<vault>/.obsidian/` into `obsidian/` and `<vault>/_/` into `setup/` (stripping plugin UI `cardOrders` blocks from `.base` files), pruning files no longer listed. Never modifies the vault.
 - `apply.sh` — copies `obsidian/` into `<vault>/.obsidian/`, installs `ik-widgets/` into `<vault>/.obsidian/plugins/ik-widgets/` (preserving vault `data.json` and `state/`), copies `setup/` into `<vault>/_/` (preserving vault `cardOrders` in `.base` files), and downloads community plugin and theme assets from GitHub. Never deletes existing files under `<vault>/_/` unless `--prune` is passed.
@@ -18,7 +18,7 @@ Version-controlled Obsidian vault configuration (`.obsidian/`), setup folder (`_
 ## Two-branch model and work-only overlay
 
 - **`main`** tracks the public remote and carries only reviewed, portable configuration and neutral settings seeds.
-- **Private overlay branch** tracks a private remote and adds work-only overlay manifests (discovered automatically by `pull.sh` and `apply.sh`), work-only files under `setup/` and `ik-widgets/extensions/`, an optional `overlay/` directory for work-specific replacements of portable files (such as `Vault health.md`, `quickadd/data.json`, and settings seeds), the private exclude list, and the leak-check denylist.
+- **Private overlay branch** tracks a private remote and adds work-only overlay manifests (discovered automatically by `pull.sh` and `apply.sh`), work-only files under `setup/` and `ik-widgets/extensions/`, an optional `overlay/` directory for work-specific replacements of portable files (such as `Vault health.md` and settings seeds), the private exclude list, and the leak-check denylist.
 - **History rule**: private branch history never merges into or reaches `main`. Publishing to `main` always runs `make-public.sh` from a clean private checkout, which strips every path in the private exclude list into a temporary worktree of `main`, runs `check-public.sh`, and commits one snapshot commit whose only parent is the previous `main`. `make-public.sh` never pushes automatically.
 
 ## What travels, what is per vault, and what never travels

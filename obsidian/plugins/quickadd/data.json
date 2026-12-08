@@ -167,6 +167,50 @@
       }
     },
     {
+      "id": "2c8d4e1f-9a3b-4c5d-8e7f-1a2b3c4d5e6f",
+      "name": "Open in Herdr",
+      "type": "Macro",
+      "command": true,
+      "runOnStartup": false,
+      "macro": {
+        "id": "3d9e5f2a-0b4c-4d6e-9f8a-2b3c4d5e6f7a",
+        "name": "Open in Herdr",
+        "commands": [
+          {
+            "name": "open-in-herdr",
+            "type": "UserScript",
+            "id": "4eaf603b-1c5d-4e7f-a09b-3c4d5e6f7a8b",
+            "path": "_/scripts/open-in-herdr.js",
+            "settings": {
+              "mode": "open"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "5fb0714c-2d6e-4f80-b1ac-4d5e6f7a8b9c",
+      "name": "Address Comments in Herdr",
+      "type": "Macro",
+      "command": true,
+      "runOnStartup": false,
+      "macro": {
+        "id": "60c1825d-3e7f-4091-c2bd-5e6f7a8b9cad",
+        "name": "Address Comments in Herdr",
+        "commands": [
+          {
+            "name": "address-comments-in-herdr",
+            "type": "UserScript",
+            "id": "71d2936e-4f80-41a2-d3ce-6f7a8b9cadbe",
+            "path": "_/scripts/address-comments-in-herdr.js",
+            "settings": {
+              "mode": "comments"
+            }
+          }
+        ]
+      }
+    },
+    {
       "id": "9a4c2e81-7b3d-4f10-8e52-3c6a9d1f4b02",
       "name": "Jump to project or task",
       "type": "Macro",
