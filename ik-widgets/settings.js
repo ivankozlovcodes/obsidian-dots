@@ -66,164 +66,70 @@ const PROPERTY_DEFS = [
   { key: "updated", label: "Updated", desc: "Property recording when a wiki page was last refreshed." },
 ];
 
+const emptyMap = (defs) => Object.fromEntries(defs.map((d) => [d.key, ""]));
+const isSafeKey = (k) => k !== "__proto__" && k !== "constructor" && k !== "prototype";
+
 function createEmptySettings() {
   return {
-    kinds: {
-      tasks: "",
-      projects: "",
-      people: "",
-      areas: "",
-      daily: "",
-      meetings: "",
-      chats: "",
-      issues: "",
-      wiki: "",
-      skills: "",
-      inbox: "",
-      resources: "",
-    },
-    templates: {
-      task: "",
-      project: "",
-      area: "",
-      resource: "",
-      issue: "",
-      daily: "",
-    },
+    kinds: emptyMap(KIND_DEFS),
+    templates: emptyMap(TEMPLATE_DEFS),
     scratchpad: "",
-    daily: {
-      home: "",
-      sections: {
-        todo: "",
-        notes: "",
-        ai: "",
-      },
-    },
-    wiki: {
-      log: "",
-      index: "",
-    },
-    taskSections: {
-      goal: "",
-      waitingOn: "",
-      nextSteps: "",
-      result: "",
-      context: "",
-    },
+    daily: { home: "", sections: emptyMap(DAILY_SECTION_DEFS) },
+    wiki: { log: "", index: "" },
+    taskSections: emptyMap(TASK_SECTION_DEFS),
     priorities: [],
-    folders: {
-      archive: [],
-      skip: [],
-    },
-    owner: {
-      username: "",
-      words: [],
-    },
-    properties: {
-      status: "",
-      priority: "",
-      blocker: "",
-      project: "",
-      created: "",
-      completed: "",
-      completedAt: "",
-      handedInBy: "",
-      reviewedBy: "",
-      area: "",
-      type: "",
-      description: "",
-      source: "",
-      sources: "",
-      aliases: "",
-      updated: "",
-    },
+    folders: { archive: [], skip: [] },
+    owner: { username: "", words: [] },
+    properties: emptyMap(PROPERTY_DEFS),
   };
 }
 
 const CORE_TOP_KEYS = new Set([
-  "kinds",
-  "templates",
-  "scratchpad",
-  "daily",
-  "wiki",
-  "taskSections",
-  "priorities",
-  "folders",
-  "owner",
-  "properties",
+  "kinds", "templates", "scratchpad", "daily", "wiki",
+  "taskSections", "priorities", "folders", "owner", "properties",
 ]);
+
+function normStrList(arr, mapFn = (x) => x.trim()) {
+  return Array.isArray(arr) ? arr.filter((x) => typeof x === "string").map(mapFn).filter(Boolean) : [];
+}
 
 function normalizeSettings(raw, extraSections = []) {
   const base = createEmptySettings();
   if (raw && typeof raw === "object") {
     for (const [k, v] of Object.entries(raw)) {
-      if (!CORE_TOP_KEYS.has(k) && k !== "__proto__" && k !== "constructor" && k !== "prototype") {
-        try {
-          base[k] = JSON.parse(JSON.stringify(v));
-        } catch {
-          // Ignore non-serializable values.
-        }
+      if (!CORE_TOP_KEYS.has(k) && isSafeKey(k)) {
+        try { base[k] = JSON.parse(JSON.stringify(v)); } catch { /* ignore */ }
       }
     }
-    if (raw.kinds && typeof raw.kinds === "object") {
-      for (const [k, v] of Object.entries(raw.kinds)) {
-        if (k === "__proto__" || k === "constructor" || k === "prototype") continue;
-        if (typeof v === "string") base.kinds[k] = normRel(v);
+    const copyObj = (src, dst, mapFn, keys) => {
+      if (!src || typeof src !== "object") return;
+      const list = keys || Object.keys(src);
+      for (const k of list) {
+        if (isSafeKey(k) && typeof src[k] === "string") dst[k] = mapFn(src[k]);
       }
-    }
-    if (raw.templates && typeof raw.templates === "object") {
-      for (const def of TEMPLATE_DEFS) {
-        if (typeof raw.templates[def.key] === "string") base.templates[def.key] = normRel(raw.templates[def.key]);
-      }
-    }
+    };
+    copyObj(raw.kinds, base.kinds, normRel);
+    copyObj(raw.templates, base.templates, normRel, TEMPLATE_DEFS.map((d) => d.key));
     if (typeof raw.scratchpad === "string") base.scratchpad = normRel(raw.scratchpad);
     if (raw.daily && typeof raw.daily === "object") {
       if (typeof raw.daily.home === "string") base.daily.home = normRel(raw.daily.home);
-      if (raw.daily.sections && typeof raw.daily.sections === "object") {
-        for (const def of DAILY_SECTION_DEFS) {
-          if (typeof raw.daily.sections[def.key] === "string") {
-            base.daily.sections[def.key] = raw.daily.sections[def.key].trim();
-          }
-        }
-      }
+      copyObj(raw.daily.sections, base.daily.sections, (s) => s.trim(), DAILY_SECTION_DEFS.map((d) => d.key));
     }
-    if (raw.wiki && typeof raw.wiki === "object") {
-      if (typeof raw.wiki.log === "string") base.wiki.log = normRel(raw.wiki.log);
-      if (typeof raw.wiki.index === "string") base.wiki.index = normRel(raw.wiki.index);
-    }
-    if (raw.taskSections && typeof raw.taskSections === "object") {
-      for (const def of TASK_SECTION_DEFS) {
-        if (typeof raw.taskSections[def.key] === "string") base.taskSections[def.key] = raw.taskSections[def.key].trim();
-      }
-    }
-    if (Array.isArray(raw.priorities)) {
-      base.priorities = raw.priorities.filter((x) => typeof x === "string").map((x) => x.trim()).filter(Boolean);
-    }
+    copyObj(raw.wiki, base.wiki, normRel, ["log", "index"]);
+    copyObj(raw.taskSections, base.taskSections, (s) => s.trim(), TASK_SECTION_DEFS.map((d) => d.key));
+    base.priorities = normStrList(raw.priorities);
     if (raw.folders && typeof raw.folders === "object") {
-      if (Array.isArray(raw.folders.archive)) {
-        base.folders.archive = raw.folders.archive.filter((x) => typeof x === "string").map((x) => normRel(x)).filter(Boolean);
-      }
-      if (Array.isArray(raw.folders.skip)) {
-        base.folders.skip = raw.folders.skip.filter((x) => typeof x === "string").map((x) => normRel(x)).filter(Boolean);
-      }
+      base.folders.archive = normStrList(raw.folders.archive, normRel);
+      base.folders.skip = normStrList(raw.folders.skip, normRel);
     }
     if (raw.owner && typeof raw.owner === "object") {
       if (typeof raw.owner.username === "string") base.owner.username = raw.owner.username.trim();
-      if (Array.isArray(raw.owner.words)) {
-        base.owner.words = raw.owner.words.filter((x) => typeof x === "string").map((x) => x.trim()).filter(Boolean);
-      }
+      base.owner.words = normStrList(raw.owner.words);
     }
-    if (raw.properties && typeof raw.properties === "object") {
-      for (const [k, v] of Object.entries(raw.properties)) {
-        if (k === "__proto__" || k === "constructor" || k === "prototype") continue;
-        if (typeof v === "string") base.properties[k] = v.trim();
-      }
-    }
+    copyObj(raw.properties, base.properties, (s) => s.trim());
   }
   for (const sec of extraSections || []) {
-    if (typeof sec?.normalize === "function") {
-      sec.normalize(raw || {}, base);
-    }
+    if (typeof sec?.normalize === "function") sec.normalize(raw || {}, base);
   }
   return base;
 }
@@ -234,9 +140,7 @@ function rewritePath(stored, oldPath, newPath) {
   const newClean = normRel(newPath);
   if (!clean || !oldClean || !newClean || oldClean === newClean) return stored;
   if (clean === oldClean) return newClean;
-  if (clean.startsWith(`${oldClean}/`)) {
-    return `${newClean}${clean.slice(oldClean.length)}`;
-  }
+  if (clean.startsWith(`${oldClean}/`)) return `${newClean}${clean.slice(oldClean.length)}`;
   return stored;
 }
 
@@ -247,12 +151,8 @@ function applyRenameToSettings(settings, oldPath, newPath, extraSections = []) {
     if (next !== cur) changed = true;
     return next;
   };
-  for (const key of Object.keys(settings.kinds || {})) {
-    settings.kinds[key] = update(settings.kinds[key]);
-  }
-  for (const def of TEMPLATE_DEFS) {
-    settings.templates[def.key] = update(settings.templates[def.key]);
-  }
+  for (const key of Object.keys(settings.kinds || {})) settings.kinds[key] = update(settings.kinds[key]);
+  for (const def of TEMPLATE_DEFS) settings.templates[def.key] = update(settings.templates[def.key]);
   settings.scratchpad = update(settings.scratchpad);
   if (settings.daily) settings.daily.home = update(settings.daily.home);
   if (settings.wiki) {
@@ -272,8 +172,7 @@ function applyRenameToSettings(settings, oldPath, newPath, extraSections = []) {
 function parseWikilink(raw) {
   const s = String(raw ?? "").trim();
   const m = s.match(/^\[\[([^\]|#]+)(?:#([^\]|]*))?(?:\|[^\]]*)?\]\]$/);
-  if (!m) return { isLink: false, target: s, subpath: "" };
-  return { isLink: true, target: m[1].trim(), subpath: (m[2] || "").trim() };
+  return m ? { isLink: true, target: m[1].trim(), subpath: (m[2] || "").trim() } : { isLink: false, target: s, subpath: "" };
 }
 
 function parentDir(filePath) {
@@ -283,16 +182,13 @@ function parentDir(filePath) {
 }
 
 function resolveLinkPath(app, raw, sourcePath) {
-  const wl = parseWikilink(raw);
-  const target = normRel(wl.target);
+  const target = normRel(parseWikilink(raw).target);
   if (!target) return "";
-  const direct = app.vault.getAbstractFileByPath(target);
-  if (direct && !Array.isArray(direct.children)) return direct.path;
-  const withMd = app.vault.getAbstractFileByPath(`${target}.md`);
-  if (withMd && !Array.isArray(withMd.children)) return withMd.path;
-  const dest = app.metadataCache.getFirstLinkpathDest(target, sourcePath);
-  if (dest) return dest.path;
-  return "";
+  for (const candidate of [target, `${target}.md`]) {
+    const f = app.vault.getAbstractFileByPath(candidate);
+    if (f && !Array.isArray(f.children)) return f.path;
+  }
+  return app.metadataCache.getFirstLinkpathDest(target, sourcePath)?.path || "";
 }
 
 function getTemplateHeadings(app, templatePath) {
@@ -307,24 +203,17 @@ function getTemplateHeadings(app, templatePath) {
   const base = app.vault.adapter?.basePath;
   if (!base) return [];
   try {
-    const text = fs.readFileSync(path.join(base, clean), "utf8");
-    const lines = text.split(/\r?\n/);
+    const lines = fs.readFileSync(path.join(base, clean), "utf8").split(/\r?\n/);
     const out = [];
     let start = 0;
     if (lines.length && /^---[ \t]*$/.test(lines[0])) {
       for (let i = 1; i < lines.length; i++) {
-        if (/^---[ \t]*$/.test(lines[i])) {
-          start = i + 1;
-          break;
-        }
+        if (/^---[ \t]*$/.test(lines[i])) { start = i + 1; break; }
       }
     }
     let inFence = false;
     for (let i = start; i < lines.length; i++) {
-      if (/^\s*(?:>\s*)*(```+|~~~+)/.test(lines[i])) {
-        inFence = !inFence;
-        continue;
-      }
+      if (/^\s*(?:>\s*)*(```+|~~~+)/.test(lines[i])) { inFence = !inFence; continue; }
       if (inFence) continue;
       const hm = lines[i].match(/^#{1,6}\s+(.+?)(?:\s+#+)?\s*$/);
       if (hm) out.push(hm[1].trim());
@@ -337,11 +226,10 @@ function getTemplateHeadings(app, templatePath) {
 
 function countChangedFields(before, after, extraSections = []) {
   let changed = 0;
-  const cmp = (a, b) => {
-    if (JSON.stringify(a) !== JSON.stringify(b)) changed += 1;
-  };
-  const kindKeys = new Set([...Object.keys(before.kinds || {}), ...Object.keys(after.kinds || {})]);
-  for (const k of kindKeys) cmp(before.kinds?.[k], after.kinds?.[k]);
+  const cmp = (a, b) => { if (JSON.stringify(a) !== JSON.stringify(b)) changed += 1; };
+  for (const k of new Set([...Object.keys(before.kinds || {}), ...Object.keys(after.kinds || {})])) {
+    cmp(before.kinds?.[k], after.kinds?.[k]);
+  }
   for (const def of TEMPLATE_DEFS) cmp(before.templates[def.key], after.templates[def.key]);
   cmp(before.scratchpad, after.scratchpad);
   cmp(before.daily.home, after.daily.home);
@@ -354,8 +242,9 @@ function countChangedFields(before, after, extraSections = []) {
   cmp(before.folders.skip, after.folders.skip);
   cmp(before.owner.username, after.owner.username);
   cmp(before.owner.words, after.owner.words);
-  const propKeys = new Set([...Object.keys(before.properties || {}), ...Object.keys(after.properties || {})]);
-  for (const k of propKeys) cmp(before.properties?.[k], after.properties?.[k]);
+  for (const k of new Set([...Object.keys(before.properties || {}), ...Object.keys(after.properties || {})])) {
+    cmp(before.properties?.[k], after.properties?.[k]);
+  }
   for (const sec of extraSections || []) {
     if (typeof sec?.countChanged === "function") sec.countChanged(before, after, cmp);
   }
@@ -390,235 +279,118 @@ function importFromSettingsNotes(app, currentSettings, opts = {}) {
     return undefined;
   };
 
+  const importLink = (note, fmKey, targetObj, prop, tag) => {
+    const raw = getCi(note.fm, fmKey);
+    if (typeof raw !== "string" || !raw.trim() || !canWriteStr(targetObj[prop])) return;
+    const resolved = resolveLinkPath(app, raw, note.path);
+    if (resolved) { targetObj[prop] = resolved; importedFields.push(tag); }
+  };
+
+  const importStr = (note, fmKey, targetObj, prop, tag) => {
+    const raw = getCi(note.fm, fmKey);
+    if (typeof raw === "string" && raw.trim() && canWriteStr(targetObj[prop])) {
+      targetObj[prop] = raw.trim();
+      importedFields.push(tag);
+    }
+  };
+
+  const importHeadings = (note, map, targetObj, headings, tagPrefix) => {
+    for (const [key, fmKey] of map) {
+      const raw = getCi(note.fm, fmKey);
+      if (typeof raw !== "string" || !raw.trim() || !canWriteStr(targetObj[key])) continue;
+      const wl = parseWikilink(raw);
+      let heading = wl.isLink ? wl.subpath : raw.trim();
+      if (heading && headings.length) {
+        const hit = headings.find((h) => h.toLowerCase() === heading.toLowerCase());
+        if (hit) heading = hit;
+      }
+      if (heading) { targetObj[key] = heading; importedFields.push(`${tagPrefix}:${key}`); }
+    }
+  };
+
   const kindsNote = readFm("_/settings/Kinds.md");
   if (kindsNote) {
-    for (const def of KIND_DEFS) {
-      const raw = getCi(kindsNote.fm, def.key);
-      if (typeof raw === "string" && raw.trim() && canWriteStr(next.kinds[def.key])) {
-        const resolved = resolveLinkPath(app, raw, kindsNote.path);
-        if (resolved) {
-          next.kinds[def.key] = resolved;
-          importedFields.push(`kind:${def.key}`);
-        }
-      }
-    }
+    for (const def of KIND_DEFS) importLink(kindsNote, def.key, next.kinds, def.key, `kind:${def.key}`);
   }
 
   const tasksNote = readFm("_/settings/Tasks and projects.md");
   if (tasksNote) {
-    if (!next.kinds.tasks) {
-      const rawTasksBase = getCi(tasksNote.fm, "tasks base");
-      if (typeof rawTasksBase === "string" && rawTasksBase.trim()) {
-        const resolved = resolveLinkPath(app, rawTasksBase, tasksNote.path);
-        if (resolved) {
-          next.kinds.tasks = resolved;
-          importedFields.push("kind:tasks");
-        }
-      }
+    if (!next.kinds.tasks) importLink(tasksNote, "tasks base", next.kinds, "tasks", "kind:tasks");
+    for (const [k, fmK] of [["task", "task template"], ["project", "project template"], ["area", "area template"], ["resource", "resource template"], ["issue", "issue template"]]) {
+      importLink(tasksNote, fmK, next.templates, k, `template:${k}`);
     }
-
-    const templateMap = [
-      ["task", "task template"],
-      ["project", "project template"],
-      ["area", "area template"],
-      ["resource", "resource template"],
-      ["issue", "issue template"],
-    ];
-    for (const [key, fmKey] of templateMap) {
-      const raw = getCi(tasksNote.fm, fmKey);
-      if (typeof raw === "string" && raw.trim() && canWriteStr(next.templates[key])) {
-        const resolved = resolveLinkPath(app, raw, tasksNote.path);
-        if (resolved) {
-          next.templates[key] = resolved;
-          importedFields.push(`template:${key}`);
-        }
-      }
-    }
-
-    const headingMap = [
-      ["goal", "goal heading"],
-      ["waitingOn", "waiting on heading"],
-      ["nextSteps", "next steps heading"],
-      ["result", "result heading"],
-      ["context", "context heading"],
-    ];
-    const templateHeadings = getTemplateHeadings(app, next.templates.task);
-    for (const [key, fmKey] of headingMap) {
-      const raw = getCi(tasksNote.fm, fmKey);
-      if (typeof raw === "string" && raw.trim() && canWriteStr(next.taskSections[key])) {
-        const wl = parseWikilink(raw);
-        let heading = wl.isLink ? wl.subpath : raw.trim();
-        if (heading && templateHeadings.length) {
-          const hit = templateHeadings.find((h) => h.toLowerCase() === heading.toLowerCase());
-          if (hit) heading = hit;
-        }
-        if (heading) {
-          next.taskSections[key] = heading;
-          importedFields.push(`section:${key}`);
-        }
-      }
-    }
-
+    importHeadings(
+      tasksNote,
+      [["goal", "goal heading"], ["waitingOn", "waiting on heading"], ["nextSteps", "next steps heading"], ["result", "result heading"], ["context", "context heading"]],
+      next.taskSections,
+      getTemplateHeadings(app, next.templates.task),
+      "section"
+    );
     const rawPri = getCi(tasksNote.fm, "priority order");
     if (Array.isArray(rawPri) && rawPri.length && canWriteArr(next.priorities)) {
       next.priorities = rawPri.map((x) => String(x ?? "").trim()).filter(Boolean);
       importedFields.push("priorities");
     }
-
-    const resolveFolderList = (rawVal) => {
+    const resolveFolders = (rawVal) => {
       const arr = Array.isArray(rawVal) ? rawVal : typeof rawVal === "string" && rawVal.trim() ? [rawVal] : [];
       const out = [];
       for (const item of arr) {
         const s = String(item ?? "").trim();
         if (!s) continue;
         const wl = parseWikilink(s);
-        let dir = "";
-        if (wl.isLink) {
-          const resolved = resolveLinkPath(app, s, tasksNote.path);
-          dir = resolved ? parentDir(resolved) : parentDir(wl.target);
-        } else {
-          dir = normRel(s);
-        }
+        const dir = wl.isLink ? parentDir(resolveLinkPath(app, s, tasksNote.path) || wl.target) : normRel(s);
         if (dir && !out.includes(dir)) out.push(dir);
       }
       return out;
     };
-
-    const rawArchive = getCi(tasksNote.fm, "archive folders");
-    if (rawArchive !== undefined && canWriteArr(next.folders.archive)) {
-      next.folders.archive = resolveFolderList(rawArchive);
-      importedFields.push("folders:archive");
-    }
-    const rawSkip = getCi(tasksNote.fm, "skip folders");
-    if (rawSkip !== undefined && canWriteArr(next.folders.skip)) {
-      next.folders.skip = resolveFolderList(rawSkip);
-      importedFields.push("folders:skip");
-    }
-
-    const taskPropMap = [
-      ["status", "status key"],
-      ["priority", "priority key"],
-      ["blocker", "blocker key"],
-      ["project", "project key"],
-      ["created", "created key"],
-      ["completed", "completed key"],
-      ["completedAt", "completed at key"],
-      ["handedInBy", "handed in by key"],
-      ["reviewedBy", "reviewed by key"],
-      ["area", "area key"],
-      ["type", "type key"],
-      ["description", "description key"],
-      ["source", "source key"],
-    ];
-    for (const [key, fmKey] of taskPropMap) {
+    for (const [key, fmKey] of [["archive", "archive folders"], ["skip", "skip folders"]]) {
       const raw = getCi(tasksNote.fm, fmKey);
-      if (typeof raw === "string" && raw.trim() && canWriteStr(next.properties[key])) {
-        next.properties[key] = raw.trim();
-        importedFields.push(`property:${key}`);
+      if (raw !== undefined && canWriteArr(next.folders[key])) {
+        next.folders[key] = resolveFolders(raw);
+        importedFields.push(`folders:${key}`);
       }
+    }
+    for (const [k, fmK] of [
+      ["status", "status key"], ["priority", "priority key"], ["blocker", "blocker key"], ["project", "project key"],
+      ["created", "created key"], ["completed", "completed key"], ["completedAt", "completed at key"],
+      ["handedInBy", "handed in by key"], ["reviewedBy", "reviewed by key"], ["area", "area key"],
+      ["type", "type key"], ["description", "description key"], ["source", "source key"],
+    ]) {
+      importStr(tasksNote, fmK, next.properties, k, `property:${k}`);
     }
   }
 
   const dailyNote = readFm("_/settings/Daily and inbox.md");
   if (dailyNote) {
-    const rawHome = getCi(dailyNote.fm, "home note");
-    if (typeof rawHome === "string" && rawHome.trim() && canWriteStr(next.daily.home)) {
-      const resolved = resolveLinkPath(app, rawHome, dailyNote.path);
-      if (resolved) {
-        next.daily.home = resolved;
-        importedFields.push("daily:home");
-      }
-    }
-    const rawScratch = getCi(dailyNote.fm, "scratchpad note");
-    if (typeof rawScratch === "string" && rawScratch.trim() && canWriteStr(next.scratchpad)) {
-      const resolved = resolveLinkPath(app, rawScratch, dailyNote.path);
-      if (resolved) {
-        next.scratchpad = resolved;
-        importedFields.push("scratchpad");
-      }
-    }
-
-    const dailyHeadingMap = [
-      ["todo", "todo heading"],
-      ["notes", "notes heading"],
-      ["ai", "ai heading"],
-    ];
-    // Infer daily template path from any wikilinked heading if daily template is not yet set.
+    importLink(dailyNote, "home note", next.daily, "home", "daily:home");
+    importLink(dailyNote, "scratchpad note", next, "scratchpad", "scratchpad");
+    const dailyHeadingMap = [["todo", "todo heading"], ["notes", "notes heading"], ["ai", "ai heading"]];
     if (canWriteStr(next.templates.daily)) {
       for (const [, fmKey] of dailyHeadingMap) {
         const raw = getCi(dailyNote.fm, fmKey);
-        if (typeof raw === "string" && raw.trim()) {
-          const wl = parseWikilink(raw);
-          if (wl.isLink) {
-            const resolved = resolveLinkPath(app, raw, dailyNote.path);
-            if (resolved) {
-              next.templates.daily = resolved;
-              importedFields.push("template:daily");
-              break;
-            }
-          }
+        if (typeof raw === "string" && parseWikilink(raw).isLink) {
+          const resolved = resolveLinkPath(app, raw, dailyNote.path);
+          if (resolved) { next.templates.daily = resolved; importedFields.push("template:daily"); break; }
         }
       }
     }
-    const dailyTemplateHeadings = getTemplateHeadings(app, next.templates.daily);
-    for (const [key, fmKey] of dailyHeadingMap) {
-      const raw = getCi(dailyNote.fm, fmKey);
-      if (typeof raw === "string" && raw.trim() && canWriteStr(next.daily.sections[key])) {
-        const wl = parseWikilink(raw);
-        let heading = wl.isLink ? wl.subpath : raw.trim();
-        if (heading && dailyTemplateHeadings.length) {
-          const hit = dailyTemplateHeadings.find((h) => h.toLowerCase() === heading.toLowerCase());
-          if (hit) heading = hit;
-        }
-        if (heading) {
-          next.daily.sections[key] = heading;
-          importedFields.push(`dailySection:${key}`);
-        }
-      }
-    }
-
-    const rawAliases = getCi(dailyNote.fm, "aliases key");
-    if (typeof rawAliases === "string" && rawAliases.trim() && canWriteStr(next.properties.aliases)) {
-      next.properties.aliases = rawAliases.trim();
-      importedFields.push("property:aliases");
-    }
+    importHeadings(dailyNote, dailyHeadingMap, next.daily.sections, getTemplateHeadings(app, next.templates.daily), "dailySection");
+    importStr(dailyNote, "aliases key", next.properties, "aliases", "property:aliases");
   }
 
   const wikiNote = readFm("_/settings/Wiki.md");
   if (wikiNote) {
-    const rawLog = getCi(wikiNote.fm, "log note");
-    if (typeof rawLog === "string" && rawLog.trim() && canWriteStr(next.wiki.log)) {
-      const resolved = resolveLinkPath(app, rawLog, wikiNote.path);
-      if (resolved) {
-        next.wiki.log = resolved;
-        importedFields.push("wiki:log");
-      }
-    }
-    const rawIndex = getCi(wikiNote.fm, "index note");
-    if (typeof rawIndex === "string" && rawIndex.trim() && canWriteStr(next.wiki.index)) {
-      const resolved = resolveLinkPath(app, rawIndex, wikiNote.path);
-      if (resolved) {
-        next.wiki.index = resolved;
-        importedFields.push("wiki:index");
-      }
-    }
-    const rawUpdated = getCi(wikiNote.fm, "updated key");
-    if (typeof rawUpdated === "string" && rawUpdated.trim() && canWriteStr(next.properties.updated)) {
-      next.properties.updated = rawUpdated.trim();
-      importedFields.push("property:updated");
-    }
-    const rawSources = getCi(wikiNote.fm, "sources key");
-    if (typeof rawSources === "string" && rawSources.trim() && canWriteStr(next.properties.sources)) {
-      next.properties.sources = rawSources.trim();
-      importedFields.push("property:sources");
-    }
+    importLink(wikiNote, "log note", next.wiki, "log", "wiki:log");
+    importLink(wikiNote, "index note", next.wiki, "index", "wiki:index");
+    importStr(wikiNote, "updated key", next.properties, "updated", "property:updated");
+    importStr(wikiNote, "sources key", next.properties, "sources", "property:sources");
   }
 
   const ownerNote = readFm("_/settings/Owner.md");
   if (ownerNote) {
-    const rawUsername = getCi(ownerNote.fm, "owner handle") ?? getCi(ownerNote.fm, "owner username");
-    if (typeof rawUsername === "string" && rawUsername.trim() && canWriteStr(next.owner.username)) {
-      next.owner.username = rawUsername.trim();
+    const rawUser = getCi(ownerNote.fm, "owner handle") ?? getCi(ownerNote.fm, "owner username");
+    if (typeof rawUser === "string" && rawUser.trim() && canWriteStr(next.owner.username)) {
+      next.owner.username = rawUser.trim();
       importedFields.push("owner:username");
     }
     const rawWords = getCi(ownerNote.fm, "owner words");
@@ -630,34 +402,56 @@ function importFromSettingsNotes(app, currentSettings, opts = {}) {
 
   for (const sec of extraSections) {
     if (typeof sec?.importFromNotes === "function") {
-      sec.importFromNotes({
-        app,
-        next,
-        readFm,
-        getCi,
-        resolveLinkPath,
-        canWriteStr,
-        canWriteArr,
-        importedFields,
-        kindsNote,
-        tasksNote,
-        ownerNote,
-      });
+      sec.importFromNotes({ app, next, readFm, getCi, resolveLinkPath, canWriteStr, canWriteArr, importedFields, kindsNote, tasksNote, ownerNote });
     }
   }
 
-  const changedCount = countChangedFields(before, next, extraSections);
   return {
     settings: next,
     notesFound,
     importedCount: importedFields.length,
-    changedCount,
+    changedCount: countChangedFields(before, next, extraSections),
     importedFields,
   };
 }
 
+function getAt(obj, keyPath) {
+  let cur = obj;
+  for (const part of keyPath.split(".")) {
+    if (!cur || typeof cur !== "object") return undefined;
+    cur = cur[part];
+  }
+  return cur;
+}
+
+function setAt(obj, keyPath, val) {
+  const parts = keyPath.split(".");
+  let cur = obj;
+  for (let i = 0; i < parts.length - 1; i++) {
+    if (!cur[parts[i]] || typeof cur[parts[i]] !== "object") cur[parts[i]] = {};
+    cur = cur[parts[i]];
+  }
+  cur[parts[parts.length - 1]] = val;
+}
+
+function walkDefaultLeaves(defs, prefix, fn) {
+  for (const [k, v] of Object.entries(defs || {})) {
+    const p = prefix ? `${prefix}.${k}` : k;
+    if (v && typeof v === "object" && !Array.isArray(v)) walkDefaultLeaves(v, p, fn);
+    else fn(p, v);
+  }
+}
+
+const GENERAL_KEY_NOTES = [
+  { key: "daily.home", label: "Home note", desc: "Main dashboard note linked from daily headers." },
+  { key: "scratchpad", label: "Scratchpad note", desc: "Quick-capture note scanned for open inline todos.", requiredChip: "muted" },
+  { key: "wiki.log", label: "Wiki log", desc: "Optional log note for wiki updates; leave blank if unused." },
+  { key: "wiki.index", label: "Wiki index", desc: "Optional topic index note; leave blank if unused." },
+];
+
 function createSettingsModule(obsidian) {
-  const { PluginSettingTab, Setting, AbstractInputSuggest, TFolder, Notice } = obsidian;
+  const { PluginSettingTab, Setting, AbstractInputSuggest, SearchComponent, Modal, TFolder, Notice, setIcon, setTooltip } =
+    obsidian;
 
   class PathSuggest extends AbstractInputSuggest {
     constructor(app, inputEl, getItems, onPick) {
@@ -684,68 +478,101 @@ function createSettingsModule(obsidian) {
     }
   }
 
+  class ConfirmResetModal extends Modal {
+    constructor(app, count, onConfirm) {
+      super(app);
+      this.count = count;
+      this.onConfirm = onConfirm;
+    }
+
+    onOpen() {
+      const { contentEl } = this;
+      contentEl.empty();
+      contentEl.createEl("h3", { text: "Reset all to defaults?" });
+      const n = this.count;
+      contentEl.createEl("p", {
+        text: `Restore ${n} changed ${n === 1 ? "setting" : "settings"} back to the shared defaults. Your vault-specific settings (handle, scratchpad, folders, extensions) stay unchanged.`,
+      });
+      const actions = contentEl.createDiv("ikw-modal-actions");
+      const cancelBtn = actions.createEl("button", { text: "Cancel" });
+      cancelBtn.addEventListener("click", () => this.close());
+      const confirmBtn = actions.createEl("button", "mod-warning");
+      confirmBtn.textContent = "Reset all";
+      confirmBtn.addEventListener("click", async () => {
+        this.close();
+        await this.onConfirm();
+      });
+    }
+  }
+
   class IkWidgetsSettingTab extends PluginSettingTab {
     constructor(app, plugin) {
       super(app, plugin);
       this.plugin = plugin;
+      this.activeTab = "general";
+      this.searchQuery = "";
+      this.expanded = new Set();
       this.importFeedback = "";
-      this.propertiesExpanded = false;
-      this.taskSectionsEl = null;
-      this.dailySectionsEl = null;
+      this.tabsEl = null;
+      this.bodyEl = null;
+      this.searchComp = null;
+      this.resetAllWrap = null;
     }
 
     hide() {
       this.plugin.flushPendingSave();
     }
 
-    listBasePaths() {
-      return this.app.vault
-        .getFiles()
-        .filter((f) => f.extension === "base")
-        .map((f) => f.path)
-        .sort((a, b) => a.localeCompare(b));
+    defaultOf(pathStr) {
+      return pathStr ? getAt(this.plugin.defaults || {}, pathStr) : undefined;
     }
 
-    listMarkdownPaths() {
-      return this.app.vault
-        .getMarkdownFiles()
-        .map((f) => f.path)
-        .sort((a, b) => a.localeCompare(b));
+    isOverridden(pathStr, curVal) {
+      const dv = this.defaultOf(pathStr);
+      return dv !== undefined && JSON.stringify(curVal) !== JSON.stringify(dv);
     }
 
-    listScriptPaths() {
-      return this.app.vault
-        .getFiles()
-        .filter((f) => f.extension === "js")
-        .map((f) => f.path)
-        .sort((a, b) => a.localeCompare(b));
+    countOverrides() {
+      let n = 0;
+      walkDefaultLeaves(this.plugin.defaults || {}, "", (p, dv) => {
+        if (JSON.stringify(getAt(this.plugin.settings, p)) !== JSON.stringify(dv)) n += 1;
+      });
+      return n;
     }
+
+    async resetAllToDefaults() {
+      walkDefaultLeaves(this.plugin.defaults || {}, "", (p, dv) => {
+        setAt(this.plugin.settings, p, Array.isArray(dv) ? [...dv] : dv);
+      });
+      await this.plugin.saveSettings();
+      new Notice("Restored all settings to shared defaults.");
+      this.renderBody();
+    }
+
+    refreshResetAllRow() {
+      if (!this.resetAllWrap) return;
+      const count = this.countOverrides();
+      this.resetAllWrap.style.display = count > 0 ? "" : "none";
+    }
+
+    listByExt(ext) {
+      return this.app.vault.getFiles().filter((f) => f.extension === ext).map((f) => f.path).sort((a, b) => a.localeCompare(b));
+    }
+
+    listBasePaths() { return this.listByExt("base"); }
+    listMarkdownPaths() { return this.app.vault.getMarkdownFiles().map((f) => f.path).sort((a, b) => a.localeCompare(b)); }
+    listScriptPaths() { return this.listByExt("js"); }
 
     listFolderPaths() {
       const out = [];
       for (const f of this.app.vault.getAllLoadedFiles()) {
         if (f instanceof TFolder && f.path) out.push(f.path);
       }
-      out.sort((a, b) => a.localeCompare(b));
-      return out;
+      return out.sort((a, b) => a.localeCompare(b));
     }
 
-    setRowWarning(warningEl, messageText) {
-      if (!warningEl) return;
-      if (messageText) {
-        warningEl.textContent = messageText;
-        warningEl.style.display = "";
-      } else {
-        warningEl.textContent = "";
-        warningEl.style.display = "none";
-      }
-    }
-
-    createWarningEl(parentEl) {
-      const w = parentEl.createDiv("ikw-setting-warning");
-      w.style.display = "none";
-      return w;
-    }
+    setRowWarning(warningEl, messageText) { if (warningEl) warningEl.textContent = messageText || ""; }
+    createWarningEl(parentEl) { return parentEl.createDiv("ikw-warn-strip"); }
 
     fileExists(relPath) {
       const clean = normRel(relPath);
@@ -758,485 +585,654 @@ function createSettingsModule(obsidian) {
 
     folderExists(relPath) {
       const clean = normRel(relPath);
-      if (!clean) return false;
-      if (clean === ".trash") return true;
-      return this.plugin.lib.dirExists(clean);
+      return Boolean(clean && (clean === ".trash" || this.plugin.lib.dirExists(clean)));
     }
 
-    renderBasePickerRow(parentEl, label, desc, getVal, setVal) {
-      const setting = new Setting(parentEl).setName(label).setDesc(desc);
-      const countEl = setting.controlEl.createSpan("ikw-count-pill");
-      const warnEl = this.createWarningEl(parentEl);
+    attachDefaultControls(setting, defaultPath, getVal, onReset) {
+      const dv = this.defaultOf(defaultPath);
+      if (dv === undefined) return { refresh() {} };
+      const chip = setting.controlEl.createSpan("ikw-chip is-changed");
+      const btn = setting.controlEl.createEl("button", {
+        attr: { class: "ikw-reset-btn is-hidden", type: "button", "aria-label": "Reset to default" },
+      });
+      setIcon(btn, "rotate-ccw");
+      setTooltip(btn, `Reset to default (${Array.isArray(dv) ? dv.join(", ") : String(dv)})`);
+      const refresh = () => {
+        const changed = this.isOverridden(defaultPath, getVal());
+        chip.textContent = changed ? "Changed" : "";
+        btn.toggleClass("is-hidden", !changed);
+        this.refreshResetAllRow();
+      };
+      btn.addEventListener("click", async () => {
+        await onReset(Array.isArray(dv) ? [...dv] : dv);
+        refresh();
+      });
+      refresh();
+      return { refresh };
+    }
 
-      const refreshBaseState = (val) => {
+    bindTextField(setting, { getVal, setVal, defaultPath, normalize, placeholder, wide, getSuggestions, onUpdate }) {
+      const dv = this.defaultOf(defaultPath);
+      let textComp = null;
+      const defCtrl = this.attachDefaultControls(setting, defaultPath, getVal, async (defVal) => {
+        setVal(defVal);
+        if (textComp) textComp.setValue(defVal);
+        await this.plugin.saveSettings();
+        if (onUpdate) onUpdate(defVal);
+      });
+      setting.addText((text) => {
+        textComp = text;
+        text.setPlaceholder(placeholder || (dv !== undefined ? `Default: ${dv}` : "Not set")).setValue(getVal() || "");
+        if (wide) text.inputEl.addClass("ikw-path-input");
+        const apply = (val, immediate) => {
+          const clean = normalize ? normalize(val) : val.trim();
+          setVal(clean);
+          if (immediate) this.plugin.saveSettings();
+          else this.plugin.saveSettingsDebounced();
+          defCtrl.refresh();
+          if (onUpdate) onUpdate(clean);
+        };
+        text.onChange((val) => apply(val, false));
+        text.inputEl.addEventListener("blur", async () => {
+          const cur = normalize ? normalize(text.getValue()) : text.getValue().trim();
+          if (dv !== undefined && cur === "") {
+            setVal(dv);
+            text.setValue(dv);
+            await this.plugin.saveSettings();
+            defCtrl.refresh();
+            if (onUpdate) onUpdate(dv);
+          }
+        });
+        if (getSuggestions) new PathSuggest(this.app, text.inputEl, getSuggestions, (val) => apply(val, true));
+      });
+    }
+
+    renderBasePickerRow(parentEl, label, desc, getVal, setVal, opts = {}) {
+      const setting = new Setting(parentEl).setName(label).setDesc(desc);
+      if (opts.anchorId) setting.settingEl.dataset.ikwAnchor = opts.anchorId;
+      const countEl = setting.controlEl.createSpan("ikw-chip");
+      const warnEl = this.createWarningEl(parentEl);
+      const refreshBase = (val) => {
         const clean = normRel(val);
         if (!clean) {
-          countEl.textContent = "not set";
-          countEl.className = "ikw-count-pill ikw-count-empty";
+          countEl.textContent = "Not set";
+          countEl.className = "ikw-chip is-muted";
           this.setRowWarning(warnEl, "");
           return;
         }
         const ev = this.plugin.lib.evalBase(clean);
         if (!ev.ok) {
-          countEl.textContent = "missing";
-          countEl.className = "ikw-count-pill ikw-count-warn";
+          countEl.textContent = "Missing";
+          countEl.className = "ikw-chip is-warn";
           this.setRowWarning(warnEl, ev.error);
         } else {
           const n = ev.files.length;
           countEl.textContent = `${n} ${n === 1 ? "note" : "notes"}`;
-          countEl.className = "ikw-count-pill";
+          countEl.className = "ikw-chip is-muted";
           this.setRowWarning(warnEl, "");
         }
       };
-
-      setting.addText((text) => {
-        text.setPlaceholder("Not set").setValue(getVal() || "");
-        text.inputEl.addClass("ikw-path-input");
-        const onInput = (val) => {
-          const clean = normRel(val);
-          setVal(clean);
-          this.plugin.saveSettingsDebounced();
-          refreshBaseState(clean);
-        };
-        const onPick = async (val) => {
-          const clean = normRel(val);
-          setVal(clean);
-          await this.plugin.saveSettings();
-          refreshBaseState(clean);
-        };
-        text.onChange(onInput);
-        new PathSuggest(this.app, text.inputEl, () => this.listBasePaths(), onPick);
+      this.bindTextField(setting, {
+        getVal, setVal, defaultPath: opts.defaultPath, normalize: normRel, wide: true,
+        getSuggestions: () => this.listBasePaths(),
+        onUpdate: (v) => { refreshBase(v); if (opts.onAfterChange) opts.onAfterChange(v); },
       });
-
-      refreshBaseState(getVal());
+      refreshBase(getVal());
     }
 
-    renderFilePickerRow(parentEl, label, desc, getVal, setVal, getSuggestions, onAfterChange, missingPrefix = "Note not found") {
+    renderFilePickerRow(parentEl, label, desc, getVal, setVal, getSuggestions, onAfterChange, missingPrefix = "Note not found", opts = {}) {
       const setting = new Setting(parentEl).setName(label).setDesc(desc);
+      if (opts.anchorId) setting.settingEl.dataset.ikwAnchor = opts.anchorId;
+      const reqChip = opts.requiredChip ? setting.controlEl.createSpan(`ikw-chip is-${opts.requiredChip}`) : null;
       const warnEl = this.createWarningEl(parentEl);
-
-      const refreshState = (val) => {
+      const refreshFile = (val) => {
         const clean = normRel(val);
-        if (!clean) this.setRowWarning(warnEl, "");
-        else if (!this.fileExists(clean)) this.setRowWarning(warnEl, `${missingPrefix}: ${clean}`);
-        else this.setRowWarning(warnEl, "");
+        if (reqChip) reqChip.textContent = clean ? "" : "Not set";
+        this.setRowWarning(warnEl, clean && !this.fileExists(clean) ? `${missingPrefix}: ${clean}.` : "");
       };
-
-      setting.addText((text) => {
-        text.setPlaceholder("Not set").setValue(getVal() || "");
-        text.inputEl.addClass("ikw-path-input");
-        const onInput = (val) => {
-          const clean = normRel(val);
-          setVal(clean);
-          this.plugin.saveSettingsDebounced();
-          refreshState(clean);
-          if (typeof onAfterChange === "function") onAfterChange(clean);
-        };
-        const onPick = async (val) => {
-          const clean = normRel(val);
-          setVal(clean);
-          await this.plugin.saveSettings();
-          refreshState(clean);
-          if (typeof onAfterChange === "function") onAfterChange(clean);
-        };
-        text.onChange(onInput);
-        new PathSuggest(this.app, text.inputEl, getSuggestions, onPick);
+      this.bindTextField(setting, {
+        getVal, setVal, defaultPath: opts.defaultPath, normalize: normRel, wide: true, getSuggestions,
+        onUpdate: (v) => { refreshFile(v); if (onAfterChange) onAfterChange(v); },
       });
+      refreshFile(getVal());
+    }
 
-      refreshState(getVal());
+    renderTextRow(parentEl, label, desc, getVal, setVal, opts = {}) {
+      const setting = new Setting(parentEl).setName(label).setDesc(desc);
+      if (opts.anchorId) setting.settingEl.dataset.ikwAnchor = opts.anchorId;
+      const reqChip = opts.requiredChip ? setting.controlEl.createSpan(`ikw-chip is-${opts.requiredChip}`) : null;
+      const refreshReq = (val) => { if (reqChip) reqChip.textContent = String(val || "").trim() ? "" : "Not set"; };
+      this.bindTextField(setting, {
+        getVal, setVal, defaultPath: opts.defaultPath, placeholder: opts.placeholder, wide: opts.wide,
+        onUpdate: refreshReq,
+      });
+      refreshReq(getVal());
+    }
+
+    getTabs() {
+      const tabs = [
+        { id: "general", label: "General", icon: "settings" },
+        { id: "kinds", label: "Note kinds", icon: "database" },
+        { id: "templates", label: "Templates", icon: "file-text" },
+      ];
+      if ((this.plugin.extensionSettingsSections || []).length > 0) {
+        tabs.push({ id: "extensions", label: "Extensions", icon: "puzzle" });
+      }
+      tabs.push({ id: "properties", label: "Properties", icon: "tags" });
+      return tabs;
     }
 
     display() {
       const { containerEl } = this;
       containerEl.empty();
       containerEl.addClass("ikw-settings");
+      this.expanded.clear();
 
-      const s = this.plugin.settings;
+      const tabs = this.getTabs();
+      if (!tabs.some((t) => t.id === this.activeTab)) this.activeTab = "general";
 
-      // Import banner / first-use action
-      const importSetting = new Setting(containerEl)
-        .setName("Import from settings notes")
-        .setDesc("Fill fields from the existing settings notes in this vault.")
-        .addButton((btn) =>
-          btn.setButtonText("Import from settings notes").onClick(async () => {
-            const res = importFromSettingsNotes(this.app, this.plugin.settings, {
-              extraSections: this.plugin.extensionSettingsSections || [],
-            });
-            if (res.notesFound.length === 0) {
-              this.importFeedback = "No settings notes found under _/settings/.";
-              new Notice(this.importFeedback);
-              this.display();
-              return;
-            }
-            this.plugin.settings = res.settings;
-            await this.plugin.saveSettings();
-            const noteNames = res.notesFound
-              .map((p) => p.split("/").pop().replace(/\.md$/, ""))
-              .join(", ");
-            if (res.changedCount === 0) {
-              this.importFeedback = `No changes (${res.importedCount} settings already matched ${res.notesFound.length} notes: ${noteNames}).`;
-              new Notice("No setting changes found.");
-            } else {
-              this.importFeedback = `Updated ${res.changedCount} of ${res.importedCount} settings from ${res.notesFound.length} notes (${noteNames}).`;
-              new Notice(`Updated ${res.changedCount} settings.`);
-            }
-            this.display();
-          })
-        );
-      if (this.importFeedback) {
-        const fbEl = containerEl.createDiv("ikw-import-status");
-        fbEl.textContent = this.importFeedback;
-        importSetting.settingEl.insertAdjacentElement("afterend", fbEl);
-      }
-
-      // 1. Kinds
-      new Setting(containerEl).setName("Kinds").setHeading();
-      for (const def of KIND_DEFS) {
-        this.renderBasePickerRow(
-          containerEl,
-          def.label,
-          def.desc,
-          () => s.kinds[def.key],
-          (val) => {
-            s.kinds[def.key] = val;
-          }
-        );
-      }
-
-      // 2. Templates
-      new Setting(containerEl).setName("Templates").setHeading();
-      for (const def of TEMPLATE_DEFS) {
-        this.renderFilePickerRow(
-          containerEl,
-          def.label,
-          def.desc,
-          () => s.templates[def.key],
-          (val) => {
-            s.templates[def.key] = val;
-          },
-          () => this.listMarkdownPaths(),
-          () => {
-            if (def.key === "task" && this.taskSectionsEl) this.renderTaskSections(this.taskSectionsEl);
-            if (def.key === "daily" && this.dailySectionsEl) this.renderDailySections(this.dailySectionsEl);
-          }
-        );
-      }
-
-      // 3. Daily and inbox
-      new Setting(containerEl).setName("Daily and inbox").setHeading();
-      this.renderFilePickerRow(
-        containerEl,
-        "Home note",
-        "Main dashboard note linked from daily headers.",
-        () => s.daily.home,
-        (val) => {
-          s.daily.home = val;
-        },
-        () => this.listMarkdownPaths()
-      );
-      this.renderFilePickerRow(
-        containerEl,
-        "Scratchpad note",
-        "Quick-capture note scanned for open inline todos.",
-        () => s.scratchpad,
-        (val) => {
-          s.scratchpad = val;
-        },
-        () => this.listMarkdownPaths()
-      );
-      this.dailySectionsEl = containerEl.createDiv();
-      this.renderDailySections(this.dailySectionsEl);
-
-      // 4. Task sections
-      new Setting(containerEl).setName("Task sections").setHeading();
-      this.taskSectionsEl = containerEl.createDiv();
-      this.renderTaskSections(this.taskSectionsEl);
-
-      // 5. Wiki
-      new Setting(containerEl).setName("Wiki").setHeading();
-      this.renderFilePickerRow(
-        containerEl,
-        "Log note",
-        "Optional wiki log note; leave empty if you do not use a wiki.",
-        () => s.wiki.log,
-        (val) => {
-          s.wiki.log = val;
-        },
-        () => this.listMarkdownPaths()
-      );
-      this.renderFilePickerRow(
-        containerEl,
-        "Index note",
-        "Optional wiki topic index note; leave empty if you do not use a wiki.",
-        () => s.wiki.index,
-        (val) => {
-          s.wiki.index = val;
-        },
-        () => this.listMarkdownPaths()
-      );
-
-      // 6. Priorities
-      new Setting(containerEl)
-        .setName("Priorities")
-        .setDesc("Order task priorities from highest to lowest.")
-        .setHeading();
-
-      const priListEl = containerEl.createDiv("ikw-list");
-      if (s.priorities.length === 0) {
-        const emptyEl = priListEl.createDiv("ikw-empty-hint");
-        emptyEl.textContent = "Not set";
-      } else {
-        s.priorities.forEach((pri, idx) => {
-          const row = new Setting(priListEl).setClass("ikw-list-row");
-          row.infoEl.remove();
-          row.addText((text) => {
-            text.setPlaceholder("Priority name").setValue(pri);
-            text.inputEl.addClass("ikw-list-input");
-            text.onChange((val) => {
-              s.priorities[idx] = val.trim();
-              this.plugin.saveSettingsDebounced();
-            });
-          });
-          row.addExtraButton((btn) =>
-            btn
-              .setIcon("arrow-up")
-              .setTooltip("Move up")
-              .setDisabled(idx === 0)
-              .onClick(async () => {
-                if (idx <= 0) return;
-                [s.priorities[idx - 1], s.priorities[idx]] = [s.priorities[idx], s.priorities[idx - 1]];
-                await this.plugin.saveSettings();
-                this.display();
-              })
-          );
-          row.addExtraButton((btn) =>
-            btn
-              .setIcon("arrow-down")
-              .setTooltip("Move down")
-              .setDisabled(idx === s.priorities.length - 1)
-              .onClick(async () => {
-                if (idx >= s.priorities.length - 1) return;
-                [s.priorities[idx + 1], s.priorities[idx]] = [s.priorities[idx], s.priorities[idx + 1]];
-                await this.plugin.saveSettings();
-                this.display();
-              })
-          );
-          row.addExtraButton((btn) =>
-            btn
-              .setIcon("trash")
-              .setTooltip("Remove")
-              .onClick(async () => {
-                s.priorities.splice(idx, 1);
-                await this.plugin.saveSettings();
-                this.display();
-              })
-          );
-        });
-      }
-      new Setting(containerEl).setClass("ikw-list-add-row").addButton((btn) =>
-        btn.setButtonText("Add priority").onClick(async () => {
-          s.priorities.push("");
-          await this.plugin.saveSettings();
-          this.display();
-        })
-      );
-
-      // 7. Folders to leave out
-      new Setting(containerEl).setName("Folders to leave out").setHeading();
-      this.renderFolderList(
-        containerEl,
-        "Archive folders",
-        "Folders of archived work skipped by active views.",
-        s.folders.archive,
-        "Add archive folder"
-      );
-      this.renderFolderList(
-        containerEl,
-        "Skip folders",
-        "Scratch, trash, or helper folders ignored by widgets.",
-        s.folders.skip,
-        "Add skip folder"
-      );
-
-      // 8. Owner
-      new Setting(containerEl).setName("Owner").setHeading();
-      new Setting(containerEl)
-        .setName("Owner username")
-        .setDesc("Your username for matching people pages and blockers.")
-        .addText((text) => {
-          text.setPlaceholder("Not set").setValue(s.owner.username || "");
-          text.onChange((val) => {
-            s.owner.username = val.trim();
-            this.plugin.saveSettingsDebounced();
-          });
+      const searchWrap = containerEl.createDiv("ikw-search");
+      this.searchComp = new SearchComponent(searchWrap)
+        .setPlaceholder("Search settings…")
+        .setValue(this.searchQuery)
+        .onChange((val) => {
+          this.searchQuery = val;
+          if (this.tabsEl) this.tabsEl.toggleClass("is-hidden", Boolean(val.trim()));
+          this.renderBody();
         });
 
-      new Setting(containerEl)
-        .setName("Words that mean you")
-        .setDesc("Words in a blocker field that mean the task is waiting on you, separated by commas.")
-        .addText((text) => {
-          text.setPlaceholder("Not set").setValue((s.owner.words || []).join(", "));
-          text.inputEl.addClass("ikw-path-input");
-          text.onChange((val) => {
-            s.owner.words = val
-              .split(",")
-              .map((w) => w.trim())
-              .filter(Boolean);
-            this.plugin.saveSettingsDebounced();
-          });
+      this.tabsEl = containerEl.createDiv("ikw-tabs");
+      if (this.searchQuery.trim()) this.tabsEl.addClass("is-hidden");
+      for (const tab of tabs) {
+        const btn = this.tabsEl.createEl("button", {
+          attr: { class: `ikw-tab${tab.id === this.activeTab ? " is-active" : ""}`, type: "button", "data-tab": tab.id, "aria-label": tab.label },
         });
-
-      // Extension settings sections (if any extensions are installed)
-      for (const sec of this.plugin.extensionSettingsSections || []) {
-        if (typeof sec?.render === "function") {
-          sec.render(containerEl, this);
-        }
+        setTooltip(btn, tab.label);
+        const iconEl = btn.createSpan("ikw-tab-icon");
+        setIcon(iconEl, tab.icon);
+        btn.createSpan("ikw-tab-label").textContent = tab.label;
+        btn.addEventListener("click", () => {
+          if (this.activeTab === tab.id) return;
+          this.activeTab = tab.id;
+          this.syncTabBar();
+          this.renderBody();
+        });
       }
 
-      // 9. Note properties (collapsed by default)
-      const details = containerEl.createEl("details", "ikw-details");
-      if (this.propertiesExpanded) details.open = true;
-      details.addEventListener("toggle", () => {
-        this.propertiesExpanded = details.open;
-      });
-      const summaryEl = details.createEl("summary", "ikw-details-summary");
-      summaryEl.textContent = "Note properties";
-      const noteEl = details.createDiv("ikw-section-note");
-      noteEl.textContent = "Property names used on your notes. Change these only if your vault uses different names.";
+      this.bodyEl = containerEl.createDiv("ikw-body");
+      this.renderBody();
+    }
 
-      const allPropDefs = [...PROPERTY_DEFS, ...(this.plugin.extensionPropertyDefs || [])];
-      for (const def of allPropDefs) {
-        new Setting(details)
-          .setName(def.label)
-          .setDesc(def.desc)
-          .addText((text) => {
-            text.setPlaceholder("Not set").setValue(s.properties[def.key] || "");
-            text.onChange((val) => {
-              s.properties[def.key] = val.trim();
-              this.plugin.saveSettingsDebounced();
-            });
-          });
+    syncTabBar() {
+      if (!this.tabsEl) return;
+      for (const btn of this.tabsEl.querySelectorAll(".ikw-tab")) {
+        btn.toggleClass("is-active", btn.dataset.tab === this.activeTab);
       }
     }
 
-    renderSectionDropdowns(hostEl, templatePath, templateLabel, defs, valuesObj) {
+    renderBody() {
+      if (!this.bodyEl) return;
+      this.bodyEl.empty();
+      this.resetAllWrap = null;
+      if (this.searchQuery.trim()) {
+        this.renderSearchResults(this.bodyEl, this.searchQuery.trim());
+        return;
+      }
+      const tabHandlers = {
+        general: () => this.renderGeneralTab(this.bodyEl),
+        kinds: () => this.renderKindsTab(this.bodyEl),
+        templates: () => this.renderTemplatesTab(this.bodyEl),
+        extensions: () => this.renderExtensionsTab(this.bodyEl),
+        properties: () => this.renderPropertiesTab(this.bodyEl),
+      };
+      if (tabHandlers[this.activeTab]) tabHandlers[this.activeTab]();
+    }
+
+    buildSearchIndex() {
+      const s = this.plugin.settings;
+      const items = [
+        { id: "owner.username", tab: "general", label: "Your handle", desc: "Your username for matching your person page and blockers.", val: s.owner.username },
+        { id: "owner.words", tab: "general", label: "Words that mean you", desc: "Words in a blocker that mean a task is waiting on you, separated by commas.", val: (s.owner.words || []).join(", ") },
+        ...GENERAL_KEY_NOTES.map((n) => ({ id: n.key, tab: "general", label: n.label, desc: n.desc, val: getAt(s, n.key) })),
+        { id: "priorities", tab: "general", label: "Priorities", desc: "Order task priorities from highest to lowest.", val: (s.priorities || []).join(", ") },
+        { id: "folders.archive", tab: "general", label: "Archive folders", desc: "Folders of finished work skipped by active widgets.", val: (s.folders.archive || []).join(", ") },
+        { id: "folders.skip", tab: "general", label: "Skip folders", desc: "Scratch, trash, or helper folders ignored by widgets.", val: (s.folders.skip || []).join(", ") },
+        { id: "tools.import", tab: "general", label: "Import from settings notes", desc: "Copy values from legacy _/settings/ notes in this vault.", val: "" },
+        ...KIND_DEFS.map((d) => ({ id: `kinds.${d.key}`, tab: "kinds", label: d.label, desc: d.desc, val: s.kinds[d.key] })),
+        ...TEMPLATE_DEFS.map((d) => ({ id: `templates.${d.key}`, tab: "templates", label: d.label, desc: d.desc, val: s.templates[d.key] })),
+        ...TASK_SECTION_DEFS.map((d) => ({ id: `taskSections.${d.key}`, tab: "templates", cardKey: "tpl:task", label: d.label, desc: d.desc, val: s.taskSections[d.key] })),
+        ...DAILY_SECTION_DEFS.map((d) => ({ id: `daily.sections.${d.key}`, tab: "templates", cardKey: "tpl:daily", label: d.label, desc: d.desc, val: s.daily.sections[d.key] })),
+        ...[...PROPERTY_DEFS, ...(this.plugin.extensionPropertyDefs || [])].map((d) => ({ id: `properties.${d.key}`, tab: "properties", label: d.label, desc: d.desc, val: s.properties[d.key] })),
+      ];
+      for (const sec of this.plugin.extensionSettingsSections || []) {
+        const cardKey = `ext:${sec.id}`;
+        items.push({ id: `ext.${sec.id}`, tab: "extensions", cardKey, label: sec.title || sec.id, desc: sec.desc || "", val: "" });
+        for (const sub of sec.searchItems || []) {
+          items.push({ id: sub.anchorId || sub.id, tab: "extensions", cardKey, label: sub.label, desc: sub.desc || "", val: sub.getValue ? sub.getValue(s) : "" });
+        }
+      }
+      return items;
+    }
+
+    renderSearchResults(hostEl, query) {
+      const q = query.toLowerCase();
+      const tabLabels = Object.fromEntries(this.getTabs().map((t) => [t.id, t.label]));
+      const hits = this.buildSearchIndex().filter((it) => `${it.label} ${it.desc} ${it.id} ${it.val || ""}`.toLowerCase().includes(q));
+      if (!hits.length) {
+        hostEl.createDiv("ikw-empty-hint").textContent = `No settings match "${query}".`;
+        return;
+      }
+      const listEl = hostEl.createDiv("ikw-hits");
+      for (const hit of hits) {
+        const row = listEl.createEl("button", { attr: { class: "ikw-hit", type: "button" } });
+        const main = row.createDiv("ikw-hit-main");
+        main.createDiv("ikw-hit-name").textContent = hit.label;
+        if (hit.desc) main.createDiv("ikw-hit-desc").textContent = hit.desc;
+        row.createSpan("ikw-hit-tag").textContent = tabLabels[hit.tab] || hit.tab;
+        setIcon(row.createSpan("ikw-hit-go"), "chevron-right");
+        row.addEventListener("click", () => this.jumpToHit(hit));
+      }
+    }
+
+    jumpToHit(hit) {
+      this.searchQuery = "";
+      if (this.searchComp) this.searchComp.setValue("");
+      if (this.tabsEl) this.tabsEl.removeClass("is-hidden");
+      this.activeTab = hit.tab;
+      if (hit.cardKey) this.expanded.add(hit.cardKey);
+      this.syncTabBar();
+      this.renderBody();
+      const target = this.bodyEl?.querySelector(`[data-ikw-anchor="${CSS.escape(hit.id)}"]`);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+        target.addClass("ikw-flash");
+        setTimeout(() => target.removeClass("ikw-flash"), 1850);
+      }
+    }
+
+    renderGeneralTab(hostEl) {
+      const s = this.plugin.settings;
+
+      new Setting(hostEl).setName("Owner").setHeading();
+      this.renderTextRow(hostEl, "Your handle", "Your username for matching your person page and blockers.", () => s.owner.username || "", (v) => { s.owner.username = v; }, { anchorId: "owner.username", requiredChip: "warn" });
+      this.renderTextRow(hostEl, "Words that mean you", "Words in a blocker that mean a task is waiting on you, separated by commas.", () => (s.owner.words || []).join(", "), (v) => { s.owner.words = v.split(",").map((w) => w.trim()).filter(Boolean); }, { anchorId: "owner.words", wide: true });
+
+      new Setting(hostEl).setName("Key notes").setHeading();
+      for (const n of GENERAL_KEY_NOTES) {
+        this.renderFilePickerRow(hostEl, n.label, n.desc, () => getAt(s, n.key) || "", (v) => setAt(s, n.key, v), () => this.listMarkdownPaths(), null, "Note not found", {
+          defaultPath: this.defaultOf(n.key) !== undefined ? n.key : "", anchorId: n.key, requiredChip: n.requiredChip,
+        });
+      }
+
+      const priHead = new Setting(hostEl).setName("Priorities").setDesc("Order task priorities from highest to lowest.").setHeading();
+      priHead.settingEl.dataset.ikwAnchor = "priorities";
+      const priListEl = hostEl.createDiv("ikw-list");
+      const priWarnEl = this.createWarningEl(hostEl);
+      let priDefCtrl = null;
+
+      const movePriority = async (idx, delta) => {
+        const next = idx + delta;
+        if (next < 0 || next >= s.priorities.length) return;
+        [s.priorities[idx], s.priorities[next]] = [s.priorities[next], s.priorities[idx]];
+        await this.plugin.saveSettings();
+        rebuildPriorities();
+      };
+
+      const rebuildPriorities = () => {
+        priListEl.empty();
+        this.setRowWarning(priWarnEl, s.priorities.length === 0 ? "Add at least one priority." : "");
+        if (!s.priorities.length) {
+          priListEl.createDiv("ikw-empty-hint").textContent = "Not set";
+        } else {
+          s.priorities.forEach((pri, idx) => {
+            const row = new Setting(priListEl).setClass("ikw-list-row");
+            row.infoEl.remove();
+            row.addText((text) => {
+              text.setPlaceholder("Priority name").setValue(pri);
+              text.inputEl.addClass("ikw-list-input");
+              text.onChange((val) => {
+                s.priorities[idx] = val.trim();
+                this.plugin.saveSettingsDebounced();
+                if (priDefCtrl) priDefCtrl.refresh();
+              });
+            });
+            row.addExtraButton((b) => b.setIcon("arrow-up").setTooltip("Move up").setDisabled(idx === 0).onClick(() => movePriority(idx, -1)));
+            row.addExtraButton((b) => b.setIcon("arrow-down").setTooltip("Move down").setDisabled(idx === s.priorities.length - 1).onClick(() => movePriority(idx, 1)));
+            row.addExtraButton((b) => b.setIcon("trash").setTooltip("Remove").onClick(async () => {
+              s.priorities.splice(idx, 1);
+              await this.plugin.saveSettings();
+              rebuildPriorities();
+            }));
+          });
+        }
+        if (priDefCtrl) priDefCtrl.refresh();
+      };
+
+      priDefCtrl = this.attachDefaultControls(priHead, "priorities", () => s.priorities, async (dv) => {
+        s.priorities = [...dv];
+        await this.plugin.saveSettings();
+        rebuildPriorities();
+      });
+      rebuildPriorities();
+
+      new Setting(hostEl).setClass("ikw-list-add-row").addButton((btn) =>
+        btn.setButtonText("Add priority").onClick(async () => {
+          s.priorities.push("");
+          await this.plugin.saveSettings();
+          rebuildPriorities();
+        })
+      );
+
+      new Setting(hostEl).setName("Folders to leave out").setHeading();
+      this.renderFolderList(hostEl, "folders.archive", "Archive folders", "Folders of finished work skipped by active widgets.", s.folders.archive, "Add archive folder");
+      this.renderFolderList(hostEl, "folders.skip", "Skip folders", "Scratch, trash, or helper folders ignored by widgets.", s.folders.skip, "Add skip folder");
+
+      new Setting(hostEl).setName("Vault tools").setHeading();
+      const importRow = new Setting(hostEl)
+        .setName("Import from settings notes")
+        .setDesc("Copy values from legacy _/settings/ notes in this vault.");
+      importRow.settingEl.dataset.ikwAnchor = "tools.import";
+      const importStatusEl = hostEl.createDiv("ikw-status-strip");
+      importStatusEl.textContent = this.importFeedback;
+      importRow.addButton((btn) =>
+        btn.setButtonText("Import from settings notes").onClick(async () => {
+          const res = importFromSettingsNotes(this.app, this.plugin.settings, {
+            extraSections: this.plugin.extensionSettingsSections || [],
+          });
+          if (res.notesFound.length === 0) {
+            this.importFeedback = "No settings notes found under _/settings/.";
+            importStatusEl.textContent = this.importFeedback;
+            new Notice(this.importFeedback);
+            return;
+          }
+          this.plugin.settings = res.settings;
+          await this.plugin.saveSettings();
+          const names = res.notesFound.map((p) => p.split("/").pop().replace(/\.md$/, "")).join(", ");
+          this.importFeedback =
+            res.changedCount === 0
+              ? `No changes (${res.importedCount} settings already matched ${res.notesFound.length} notes: ${names}).`
+              : `Updated ${res.changedCount} of ${res.importedCount} settings from ${res.notesFound.length} notes (${names}).`;
+          new Notice(res.changedCount === 0 ? "No setting changes found." : `Updated ${res.changedCount} settings.`);
+          this.renderBody();
+        })
+      );
+
+      this.resetAllWrap = hostEl.createDiv();
+      new Setting(this.resetAllWrap)
+        .setName("Reset all to defaults")
+        .setDesc("Restore every changed setting back to the shared defaults.")
+        .addButton((btn) =>
+          btn.setButtonText("Reset all to defaults").setWarning().onClick(() => {
+            const count = this.countOverrides();
+            if (count <= 0) return;
+            new ConfirmResetModal(this.app, count, () => this.resetAllToDefaults()).open();
+          })
+        );
+      this.refreshResetAllRow();
+    }
+
+    createCollapsibleCard(hostEl, { cardKey, anchorId, title, desc, drawerLabel, onFirstOpen }) {
+      const wrap = hostEl.createDiv("ikw-card-wrap");
+      const setting = new Setting(wrap);
+      if (desc) setting.setDesc(desc);
+      if (anchorId) setting.settingEl.dataset.ikwAnchor = anchorId;
+
+      const headRow = setting.nameEl.createDiv({ attr: { class: "ikw-card-head-row", role: "button", tabindex: "0" } });
+      const chev = headRow.createSpan("ikw-chevron");
+      setIcon(chev, "chevron-right");
+      headRow.createSpan({ text: title });
+
+      const warnEl = setting.settingEl.createDiv("ikw-warn-strip");
+      const drawerEl = setting.settingEl.createDiv("ikw-card-drawer");
+      if (drawerLabel) drawerEl.createDiv("ikw-drawer-label").textContent = drawerLabel;
+      const drawerBody = drawerEl.createDiv("ikw-drawer-body");
+      let openedOnce = false;
+
+      const syncOpen = () => {
+        const open = this.expanded.has(cardKey);
+        chev.toggleClass("is-open", open);
+        drawerEl.toggleClass("is-hidden", !open);
+        if (open && !openedOnce && typeof onFirstOpen === "function") {
+          openedOnce = true;
+          onFirstOpen(drawerBody);
+        }
+      };
+      const toggleOpen = () => {
+        if (this.expanded.has(cardKey)) this.expanded.delete(cardKey);
+        else this.expanded.add(cardKey);
+        syncOpen();
+      };
+      headRow.addEventListener("click", toggleOpen);
+      headRow.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleOpen(); }
+      });
+
+      return { setting, warnEl, drawerEl, drawerBody, syncOpen };
+    }
+
+    renderKindsTab(hostEl) {
+      const s = this.plugin.settings;
+      for (const def of KIND_DEFS) {
+        this.renderBasePickerRow(hostEl, def.label, def.desc, () => s.kinds[def.key], (v) => { s.kinds[def.key] = v; }, {
+          defaultPath: `kinds.${def.key}`, anchorId: `kinds.${def.key}`,
+        });
+      }
+    }
+
+    renderTemplatesTab(hostEl) {
+      const s = this.plugin.settings;
+      const rank = (k) => (k === "task" ? 0 : k === "daily" ? 1 : 2);
+      for (const def of [...TEMPLATE_DEFS].sort((a, b) => rank(a.key) - rank(b.key))) {
+        if (def.key === "task") {
+          this.renderTemplateCard(hostEl, def, "tpl:task", TASK_SECTION_DEFS, s.taskSections, "taskSections");
+        } else if (def.key === "daily") {
+          this.renderTemplateCard(hostEl, def, "tpl:daily", DAILY_SECTION_DEFS, s.daily.sections, "daily.sections");
+        } else {
+          this.renderFilePickerRow(
+            hostEl, def.label, def.desc, () => s.templates[def.key], (v) => { s.templates[def.key] = v; },
+            () => this.listMarkdownPaths(), null, "Note not found",
+            { defaultPath: `templates.${def.key}`, anchorId: `templates.${def.key}` }
+          );
+        }
+      }
+    }
+
+    renderTemplateCard(hostEl, def, cardKey, sectionDefs, valuesObj, sectionPrefix) {
+      const s = this.plugin.settings;
+      const { setting, warnEl, drawerBody, syncOpen } = this.createCollapsibleCard(hostEl, {
+        cardKey, anchorId: `templates.${def.key}`, title: def.label, desc: def.desc, drawerLabel: "Headings in this template",
+      });
+      const summaryChip = setting.controlEl.createSpan("ikw-chip");
+
+      const refreshSummary = () => {
+        const clean = normRel(s.templates[def.key]);
+        if (!clean || !this.fileExists(clean)) {
+          summaryChip.textContent = clean ? "Missing" : "Not set";
+          summaryChip.className = clean ? "ikw-chip is-warn" : "ikw-chip is-muted";
+          return;
+        }
+        const headings = getTemplateHeadings(this.app, clean);
+        const missing = sectionDefs.filter((sd) => valuesObj[sd.key] && !sd.allowCustom && !headings.includes(valuesObj[sd.key])).length;
+        summaryChip.textContent = missing > 0 ? `${missing} missing` : `${sectionDefs.length} headings`;
+        summaryChip.className = missing > 0 ? "ikw-chip is-warn" : "ikw-chip is-muted";
+      };
+
+      const refreshAll = () => {
+        const clean = normRel(s.templates[def.key]);
+        this.setRowWarning(warnEl, clean && !this.fileExists(clean) ? `Note not found: ${clean}.` : "");
+        this.renderSectionDropdowns(drawerBody, clean, def.label, sectionDefs, valuesObj, sectionPrefix, refreshSummary);
+        refreshSummary();
+      };
+
+      this.bindTextField(setting, {
+        getVal: () => s.templates[def.key], setVal: (v) => { s.templates[def.key] = v; },
+        defaultPath: `templates.${def.key}`, normalize: normRel, wide: true,
+        getSuggestions: () => this.listMarkdownPaths(), onUpdate: refreshAll,
+      });
+      refreshAll();
+      syncOpen();
+    }
+
+    renderExtensionsTab(hostEl) {
+      const s = this.plugin.settings;
+      for (const sec of this.plugin.extensionSettingsSections || []) {
+        const cardKey = `ext:${sec.id}`;
+        const hasToggle = typeof sec.isEnabled === "function" && typeof sec.setEnabled === "function";
+        let statusChip = null;
+        const refreshStatus = () => {
+          if (!statusChip) return;
+          if (typeof sec.status === "function") {
+            const st = sec.status(s, this);
+            statusChip.textContent = st?.label || "";
+            statusChip.className = `ikw-chip is-${st?.tone || "muted"}`;
+          } else if (hasToggle) {
+            const on = Boolean(sec.isEnabled(s));
+            statusChip.textContent = on ? "On" : "Off";
+            statusChip.className = `ikw-chip is-${on ? "ok" : "muted"}`;
+          }
+        };
+        const { setting, syncOpen } = this.createCollapsibleCard(hostEl, {
+          cardKey, anchorId: `ext.${sec.id}`, title: sec.title || sec.id, desc: sec.desc || "",
+          onFirstOpen: (body) => {
+            if (typeof sec.render === "function") sec.render(body, this, { refreshStatus });
+          },
+        });
+        statusChip = setting.controlEl.createSpan("ikw-chip");
+        if (hasToggle) {
+          setting.addToggle((toggle) => {
+            toggle.setValue(Boolean(sec.isEnabled(s))).onChange(async (val) => {
+              sec.setEnabled(s, Boolean(val));
+              await this.plugin.saveSettings();
+              if (val) this.expanded.add(cardKey);
+              else this.expanded.delete(cardKey);
+              syncOpen();
+              refreshStatus();
+            });
+          });
+        }
+        refreshStatus();
+        syncOpen();
+      }
+    }
+
+    renderPropertiesTab(hostEl) {
+      const s = this.plugin.settings;
+      hostEl.createDiv("ikw-section-note").textContent =
+        "Property names used on your notes. Change these only if your vault uses different names.";
+      for (const def of [...PROPERTY_DEFS, ...(this.plugin.extensionPropertyDefs || [])]) {
+        const keyPath = `properties.${def.key}`;
+        this.renderTextRow(hostEl, def.label, def.desc, () => s.properties[def.key] || "", (v) => { s.properties[def.key] = v; }, {
+          defaultPath: this.defaultOf(keyPath) !== undefined ? keyPath : "", anchorId: keyPath,
+        });
+      }
+    }
+
+    renderSectionDropdowns(hostEl, templatePath, templateLabel, defs, valuesObj, keyPrefix, onSummaryChange) {
       hostEl.empty();
       const cleanPath = normRel(templatePath);
       const templateOk = Boolean(cleanPath && this.fileExists(cleanPath));
       const templateHeadings = templateOk ? getTemplateHeadings(this.app, cleanPath) : [];
 
       for (const def of defs) {
+        const keyPath = `${keyPrefix}.${def.key}`;
         const setting = new Setting(hostEl).setName(def.label).setDesc(def.desc);
+        setting.settingEl.dataset.ikwAnchor = keyPath;
         const warnEl = this.createWarningEl(hostEl);
         const curVal = valuesObj[def.key] || "";
+        let ddComp = null;
 
-        setting.addDropdown((dd) => {
+        const updateWarn = (val) => {
           if (!templateOk) {
-            dd.addOption("", cleanPath ? `${templateLabel} not found` : `Choose a ${templateLabel.toLowerCase()} first`);
-            if (curVal) {
-              dd.addOption(curVal, def.allowCustom ? curVal : `${curVal} (template missing)`);
-              dd.setValue(curVal);
-              if (!def.allowCustom) {
-                this.setRowWarning(
-                  warnEl,
-                  `Cannot check heading "${curVal}" because the ${templateLabel.toLowerCase()} is missing.`
-                );
-              }
-            } else {
-              dd.setValue("");
-            }
-            dd.setDisabled(true);
+            this.setRowWarning(warnEl, val && !def.allowCustom ? `Cannot check heading "${val}" because the ${templateLabel.toLowerCase()} is missing.` : "");
             return;
           }
+          const ok = !val || templateHeadings.includes(val) || Boolean(def.allowCustom);
+          this.setRowWarning(warnEl, ok ? "" : `Heading "${val}" was not found in ${cleanPath}.`);
+        };
 
+        const defCtrl = this.attachDefaultControls(setting, keyPath, () => valuesObj[def.key] || "", async (dv) => {
+          valuesObj[def.key] = dv;
+          await this.plugin.saveSettings();
+          this.renderSectionDropdowns(hostEl, templatePath, templateLabel, defs, valuesObj, keyPrefix, onSummaryChange);
+          if (typeof onSummaryChange === "function") onSummaryChange();
+        });
+
+        setting.addDropdown((dd) => {
+          ddComp = dd;
+          if (!templateOk) {
+            dd.addOption("", cleanPath ? `${templateLabel} not found` : `Choose a ${templateLabel.toLowerCase()} first`);
+            if (curVal) dd.addOption(curVal, def.allowCustom ? curVal : `${curVal} (template missing)`);
+            dd.setValue(curVal || "").setDisabled(true);
+            updateWarn(curVal);
+            return;
+          }
           dd.addOption("", "Not set");
-          for (const h of templateHeadings) {
-            dd.addOption(h, h);
-          }
-          const matched = curVal && templateHeadings.some((h) => h === curVal);
-          if (curVal && !matched) {
-            dd.addOption(curVal, def.allowCustom ? curVal : `${curVal} (missing)`);
-            this.setRowWarning(warnEl, def.allowCustom ? "" : `Heading "${curVal}" was not found in ${cleanPath}.`);
-          } else {
-            this.setRowWarning(warnEl, "");
-          }
+          for (const h of templateHeadings) dd.addOption(h, h);
+          if (curVal && !templateHeadings.includes(curVal)) dd.addOption(curVal, def.allowCustom ? curVal : `${curVal} (missing)`);
           dd.setValue(curVal);
+          updateWarn(curVal);
           dd.onChange(async (val) => {
-            valuesObj[def.key] = val;
+            const dv = this.defaultOf(keyPath);
+            const nextVal = !val && dv !== undefined ? dv : val;
+            valuesObj[def.key] = nextVal;
+            if (nextVal !== val && ddComp) ddComp.setValue(nextVal);
             await this.plugin.saveSettings();
-            const existsNow = !val || templateHeadings.includes(val) || Boolean(def.allowCustom);
-            this.setRowWarning(warnEl, existsNow ? "" : `Heading "${val}" was not found in ${cleanPath}.`);
+            updateWarn(nextVal);
+            defCtrl.refresh();
+            if (typeof onSummaryChange === "function") onSummaryChange();
           });
         });
       }
     }
 
-    renderTaskSections(hostEl) {
-      const s = this.plugin.settings;
-      this.renderSectionDropdowns(hostEl, s.templates.task, "Task template", TASK_SECTION_DEFS, s.taskSections);
-    }
-
-    renderDailySections(hostEl) {
-      const s = this.plugin.settings;
-      this.renderSectionDropdowns(hostEl, s.templates.daily, "Daily template", DAILY_SECTION_DEFS, s.daily.sections);
-    }
-
-    renderFolderList(containerEl, label, desc, listArr, addLabel) {
-      new Setting(containerEl).setName(label).setDesc(desc).setClass("ikw-sublist-header");
+    renderFolderList(containerEl, anchorId, label, desc, listArr, addLabel) {
+      const head = new Setting(containerEl).setName(label).setDesc(desc).setClass("ikw-sublist-header");
+      head.settingEl.dataset.ikwAnchor = anchorId;
       const listEl = containerEl.createDiv("ikw-list");
-      if (listArr.length === 0) {
-        const emptyEl = listEl.createDiv("ikw-empty-hint");
-        emptyEl.textContent = "Not set";
-      } else {
+
+      const rebuild = () => {
+        listEl.empty();
+        if (listArr.length === 0) {
+          listEl.createDiv("ikw-empty-hint").textContent = "Not set";
+          return;
+        }
         listArr.forEach((folderPath, idx) => {
           const row = new Setting(listEl).setClass("ikw-list-row");
           row.infoEl.remove();
           const warnEl = this.createWarningEl(listEl);
-
           const refreshFolder = (val) => {
             const clean = normRel(val);
-            if (!clean) this.setRowWarning(warnEl, "");
-            else if (!this.folderExists(clean)) this.setRowWarning(warnEl, `Folder not found: ${clean}`);
-            else this.setRowWarning(warnEl, "");
+            this.setRowWarning(warnEl, clean && !this.folderExists(clean) ? `Folder not found: ${clean}.` : "");
           };
-
           row.addText((text) => {
             text.setPlaceholder("Folder path").setValue(folderPath || "");
             text.inputEl.addClass("ikw-path-input");
-            const onInput = (val) => {
+            const apply = (val, immediate) => {
               listArr[idx] = normRel(val);
-              this.plugin.saveSettingsDebounced();
+              if (immediate) this.plugin.saveSettings();
+              else this.plugin.saveSettingsDebounced();
               refreshFolder(listArr[idx]);
             };
-            const onPick = async (val) => {
-              listArr[idx] = normRel(val);
-              await this.plugin.saveSettings();
-              refreshFolder(listArr[idx]);
-            };
-            text.onChange(onInput);
-            new PathSuggest(this.app, text.inputEl, () => this.listFolderPaths(), onPick);
+            text.onChange((val) => apply(val, false));
+            new PathSuggest(this.app, text.inputEl, () => this.listFolderPaths(), (val) => apply(val, true));
           });
-
           row.addExtraButton((btn) =>
-            btn
-              .setIcon("trash")
-              .setTooltip("Remove")
-              .onClick(async () => {
-                listArr.splice(idx, 1);
-                await this.plugin.saveSettings();
-                this.display();
-              })
+            btn.setIcon("trash").setTooltip("Remove").onClick(async () => {
+              listArr.splice(idx, 1);
+              await this.plugin.saveSettings();
+              rebuild();
+            })
           );
-
           refreshFolder(folderPath);
         });
-      }
+      };
 
+      rebuild();
       new Setting(containerEl).setClass("ikw-list-add-row").addButton((btn) =>
         btn.setButtonText(addLabel).onClick(async () => {
           listArr.push("");
           await this.plugin.saveSettings();
-          this.display();
+          rebuild();
         })
       );
     }

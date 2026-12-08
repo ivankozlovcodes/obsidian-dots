@@ -266,6 +266,27 @@ function register(api) {
   // 3. Agent sessions settings section (with one-time migration from legacy workTools)
   api.registerSettingsSection({
     id: "agent-sessions",
+    title: "Agent sessions",
+    desc: "Show live agent sessions and open notes in Herdr.",
+    isEnabled: (s) => Boolean(s.agents?.enabled),
+    setEnabled: (s, val) => {
+      if (!s.agents) s.agents = createEmptyAgentsSettings();
+      s.agents.enabled = Boolean(val);
+    },
+    status: (s, tab) => {
+      if (!s.agents?.enabled) return { tone: "muted", label: "Off" };
+      const ls = W.normRel(s.agents.launcherScript || "");
+      return ls && tab.fileExists(ls) ? { tone: "ok", label: "On" } : { tone: "warn", label: "Needs setup" };
+    },
+    searchItems: [
+      { id: "agents.launcherScript", label: "Launcher script", desc: "Script inside the vault that opens a note in a Herdr session." },
+      { id: "agents.agentName", label: "Agent name", desc: "Name of the agent to track in Herdr. Leave blank to show every active agent." },
+      { id: "agents.agentLabel", label: "Agent label", desc: 'Word shown in empty-state messages, such as "No <word> agents working".' },
+      { id: "agents.promptPrefix", label: "Prompt prefix", desc: "Text placed before the note path when starting an agent, such as a slash command." },
+      { id: "agents.agentCommand", label: "Agent command", desc: "Command and arguments to start an agent locally, one per line. Put {prompt} where the prompt goes." },
+      { id: "agents.agentBinaries", label: "Agent binaries", desc: "Optional full paths to try for the first command word, one per line. The first executable found is used." },
+      { id: "agents.machines", label: "Machines", desc: 'Remote machine commands, one per line as machine: ["command", "{prompt}"].' },
+    ],
 
     normalize(raw, settings) {
       const hasAgents = Boolean(raw && raw.agents && typeof raw.agents === "object" && !Array.isArray(raw.agents));
@@ -306,141 +327,82 @@ function register(api) {
     },
 
     countChanged(before, after, cmp) {
-      cmp(before.agents?.enabled, after.agents?.enabled);
-      cmp(before.agents?.launcherScript, after.agents?.launcherScript);
-      cmp(before.agents?.agentName, after.agents?.agentName);
-      cmp(before.agents?.agentLabel, after.agents?.agentLabel);
-      cmp(before.agents?.promptPrefix, after.agents?.promptPrefix);
-      cmp(before.agents?.agentCommand, after.agents?.agentCommand);
-      cmp(before.agents?.agentBinaries, after.agents?.agentBinaries);
-      cmp(before.agents?.machines, after.agents?.machines);
+      for (const k of ["enabled", "launcherScript", "agentName", "agentLabel", "promptPrefix", "agentCommand", "agentBinaries", "machines"]) {
+        cmp(before.agents?.[k], after.agents?.[k]);
+      }
     },
 
-    render(containerEl, tab) {
+    render(drawerEl, tab, opts = {}) {
       const s = plugin.settings;
       if (!s.agents) s.agents = createEmptyAgentsSettings();
+      const refreshStatus = typeof opts.refreshStatus === "function" ? opts.refreshStatus : () => {};
 
-      new Setting(containerEl).setName("Agent sessions").setHeading();
-      let fieldsEl = null;
+      tab.renderFilePickerRow(
+        drawerEl,
+        "Launcher script",
+        "Script inside the vault that opens a note in a Herdr session.",
+        () => s.agents.launcherScript,
+        (val) => { s.agents.launcherScript = val; },
+        () => tab.listScriptPaths(),
+        () => refreshStatus(),
+        "Script not found",
+        { anchorId: "agents.launcherScript" }
+      );
 
-      const renderFields = () => {
-        if (!fieldsEl) return;
-        fieldsEl.empty();
-        if (!s.agents.enabled) return;
-
-        tab.renderFilePickerRow(
-          fieldsEl,
-          "Launcher script",
-          "Script inside the vault that opens a note in a Herdr session.",
-          () => s.agents.launcherScript,
-          (val) => {
-            s.agents.launcherScript = val;
-          },
-          () => tab.listScriptPaths(),
-          null,
-          "Script not found"
+      const textFields = [
+        ["agentName", "Agent name", "Name of the agent to track in Herdr. Leave blank to show every active agent.", "Any agent"],
+        ["agentLabel", "Agent label", 'Word shown in empty-state messages, such as "No <word> agents working".', "agent"],
+        ["promptPrefix", "Prompt prefix", "Text placed before the note path when starting an agent, such as a slash command.", ""],
+      ];
+      for (const [key, label, desc, placeholder] of textFields) {
+        tab.renderTextRow(
+          drawerEl,
+          label,
+          desc,
+          () => s.agents[key] || "",
+          (val) => { s.agents[key] = val; },
+          { anchorId: `agents.${key}`, placeholder }
         );
+      }
 
-        new Setting(fieldsEl)
-          .setName("Agent name")
-          .setDesc("Herdr terminal agent value to match; leave empty to match any terminal that reports an agent.")
-          .addText((text) => {
-            text.setPlaceholder("Any agent").setValue(s.agents.agentName || "");
-            text.onChange((val) => {
-              s.agents.agentName = val.trim();
-              plugin.saveSettingsDebounced();
-            });
-          });
-
-        new Setting(fieldsEl)
-          .setName("Agent label")
-          .setDesc('Word used in status messages such as "No <label> agents working or waiting on you."')
-          .addText((text) => {
-            text.setPlaceholder("agent").setValue(s.agents.agentLabel || "");
-            text.onChange((val) => {
-              s.agents.agentLabel = val.trim();
-              plugin.saveSettingsDebounced();
-            });
-          });
-
-        new Setting(fieldsEl)
-          .setName("Prompt prefix")
-          .setDesc("Text put before the note path in the prompt the agent starts with, for example a slash command. Empty: the prompt starts with the note path.")
-          .addText((text) => {
-            text.setValue(s.agents.promptPrefix || "");
-            text.onChange((val) => {
-              s.agents.promptPrefix = val.trim();
-              plugin.saveSettingsDebounced();
-            });
-          });
-
-        new Setting(fieldsEl)
-          .setName("Agent command")
-          .setDesc("Local argv to start an agent, one item per line. Use {prompt} where the prompt goes.")
-          .addTextArea((ta) => {
-            ta.setPlaceholder("agent-cli\n-i\n{prompt}").setValue((s.agents.agentCommand || []).join("\n"));
-            ta.inputEl.rows = 4;
-            ta.onChange((val) => {
-              s.agents.agentCommand = val
-                .split(/\r?\n/)
-                .map((line) => line.trim())
-                .filter(Boolean);
-              plugin.saveSettingsDebounced();
-            });
-          });
-
-        new Setting(fieldsEl)
-          .setName("Agent binaries")
-          .setDesc("Optional candidate paths for argv[0], one per line. The first executable file found replaces argv[0].")
-          .addTextArea((ta) => {
-            ta.setPlaceholder("/usr/local/bin/agent-cli\n~/.local/bin/agent-cli").setValue(
-              (s.agents.agentBinaries || []).join("\n")
-            );
-            ta.inputEl.rows = 3;
-            ta.onChange((val) => {
-              s.agents.agentBinaries = val
-                .split(/\r?\n/)
-                .map((line) => line.trim())
-                .filter(Boolean);
-              plugin.saveSettingsDebounced();
-            });
-          });
-
-        const machinesSetting = new Setting(fieldsEl)
-          .setName("Machines")
-          .setDesc('Remote machine launchers, one per line as name: ["arg1", "{prompt}"].');
-        const machinesWarn = tab.createWarningEl(fieldsEl);
-        machinesSetting.addTextArea((ta) => {
-          ta.setPlaceholder('remote: ["/bin/bash", "-lc", "agent-cli \"$0\"", "{prompt}"]').setValue(
-            formatMachinesText(s.agents.machines)
-          );
-          ta.inputEl.rows = 3;
+      const listAreas = [
+        ["agentCommand", "Agent command", "Command and arguments to start an agent locally, one per line. Put {prompt} where the prompt goes.", "agent-cli\n-i\n{prompt}", 4],
+        ["agentBinaries", "Agent binaries", "Optional full paths to try for the first command word, one per line. The first executable found is used.", "/usr/local/bin/agent-cli\n~/.local/bin/agent-cli", 3],
+      ];
+      for (const [key, label, desc, placeholder, rows] of listAreas) {
+        const row = new Setting(drawerEl).setName(label).setDesc(desc);
+        row.settingEl.dataset.ikwAnchor = `agents.${key}`;
+        row.addTextArea((ta) => {
+          ta.setPlaceholder(placeholder).setValue((s.agents[key] || []).join("\n"));
+          ta.inputEl.rows = rows;
           ta.onChange((val) => {
-            const parsed = parseMachinesText(val);
-            if (!parsed.ok) {
-              tab.setRowWarning(machinesWarn, parsed.error);
-              return;
-            }
-            tab.setRowWarning(machinesWarn, "");
-            s.agents.machines = parsed.machines;
+            s.agents[key] = val.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
             plugin.saveSettingsDebounced();
           });
         });
-      };
+      }
 
-      new Setting(containerEl)
-        .setName("Enable agent sessions")
-        .setDesc("Turn on Herdr session status, focusing, and note launchers.")
-        .addToggle((toggle) => {
-          toggle.setValue(Boolean(s.agents.enabled)).onChange(async (val) => {
-            s.agents.enabled = Boolean(val);
-            await plugin.saveSettings();
-            renderFields();
-          });
+      const machinesRow = new Setting(drawerEl)
+        .setName("Machines")
+        .setDesc('Remote machine commands, one per line as machine: ["command", "{prompt}"].');
+      machinesRow.settingEl.dataset.ikwAnchor = "agents.machines";
+      const machinesWarn = tab.createWarningEl(drawerEl);
+      machinesRow.addTextArea((ta) => {
+        ta.setPlaceholder('remote: ["/bin/bash", "-lc", "agent-cli \"$0\"", "{prompt}"]').setValue(
+          formatMachinesText(s.agents.machines)
+        );
+        ta.inputEl.rows = 3;
+        ta.onChange((val) => {
+          const parsed = parseMachinesText(val);
+          if (!parsed.ok) {
+            tab.setRowWarning(machinesWarn, parsed.error);
+            return;
+          }
+          tab.setRowWarning(machinesWarn, "");
+          s.agents.machines = parsed.machines;
+          plugin.saveSettingsDebounced();
         });
-
-      fieldsEl = containerEl.createDiv();
-      renderFields();
+      });
     },
   });
 
