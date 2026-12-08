@@ -2,7 +2,7 @@
   "alwaysUpdateLinks": true,
   "promptDelete": false,
   "showInlineTitle": true,
-  "showLineNumber": true,
+  "showLineNumber": false,
   "vimMode": true,
   "pdfExportSettings": {
     "includeName": true,

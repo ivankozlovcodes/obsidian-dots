@@ -11,12 +11,12 @@
   "user_scripts_folder": "",
   "folder_templates": [
     {
-      "folder": "Notes/daily",
-      "template": "templates/week.md"
+      "folder": "00-inbox/2026",
+      "template": "_/templates/00-inbox/daily.md"
     },
     {
-      "folder": "\"3 Resources\"",
-      "template": "templates/Resource.md"
+      "folder": "00-inbox",
+      "template": "_/templates/00-inbox/mobile-note.md"
     }
   ],
   "file_templates": [],

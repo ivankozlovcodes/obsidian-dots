@@ -19,7 +19,7 @@
     "area": "_/templates/10-area.md",
     "resource": "_/templates/30-resource.md",
     "issue": "_/templates/81-issue.md",
-    "daily": "_/templates/00-inbox/daily-work.md"
+    "daily": "_/templates/00-inbox/daily.md"
   },
   "daily": {
     "home": "HOME.md",

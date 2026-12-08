@@ -5,7 +5,7 @@ graph-presets-plugin: basic
 
 ---
 ```yaml:graph-preset
-collapse-filter: true
+collapse-filter: false
 search: ""
 showTags: false
 showAttachments: false
