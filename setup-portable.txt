@@ -46,6 +46,7 @@ templates/20-project.md
 templates/20-task.md
 templates/30-resource.md
 templates/81-issue.md
+templates/general note.md
 templates/wiki/*.md
 
 # Never travel (generated outputs, widget state, logs, OS metadata)

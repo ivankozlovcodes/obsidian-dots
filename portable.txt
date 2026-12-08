@@ -8,7 +8,6 @@ core-plugins.json
 core-plugins-migration.json
 daily-notes.json
 global-search.json
-graph.json
 hotkeys.json
 note-composer.json
 switcher.json
