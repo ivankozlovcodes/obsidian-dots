@@ -36,7 +36,7 @@ scripts/*.js
 tasks/queries.md
 
 # Portable templates (private overlay templates live in overlay manifests)
-templates/00-daily-note.md
+templates/00-inbox/daily-work.md
 templates/10-area.md
 templates/20-project.md
 templates/20-task.md

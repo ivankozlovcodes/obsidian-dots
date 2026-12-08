@@ -1,10 +1,6 @@
 ---
-created: "{{date}}"
-aliases:
-  - "{{date}}"
-template: "[[_/templates/00-daily-note|00-daily-note]]"
+created: <% tp.date.now("YYYY-MM-DD") %>
 ---
-
 ---
 ```ik-widgets
 daily-header
