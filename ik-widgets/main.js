@@ -6,6 +6,58 @@ const obsidian = require("obsidian");
 
 const BLOCKED_OPTION_KEYS = new Set(["__proto__", "constructor", "prototype"]);
 
+// Shared defaults ship with the plugin in defaults.json. A vault's data.json
+// keeps only the values that differ, so a blank field means "use the default".
+function isPlainObject(v) {
+  return Boolean(v) && typeof v === "object" && !Array.isArray(v);
+}
+
+function isBlankSetting(v) {
+  return v === "" || v === null || v === undefined || (Array.isArray(v) && v.length === 0);
+}
+
+function readDefaults(pluginDir) {
+  try {
+    const raw = JSON.parse(fs.readFileSync(path.join(pluginDir, "defaults.json"), "utf8"));
+    return isPlainObject(raw) ? raw : {};
+  } catch {
+    return {};
+  }
+}
+
+// Fills the blank fields of `settings` from `defaults`, in place.
+function fillFromDefaults(settings, defaults) {
+  for (const [k, dv] of Object.entries(defaults)) {
+    if (BLOCKED_OPTION_KEYS.has(k)) continue;
+    if (isPlainObject(dv)) {
+      if (isPlainObject(settings[k])) fillFromDefaults(settings[k], dv);
+      else if (isBlankSetting(settings[k])) settings[k] = JSON.parse(JSON.stringify(dv));
+    } else if (isBlankSetting(settings[k])) {
+      settings[k] = Array.isArray(dv) ? [...dv] : dv;
+    }
+  }
+  return settings;
+}
+
+// Returns a copy of `settings` without the values that equal their default.
+function withoutDefaults(settings, defaults) {
+  const out = JSON.parse(JSON.stringify(settings));
+  const strip = (node, defs) => {
+    for (const [k, dv] of Object.entries(defs)) {
+      if (BLOCKED_OPTION_KEYS.has(k) || !(k in node)) continue;
+      if (isPlainObject(dv)) {
+        if (!isPlainObject(node[k])) continue;
+        strip(node[k], dv);
+        if (Object.keys(node[k]).length === 0) delete node[k];
+      } else if (JSON.stringify(node[k]) === JSON.stringify(dv)) {
+        delete node[k];
+      }
+    }
+  };
+  strip(out, defaults);
+  return out;
+}
+
 function sanitizeJsonValue(val, depth = 0) {
   if (val === null || val === undefined) return val;
   if (typeof val !== "object") return val;
@@ -238,13 +290,17 @@ class IkWidgetsPlugin extends obsidian.Plugin {
       new obsidian.Notice("ik/widgets: settings file could not be read; starting with empty settings.", 8000);
       saved = null;
     }
-    this.settings = this.settingsMod.normalizeSettings(saved);
+    this.defaults = readDefaults(pluginDir);
+    this.settings = fillFromDefaults(this.settingsMod.normalizeSettings(saved), this.defaults);
     this.lib = createLib(this);
 
     this.loadWidgets(pluginDir, loadSibling);
     this.loadExtensions(pluginDir, loadSibling);
     if (this.extensionSettingsSections.length > 0) {
-      this.settings = this.settingsMod.normalizeSettings(saved, this.extensionSettingsSections);
+      this.settings = fillFromDefaults(
+        this.settingsMod.normalizeSettings(saved, this.extensionSettingsSections),
+        this.defaults
+      );
     }
 
     this.addSettingTab(new this.settingsMod.IkWidgetsSettingTab(this.app, this));
@@ -647,7 +703,7 @@ class IkWidgetsPlugin extends obsidian.Plugin {
     }
     if (this.savePending && this.settings) {
       this.savePending = false;
-      this.saveData(this.settings).catch(() => {});
+      this.saveData(this.settingsToSave()).catch(() => {});
     }
     if (this.refreshTimer) {
       clearTimeout(this.refreshTimer);
@@ -689,13 +745,17 @@ class IkWidgetsPlugin extends obsidian.Plugin {
     this.loadedSiblingPaths = [];
   }
 
+  settingsToSave() {
+    return withoutDefaults(this.settings, this.defaults || {});
+  }
+
   async saveSettings() {
     if (this.saveTimer) {
       clearTimeout(this.saveTimer);
       this.saveTimer = null;
     }
     this.savePending = false;
-    await this.saveData(this.settings);
+    await this.saveData(this.settingsToSave());
     if (this.lib) this.lib.clearCaches();
     this.scheduleRefresh(true);
   }
@@ -707,7 +767,7 @@ class IkWidgetsPlugin extends obsidian.Plugin {
       this.saveTimer = null;
       if (!this.savePending) return;
       this.savePending = false;
-      this.saveData(this.settings)
+      this.saveData(this.settingsToSave())
         .then(() => {
           if (this.lib) this.lib.clearCaches();
           this.scheduleRefresh(false);

@@ -25,11 +25,11 @@ A code block naming an unknown widget renders one neutral line (`Unknown widget:
 1. Copy the `ik-widgets/` folder (including `widgets/`, and any optional `extensions/`) into `<vault>/.obsidian/plugins/ik-widgets/`.
 2. Reload Obsidian (or reload Community plugins in Settings).
 3. Enable **ik/widgets** under **Settings -> Community plugins**.
-4. Open **Settings -> ik/widgets** and click **Import from settings notes** if the vault has `_/settings/*.md` notes, or pick each base, template, and folder directly.
+4. Open **Settings -> ik/widgets**. Bases, templates, headings, and property names start from `defaults.json`; set the owner, scratchpad, and archive/skip folders for this vault, and change any other field only where the vault differs. **Import from settings notes** still works in a vault that has legacy `_/settings/*.md` notes.
 
 ## Architecture
 
-- **Settings page** (`Settings -> ik/widgets`): stores all configuration per vault in `data.json`, covering note kinds (`.base` files with live note counts), templates, daily and inbox settings, task sections, optional wiki notes, priorities, archive/skip folders, owner identity, any extension-registered settings sections, and a collapsed **Note properties** section.
+- **Settings page** (`Settings -> ik/widgets`): shows the shared defaults from `defaults.json` with this vault's changes on top, and stores only those changes in `data.json`, covering note kinds (`.base` files with live note counts), templates, daily and inbox settings, task sections, optional wiki notes, priorities, archive/skip folders, owner identity, any extension-registered settings sections, and a collapsed **Note properties** section.
 - **Library** (`lib.js`): exposes the `W.*` helper surface, plugin-owned caches (`W.cache`), neutral `W.refs` and `W.agents` interfaces, and a lightweight `dv` stand-in backed by plugin settings.
 - **Auto-loaded widget & extension registry** (`main.js` + `widgets/*.js` + `extensions/*/index.js`): loads every `.js` file under `widgets/` and every `extensions/<name>/index.js` on plugin load, renders widgets in `ik-widgets` code blocks with per-widget option allowlists, tracks active blocks across note/folder renames and plugin reloads, isolates load/render errors per widget, and exposes `renderForTest(id, hostPath, input)` and `liveBlocksForTest(notePath)` for verification. See [`widgets/README.md`](./widgets/README.md).
 

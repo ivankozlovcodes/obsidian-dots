@@ -32,10 +32,6 @@ graph_presets/*.md
 # Command scripts for QuickAdd (they use the helpers of the widgets plugin)
 scripts/*.js
 
-# Per-vault settings notes (seeded on first apply if absent, never overwritten;
-# skipped on pull unless --include-settings is passed)
-settings/*.md
-
 # Obsidian Tasks query blocks
 tasks/queries.md
 
