@@ -1,0 +1,8 @@
+{
+  "enabled": true,
+  "showExplorerBadges": true,
+  "cardWidth": 240,
+  "hideCommentMarkers": true,
+  "autoInsertOnType": true,
+  "overrideToggleComment": true
+}

@@ -16,7 +16,6 @@
   "drift",
   "syncscroll",
   "better-backlinks",
-  "folder-links",
   "advanced-canvas",
   "obsidian-footnotes",
   "qmd-search",
@@ -34,9 +33,9 @@
   "drag-n-drop-lines",
   "rebuild-vault-index",
   "easy-copy",
-  "custom-folder-links",
   "obsidian-meta-bind-plugin",
   "contribution-graph",
   "tasks-map",
+  "folder-links",
   "config-sync"
 ]
