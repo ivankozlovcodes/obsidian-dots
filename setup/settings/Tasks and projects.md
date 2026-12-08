@@ -9,10 +9,10 @@ area template: "[[_/templates/10-area]]"
 issue template: "[[_/templates/81-issue]]"
 resource template: "[[_/templates/30-resource]]"
 archive folders:
-  - 90-archives
+  - "[[90-archives/sharps]]"
 skip folders:
   - .trash
-  - 80-ai
+  - "[[80-ai/START HERE]]"
   - tmp
 goal heading: "[[_/templates/20-task#Goal]]"
 waiting on heading: "[[_/templates/20-task#Waiting on]]"
@@ -26,6 +26,7 @@ project key: project
 created key: created
 completed key: completed
 completed at key: completed-at
+cls key: cls
 handed in by key: handed-in-by
 reviewed by key: reviewed-by
 area key: area
@@ -63,6 +64,7 @@ priority order:
 - created key: names the property recording when a note was created, and if wrong date sorting and age indicators break.
 - completed key: names the property marking a task completion date, and if wrong recently completed lists miss finished tasks.
 - completed at key: names the property recording a task completion timestamp, and if wrong time-ordered completion views lose precision.
+- cls key: names the property listing changelists attached to a task, and if wrong task review and completion checks miss linked changelists.
 - handed in by key: names the property recording which session submitted a task for review, and if wrong review handoff checks fail.
 - reviewed by key: names the property recording who reviewed a task, and if wrong completion checks cannot verify that a task was reviewed.
 - area key: names the property linking a project to its parent area, and if wrong area dashboards cannot list their projects.

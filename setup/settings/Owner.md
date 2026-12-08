@@ -2,8 +2,9 @@
 created: 2026-12-05
 creator: 9a49adf5-ce27-403c-8d96-fbf8cc5059a9
 description: Identity settings used to match blockers and ownership to the vault owner.
-owner handle: your-handle
+owner handle: ivankozlov
 owner words:
+  - ivan
   - human
   - me
   - my

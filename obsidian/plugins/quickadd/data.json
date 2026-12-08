@@ -67,43 +67,143 @@
       "icon": "pencil"
     },
     {
-      "id": "21f3292d-58f3-4047-842c-5f88e597eecd",
-      "name": "QuickCapture",
-      "type": "Capture",
-      "command": false,
-      "appendLink": false,
-      "captureTo": "0 Inbox/QuickNote - {{DATE:YYYY-MM-DD_HH-mm-ss}}",
-      "captureToActiveFile": false,
-      "activeFileWritePosition": "cursor",
-      "createFileIfItDoesntExist": {
-        "enabled": true,
-        "createWithTemplate": false,
-        "template": ""
-      },
-      "format": {
-        "enabled": false,
-        "format": ""
-      },
-      "insertAfter": {
-        "enabled": false,
-        "after": "",
-        "insertAtEnd": false,
-        "considerSubsections": false,
-        "createIfNotFound": false,
-        "createIfNotFoundLocation": "top"
-      },
-      "newLineCapture": {
-        "enabled": false,
-        "direction": "below"
-      },
-      "prepend": false,
-      "task": false,
-      "openFile": true,
-      "fileOpening": {
-        "location": "tab",
-        "direction": "vertical",
-        "mode": "default",
-        "focus": true
+      "id": "a6f2e8c1-4b7d-4e9a-9c31-8f5d2a1b4e07",
+      "name": "Archive Project",
+      "type": "Macro",
+      "command": true,
+      "runOnStartup": false,
+      "macro": {
+        "id": "b7e3f9d2-5c8e-4f0b-8d42-9a6e3b2c5f18",
+        "name": "Archive Project",
+        "commands": [
+          {
+            "name": "archive-project",
+            "type": "UserScript",
+            "id": "c8f4a0e3-6d9f-4a1c-9e53-0b7f4c3d6a29",
+            "path": "_/scripts/archive-project.js",
+            "settings": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "d1a4b7c2-8e3f-4a91-b2c5-6f8e9d0a1b2c",
+      "name": "New Project",
+      "type": "Macro",
+      "command": true,
+      "runOnStartup": false,
+      "macro": {
+        "id": "e2b5c8d3-9f4a-4b02-c3d6-7a9f0e1b2c3d",
+        "name": "New Project",
+        "commands": [
+          {
+            "name": "new-project-wizard",
+            "type": "UserScript",
+            "id": "f3c6d9e4-0a5b-4c13-d4e7-8b0a1f2c3d4e",
+            "path": "_/scripts/new-project-wizard.js",
+            "settings": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "f8930f2c-a3f8-41b4-a3d7-19b1ffd3c40d",
+      "name": "New Area",
+      "type": "Macro",
+      "command": true,
+      "runOnStartup": false,
+      "macro": {
+        "id": "fb7d402f-2b6f-4ae7-9e25-8b763d4ff6ac",
+        "name": "New Area",
+        "commands": [
+          {
+            "name": "new-area",
+            "type": "UserScript",
+            "id": "cc4fd6ab-6075-41f4-8ddb-8df4cad54df7",
+            "path": "_/scripts/new-area.js",
+            "settings": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "ae64fc07-8b95-42ef-a08a-cb472ced3b76",
+      "name": "New Task",
+      "type": "Macro",
+      "command": true,
+      "runOnStartup": false,
+      "macro": {
+        "id": "d7139086-8f62-4acd-8ea5-886abd864571",
+        "name": "New Task",
+        "commands": [
+          {
+            "name": "new-task",
+            "type": "UserScript",
+            "id": "15de0505-8ee9-4399-a3fe-267f2f48649d",
+            "path": "_/scripts/new-task.js",
+            "settings": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "3b1a337f-0141-40a3-8a9a-5de7785d207b",
+      "name": "New Resource",
+      "type": "Macro",
+      "command": true,
+      "runOnStartup": false,
+      "macro": {
+        "id": "8ca2e7ba-4fa9-45b5-8d65-3fa41448d2c7",
+        "name": "New Resource",
+        "commands": [
+          {
+            "name": "new-resource",
+            "type": "UserScript",
+            "id": "92e9d310-2e45-4e0a-b7bf-e0ace1c66aed",
+            "path": "_/scripts/new-resource.js",
+            "settings": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "9a4c2e81-7b3d-4f10-8e52-3c6a9d1f4b02",
+      "name": "Jump to project or task",
+      "type": "Macro",
+      "command": true,
+      "runOnStartup": false,
+      "macro": {
+        "id": "8b5d3f92-6a4e-4021-9f63-4d7b0e2a5c13",
+        "name": "Jump to project or task",
+        "commands": [
+          {
+            "name": "jump-to-project-or-task",
+            "type": "UserScript",
+            "id": "7c6e4a03-5b5f-4132-a074-5e8c1f3b6d24",
+            "path": "_/scripts/jump-to-project-or-task.js",
+            "settings": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "4e8b2c71-6a1d-4f93-9b24-1d7e5a3c8f10",
+      "name": "New Issue",
+      "type": "Macro",
+      "command": true,
+      "runOnStartup": false,
+      "macro": {
+        "id": "5f9c3d82-7b2e-40a4-a035-2e8f6b4d9021",
+        "name": "New Issue",
+        "commands": [
+          {
+            "name": "new-issue",
+            "type": "UserScript",
+            "id": "6a0d4e93-8c3f-41b5-b146-3f907c5ea132",
+            "path": "_/scripts/new-issue.js",
+            "settings": {}
+          }
+        ]
       }
     }
   ],
@@ -245,6 +345,83 @@
             "maxTokens": 200000,
             "maxOutputTokens": 100000,
             "supportsTemperature": false
+          }
+        ],
+        "autoSyncModels": true,
+        "modelSource": "modelsDev"
+      },
+      {
+        "id": "gemini",
+        "name": "Gemini",
+        "endpoint": "https://generativelanguage.googleapis.com",
+        "kind": "gemini",
+        "apiKey": "",
+        "models": [
+          {
+            "name": "gemini-3.8-flash",
+            "maxTokens": 1048576,
+            "maxOutputTokens": 65536,
+            "supportsTemperature": true
+          },
+          {
+            "name": "gemini-3.7-flash",
+            "maxTokens": 1048576,
+            "maxOutputTokens": 65536,
+            "supportsTemperature": true
+          },
+          {
+            "name": "gemini-3.6-flash",
+            "maxTokens": 1048576,
+            "maxOutputTokens": 65536,
+            "supportsTemperature": true
+          },
+          {
+            "name": "gemini-3.5-flash",
+            "maxTokens": 1048576,
+            "maxOutputTokens": 65536,
+            "supportsTemperature": true
+          },
+          {
+            "name": "gemini-3.5-flash-lite",
+            "maxTokens": 1048576,
+            "maxOutputTokens": 65536,
+            "supportsTemperature": true
+          },
+          {
+            "name": "gemini-3.1-pro-preview",
+            "maxTokens": 1048576,
+            "maxOutputTokens": 65536,
+            "supportsTemperature": true
+          },
+          {
+            "name": "gemini-3.1-flash-lite",
+            "maxTokens": 1048576,
+            "maxOutputTokens": 65536,
+            "supportsTemperature": true
+          },
+          {
+            "name": "gemini-3-flash-preview",
+            "maxTokens": 1048576,
+            "maxOutputTokens": 65536,
+            "supportsTemperature": true
+          },
+          {
+            "name": "gemini-2.5-pro",
+            "maxTokens": 1048576,
+            "maxOutputTokens": 65536,
+            "supportsTemperature": true
+          },
+          {
+            "name": "gemini-2.5-flash",
+            "maxTokens": 1048576,
+            "maxOutputTokens": 65536,
+            "supportsTemperature": true
+          },
+          {
+            "name": "gemini-2.5-flash-lite",
+            "maxTokens": 1048576,
+            "maxOutputTokens": 65536,
+            "supportsTemperature": true
           }
         ],
         "autoSyncModels": true,

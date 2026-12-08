@@ -10,7 +10,7 @@
   "showMenuActions": true,
   "showSuggestionIcons": false,
   "showQuickSwitcherIcons": true,
-  "showMoveFileIcons": false,
+  "showMoveFileIcons": true,
   "showItemName": "desktop",
   "useSearchKeywords": "on",
   "maxSearchResults": 100,
