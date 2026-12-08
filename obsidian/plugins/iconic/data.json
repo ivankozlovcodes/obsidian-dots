@@ -10,7 +10,7 @@
   "showMenuActions": true,
   "showSuggestionIcons": false,
   "showQuickSwitcherIcons": true,
-  "showMoveFileIcons": true,
+  "showMoveFileIcons": false,
   "showItemName": "desktop",
   "useSearchKeywords": "on",
   "maxSearchResults": 100,
@@ -33,6 +33,38 @@
     }
   },
   "fileIcons": {
+    "00-inbox": {
+      "icon": "lucide-mail-open",
+      "color": "yellow"
+    },
+    "10-areas": {
+      "icon": "lucide-square-activity",
+      "color": "green"
+    },
+    "20-projects": {
+      "icon": "lucide-briefcase",
+      "color": "red"
+    },
+    "30-resources": {
+      "icon": "lucide-library",
+      "color": "blue"
+    },
+    "80-ai": {
+      "icon": "lucide-bot",
+      "color": "purple"
+    },
+    "81-issues": {
+      "icon": "lucide-bug",
+      "color": "orange"
+    },
+    "82-skills": {
+      "icon": "lucide-book-a",
+      "color": "pink"
+    },
+    "90-archives": {
+      "icon": "lucide-archive",
+      "color": "gray"
+    },
     "HOME.md": {
       "icon": "lucide-home",
       "color": "cyan"
@@ -52,20 +84,12 @@
     "_": {
       "icon": "lucide-wrench"
     },
-    "archive": {
-      "icon": "lucide-archive",
-      "color": "#151619"
-    },
-    "inbox": {
-      "icon": "lucide-mail-open",
-      "color": "yellow"
-    },
     "projects": {
       "icon": "lucide-briefcase",
       "color": "red"
     },
-    "skills": {
-      "icon": "lucide-book-a",
+    "wiki": {
+      "icon": "🌎",
       "color": "pink"
     }
   },
@@ -75,10 +99,28 @@
     "status": {
       "icon": "lucide-info",
       "color": "red"
+    },
+    "type": {
+      "icon": "lucide-type-outline"
     }
   },
   "ribbonIcons": {},
   "fileRules": [
+    {
+      "id": "ggQiG",
+      "name": "HUMAN.md",
+      "match": "all",
+      "conditions": [
+        {
+          "source": "name",
+          "operator": "is",
+          "value": "HUMAN"
+        }
+      ],
+      "enabled": true,
+      "icon": "lucide-person-standing",
+      "color": "green"
+    },
     {
       "id": "2KxOQ",
       "name": "SKILL.md",

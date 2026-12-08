@@ -34,24 +34,6 @@
       "key": "P"
     }
   ],
-  "daily-notes": [
-    {
-      "modifiers": [
-        "Mod",
-        "Shift"
-      ],
-      "key": "D"
-    }
-  ],
-  "daily-notes:goto-next": [
-    {
-      "modifiers": [
-        "Mod",
-        "Shift"
-      ],
-      "key": "ArrowRight"
-    }
-  ],
   "daily-notes:goto-prev": [
     {
       "modifiers": [
@@ -111,7 +93,52 @@
         "Mod",
         "Shift"
       ],
-      "key": "M"
+      "key": "B"
+    }
+  ],
+  "templater-obsidian:insert-templater": [
+    {
+      "modifiers": [
+        "Alt",
+        "Shift"
+      ],
+      "key": "E"
+    }
+  ],
+  "daily-notes:goto-next": [
+    {
+      "modifiers": [
+        "Mod",
+        "Shift"
+      ],
+      "key": "ArrowRight"
+    }
+  ],
+  "obsidian-tasks-plugin:toggle-done": [
+    {
+      "modifiers": [
+        "Mod",
+        "Shift"
+      ],
+      "key": "A"
+    }
+  ],
+  "editor:cycle-list-checklist": [
+    {
+      "modifiers": [
+        "Mod",
+        "Shift"
+      ],
+      "key": "C"
+    }
+  ],
+  "workspace:copy-path": [
+    {
+      "modifiers": [
+        "Ctrl",
+        "Shift"
+      ],
+      "key": "C"
     }
   ],
   "file-explorer:reveal-active-file": [
@@ -123,14 +150,30 @@
       "key": "E"
     }
   ],
-  "folders2graph:toggle-heading-nodes": [],
-  "homepage:open-homepage": [
+  "comments:add": [
     {
       "modifiers": [
-        "Mod",
-        "Shift"
+        "Alt",
+        "Mod"
       ],
-      "key": "H"
+      "key": "M"
+    }
+  ],
+  "side-comments:add-highlight": [
+    {
+      "modifiers": [
+        "Alt",
+        "Mod"
+      ],
+      "key": "M"
+    }
+  ],
+  "file-explorer:move-file": [
+    {
+      "modifiers": [
+        "Mod"
+      ],
+      "key": "M"
     }
   ],
   "note-composer:split-file": [
@@ -245,7 +288,45 @@
       "key": "C"
     }
   ],
-  "workspace:move-to-new-window": [
+  "folders2graph:toggle-heading-nodes": [],
+  "app:delete-file": [
+    {
+      "modifiers": [
+        "Alt",
+        "Mod",
+        "Shift"
+      ],
+      "key": "D"
+    }
+  ],
+  "daily-notes": [
+    {
+      "modifiers": [
+        "Ctrl",
+        "Shift"
+      ],
+      "key": "D"
+    }
+  ],
+  "better-backlinks:open-sidebar": [
+    {
+      "modifiers": [
+        "Mod",
+        "Shift"
+      ],
+      "key": "O"
+    }
+  ],
+  "editor:toggle-comments": [
+    {
+      "modifiers": [
+        "Alt",
+        "Mod"
+      ],
+      "key": "M"
+    }
+  ],
+  "workspace:split-horizontal": [
     {
       "modifiers": [
         "Mod",
@@ -254,12 +335,13 @@
       "key": "\\"
     }
   ],
-  "workspace:split-vertical": [
+  "obsidian-tasks-plugin:set-status-symbol-to--": [
     {
       "modifiers": [
-        "Mod"
+        "Ctrl",
+        "Shift"
       ],
-      "key": "\\"
+      "key": "X"
     }
   ]
 }

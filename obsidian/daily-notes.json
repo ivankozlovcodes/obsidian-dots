@@ -1,3 +1,5 @@
 {
-  "folder": "00-inbox/2026"
+  "folder": "00-inbox/2026",
+  "template": "_/templates/00-daily-note.md",
+  "format": ""
 }

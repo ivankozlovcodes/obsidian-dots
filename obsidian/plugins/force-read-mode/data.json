@@ -1,3 +1,6 @@
 {
-  "targetFolderPaths": []
+  "targetFolderPaths": [
+    "HOME.md",
+    "projects/**/\\(T\\)*.md"
+  ]
 }

@@ -1,0 +1,10 @@
+{
+  "id": "file-undo",
+  "name": "File Undo",
+  "version": "1.0.1",
+  "minAppVersion": "0.15.0",
+  "description": "Undo recent file deletions and moves (renames).",
+  "author": "Antigravity AI",
+  "authorUrl": "",
+  "isDesktopOnly": false
+}

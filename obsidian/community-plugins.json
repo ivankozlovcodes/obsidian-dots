@@ -27,10 +27,20 @@
   "nldates-redux",
   "drift",
   "better-backlinks",
+  "folder-links",
+  "advanced-canvas",
+  "obsidian-footnotes",
+  "qmd-search",
+  "inline-vars",
   "kanban-bases-view",
   "obsidian-columns",
-  "iconic",
   "single-choice-property",
   "bases-toolbox",
-  "force-read-mode"
+  "folders2graph",
+  "file-undo",
+  "inline-review-comment",
+  "quickadd",
+  "iconic",
+  "ik-widgets",
+  "drag-n-drop-lines"
 ]

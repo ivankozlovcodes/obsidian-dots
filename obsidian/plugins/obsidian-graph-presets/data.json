@@ -1,28 +1,7 @@
 {
   "version": "0.8.0",
   "data": {
-    "presets": {
-      "1795254804501": {
-        "applied": 1795567472317,
-        "target": "global"
-      },
-      "1782511023373": {
-        "applied": 1795567476952,
-        "target": "global"
-      },
-      "1782771554590": {
-        "applied": 1795475401254,
-        "target": "local"
-      },
-      "1795251339458": {
-        "applied": 1795301061365,
-        "target": "global"
-      },
-      "1795252563638": {
-        "applied": 1795307587230,
-        "target": "local"
-      }
-    }
+    "presets": {}
   },
   "preferences": {
     "enablePresetCommands": true,

@@ -88,6 +88,10 @@
     "TQ_show_urgency": "checkbox",
     "Type": "text",
     "updated": "datetime",
-    "URL": "text"
+    "cls": "multitext",
+    "bugs": "multitext",
+    "TQ_show_toolbar": "checkbox",
+    "created": "date",
+    "nested": "multitext"
   }
 }
