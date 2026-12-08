@@ -90,6 +90,32 @@
   align-items: center;
 }
 
+/* Name, chips and the path box share one line; only the warning strip and the drawer take a line of their own. */
+.ikw-settings .ikw-card-wrap > .setting-item > .setting-item-info {
+  flex: 1 1 140px;
+  min-width: 0;
+}
+
+.ikw-settings .setting-item-control {
+  flex: 0 1 auto;
+}
+
+.ikw-settings .ikw-card-wrap > .setting-item > .setting-item-control,
+.ikw-settings .setting-item-control:has(.ikw-path-input) {
+  flex-wrap: nowrap;
+}
+
+.ikw-settings .ikw-card-wrap .ikw-path-input {
+  width: 200px;
+}
+
+.ikw-settings .ikw-tab:focus-visible,
+.ikw-settings .ikw-card-head-row:focus-visible {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-s);
+}
+
 .ikw-settings .ikw-card-head-row {
   display: inline-flex;
   align-items: center;
@@ -175,18 +201,32 @@
 }
 
 .ikw-settings .ikw-chip.is-changed {
-  color: var(--interactive-accent);
-  background: rgba(var(--interactive-accent-rgb), 0.15);
+  color: var(--text-accent);
+  background: color-mix(in srgb, var(--interactive-accent) 15%, transparent);
 }
 
 .ikw-settings .ikw-chip.is-warn {
-  color: var(--text-warning);
+  color: color-mix(in srgb, var(--text-warning) 75%, var(--text-normal));
   background: rgba(var(--color-orange-rgb), 0.14);
 }
 
 .ikw-settings .ikw-chip.is-ok {
   color: var(--color-green);
   background: rgba(var(--color-green-rgb), 0.14);
+}
+
+/* Light themes: the plain status colours are too pale on a light card, so the text is mixed toward the normal text colour. */
+.theme-light .ikw-settings .ikw-chip.is-changed {
+  color: color-mix(in srgb, var(--text-accent) 35%, var(--text-normal));
+}
+
+.theme-light .ikw-settings .ikw-chip.is-warn,
+.theme-light .ikw-settings .ikw-warn-strip {
+  color: color-mix(in srgb, var(--text-warning) 50%, var(--text-normal));
+}
+
+.theme-light .ikw-settings .ikw-chip.is-ok {
+  color: color-mix(in srgb, var(--color-green) 50%, var(--text-normal));
 }
 
 .ikw-settings .ikw-reset-btn {
@@ -224,7 +264,7 @@
 .ikw-settings .ikw-warn-strip {
   flex-basis: 100%;
   font-size: var(--font-ui-smaller);
-  color: var(--text-warning);
+  color: color-mix(in srgb, var(--text-warning) 75%, var(--text-normal));
   background: rgba(var(--color-orange-rgb), 0.08);
   border: 1px solid rgba(var(--color-orange-rgb), 0.4);
   border-radius: var(--radius-s);
@@ -343,8 +383,8 @@
 .ikw-settings .ikw-hit-tag {
   font-size: var(--font-ui-smaller);
   font-weight: var(--font-medium);
-  color: var(--interactive-accent);
-  background: rgba(var(--interactive-accent-rgb), 0.15);
+  color: var(--text-accent);
+  background: color-mix(in srgb, var(--interactive-accent) 15%, transparent);
   border-radius: 999px;
   padding: 2px 8px;
   white-space: nowrap;
@@ -364,7 +404,7 @@
 
 @keyframes ikw-jump-flash {
   0% {
-    background-color: rgba(var(--interactive-accent-rgb), 0.25);
+    background-color: color-mix(in srgb, var(--interactive-accent) 25%, transparent);
     box-shadow: inset 3px 0 0 var(--interactive-accent);
   }
   100% {

@@ -445,8 +445,8 @@ function walkDefaultLeaves(defs, prefix, fn) {
 const GENERAL_KEY_NOTES = [
   { key: "daily.home", label: "Home note", desc: "Main dashboard note linked from daily headers." },
   { key: "scratchpad", label: "Scratchpad note", desc: "Quick-capture note scanned for open inline todos.", requiredChip: "muted" },
-  { key: "wiki.log", label: "Wiki log", desc: "Optional log note for wiki updates; leave blank if unused." },
-  { key: "wiki.index", label: "Wiki index", desc: "Optional topic index note; leave blank if unused." },
+  { key: "wiki.log", label: "Wiki log", desc: "Log note that wiki updates are appended to." },
+  { key: "wiki.index", label: "Wiki index", desc: "Topic index note of the wiki." },
 ];
 
 function createSettingsModule(obsidian) {
@@ -683,12 +683,14 @@ function createSettingsModule(obsidian) {
     renderFilePickerRow(parentEl, label, desc, getVal, setVal, getSuggestions, onAfterChange, missingPrefix = "Note not found", opts = {}) {
       const setting = new Setting(parentEl).setName(label).setDesc(desc);
       if (opts.anchorId) setting.settingEl.dataset.ikwAnchor = opts.anchorId;
-      const reqChip = opts.requiredChip ? setting.controlEl.createSpan(`ikw-chip is-${opts.requiredChip}`) : null;
+      const chip = setting.controlEl.createSpan("ikw-chip");
       const warnEl = this.createWarningEl(parentEl);
       const refreshFile = (val) => {
         const clean = normRel(val);
-        if (reqChip) reqChip.textContent = clean ? "" : "Not set";
-        this.setRowWarning(warnEl, clean && !this.fileExists(clean) ? `${missingPrefix}: ${clean}.` : "");
+        const missing = Boolean(clean) && !this.fileExists(clean);
+        chip.textContent = missing ? "Missing" : opts.requiredChip && !clean ? "Not set" : "";
+        chip.className = `ikw-chip is-${missing ? "warn" : opts.requiredChip || "muted"}`;
+        this.setRowWarning(warnEl, missing ? `${missingPrefix}: ${clean}.` : "");
       };
       this.bindTextField(setting, {
         getVal, setVal, defaultPath: opts.defaultPath, normalize: normRel, wide: true, getSuggestions,
@@ -808,7 +810,8 @@ function createSettingsModule(obsidian) {
         const cardKey = `ext:${sec.id}`;
         items.push({ id: `ext.${sec.id}`, tab: "extensions", cardKey, label: sec.title || sec.id, desc: sec.desc || "", val: "" });
         for (const sub of sec.searchItems || []) {
-          items.push({ id: sub.anchorId || sub.id, tab: "extensions", cardKey, label: sub.label, desc: sub.desc || "", val: sub.getValue ? sub.getValue(s) : "" });
+          const v = sub.getValue ? sub.getValue(s) : getAt(s, sub.id);
+          items.push({ id: sub.anchorId || sub.id, tab: "extensions", cardKey, label: sub.label, desc: sub.desc || "", val: v == null ? "" : typeof v === "string" ? v : JSON.stringify(v) });
         }
       }
       return items;
@@ -918,7 +921,6 @@ function createSettingsModule(obsidian) {
       new Setting(hostEl).setClass("ikw-list-add-row").addButton((btn) =>
         btn.setButtonText("Add priority").onClick(async () => {
           s.priorities.push("");
-          await this.plugin.saveSettings();
           rebuildPriorities();
         })
       );
@@ -991,6 +993,7 @@ function createSettingsModule(obsidian) {
       const syncOpen = () => {
         const open = this.expanded.has(cardKey);
         chev.toggleClass("is-open", open);
+        headRow.setAttribute("aria-expanded", String(open));
         drawerEl.toggleClass("is-hidden", !open);
         if (open && !openedOnce && typeof onFirstOpen === "function") {
           openedOnce = true;
@@ -1231,7 +1234,6 @@ function createSettingsModule(obsidian) {
       new Setting(containerEl).setClass("ikw-list-add-row").addButton((btn) =>
         btn.setButtonText(addLabel).onClick(async () => {
           listArr.push("");
-          await this.plugin.saveSettings();
           rebuild();
         })
       );
