@@ -230,9 +230,9 @@
       "setup-templates": {
         "synced": true,
         "type": "folder",
-        "path": "_/templates",
+        "path": "_/templates/shared",
         "label": "Setup: templates",
-        "description": "Note templates."
+        "description": "Shared note templates."
       },
       "setup-scripts": {
         "synced": true,

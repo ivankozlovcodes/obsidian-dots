@@ -12,11 +12,11 @@
   "folder_templates": [
     {
       "folder": "00-inbox/2026",
-      "template": "_/templates/00-inbox/daily.md"
+      "template": "_/templates/shared/00-inbox/daily.md"
     },
     {
       "folder": "00-inbox",
-      "template": "_/templates/00-inbox/mobile-note.md"
+      "template": "_/templates/shared/00-inbox/mobile-note.md"
     }
   ],
   "file_templates": [],

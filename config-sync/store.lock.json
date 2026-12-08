@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-08T19:45:58.078Z",
+  "capturedAt": "2026-12-08T23:15:00.769Z",
   "items": {
     "obsidian": {
       "app": {
@@ -222,8 +222,8 @@
         "display": {
           "label": "Daily notes"
         },
-        "capturedAt": "2026-12-08T12:10:09.436Z",
-        "hash": "sha256:730cb33894bd1e21d2306cabd896a9e21e328d5d1dd7a093f4804cdef7a68c28"
+        "capturedAt": "2026-12-08T23:15:00.769Z",
+        "hash": "sha256:8ffc00e43fccf5a36a7f0f36ab192acddd44b343bf99d65b1716013a59b443bd"
       }
     },
     "community": {
@@ -450,8 +450,8 @@
         "display": {
           "label": "Templater"
         },
-        "capturedAt": "2026-12-08T12:10:09.559Z",
-        "hash": "sha256:bbabc3c1a63a1411ef8280f701fcb3419d44e19f35948586bb78a7e818e03341"
+        "capturedAt": "2026-12-08T23:15:00.769Z",
+        "hash": "sha256:e1dd419bad1b9c91db03d309e1cbdea9dfe4e752819698f3789c5ef0d1f64bea"
       },
       "homepage": {
         "source": {
@@ -472,8 +472,8 @@
         "display": {
           "label": "Config Sync"
         },
-        "capturedAt": "2026-12-08T12:19:54.316Z",
-        "hash": "sha256:6f48f04a4a0a813c5c4bc6dd4c9b1a5ce4ba78af773221c410815e92f0f94c67"
+        "capturedAt": "2026-12-08T23:15:00.769Z",
+        "hash": "sha256:42ff06dd21585c750b47cf31c48c2b6b3983d563aaed1ca7bd206ba1a371bec7"
       }
     },
     "custom": {
@@ -567,8 +567,8 @@
         "innate": {
           "desktopOnly": true
         },
-        "capturedAt": "2026-12-08T12:10:09.638Z",
-        "hash": "sha256:55bac8ab80a169900ff8a3564aeda776a2914c3b199e4691e4fc1f3c721f4c15"
+        "capturedAt": "2026-12-08T23:15:00.769Z",
+        "hash": "sha256:3aa0e973002b0ae0a14fddaac92ca44f87c980c4af7fde6b35ea7db4ea1a5577"
       },
       "ikw-widgets": {
         "source": {
@@ -621,8 +621,8 @@
           "kind": "app",
           "version": "1.15.1"
         },
-        "capturedAt": "2026-12-08T12:19:54.328Z",
-        "hash": "sha256:a05431872cfc2f59412b10efa9d427754f8e8f983ff301cc4ab34aef775dd663"
+        "capturedAt": "2026-12-08T23:15:00.769Z",
+        "hash": "sha256:4dbd54665cf3523698d10ba9d5019a4b0a58d1856911da35a8bd03ba1088e85e"
       },
       "setup-tasks": {
         "source": {

@@ -14,12 +14,12 @@
     "resources": "_/bases/Resources.base"
   },
   "templates": {
-    "task": "_/templates/20-task.md",
-    "project": "_/templates/20-project.md",
-    "area": "_/templates/10-area.md",
-    "resource": "_/templates/30-resource.md",
-    "issue": "_/templates/81-issue.md",
-    "daily": "_/templates/00-inbox/daily.md"
+    "task": "_/templates/shared/20-task.md",
+    "project": "_/templates/shared/20-project.md",
+    "area": "_/templates/shared/10-area.md",
+    "resource": "_/templates/shared/30-resource.md",
+    "issue": "_/templates/shared/81-issue.md",
+    "daily": "_/templates/shared/00-inbox/daily.md"
   },
   "daily": {
     "home": "HOME.md",
