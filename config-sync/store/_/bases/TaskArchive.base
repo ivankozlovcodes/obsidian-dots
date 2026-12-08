@@ -1,0 +1,84 @@
+filters:
+  and:
+    - file.inFolder("archive")
+    - file.ext == "md"
+    - '!file.path.contains("/.artifacts/")'
+    - file.name != "GEMINI"
+    - file.basename != "GEMINI"
+    - or:
+        - file.name.startsWith("(T)")
+        - file.path.contains("/tasks/")
+properties:
+  file.name:
+    displayName: Task
+  note.status:
+    displayName: Status
+  note.priority:
+    displayName: Priority
+  note.project:
+    displayName: Project
+  note.score:
+    displayName: Score
+  note.created:
+    displayName: Created
+  note.description:
+    displayName: Summary
+  file.mtime:
+    displayName: Modified
+views:
+  - type: table
+    name: All
+    order:
+      - file.name
+      - status
+      - priority
+      - project
+      - created
+      - description
+      - file.mtime
+    sort:
+      - property: created
+        direction: DESC
+      - property: file.mtime
+        direction: DESC
+    limit: 200
+    columnSize:
+      file.name: 380
+      note.description: 420
+  - type: table
+    name: By Project
+    groupBy:
+      property: project
+      direction: ASC
+    order:
+      - file.name
+      - status
+      - priority
+      - created
+      - description
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC
+    columnSize:
+      file.name: 380
+      note.description: 420
+  - type: table
+    name: Project Tasks
+    filters:
+      or:
+        - project == this.file.asLink()
+        - file.folder == this.file.folder + "/tasks"
+    order:
+      - file.name
+      - status
+      - priority
+      - created
+      - description
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC
+    columnSize:
+      file.name: 380
+      note.description: 420

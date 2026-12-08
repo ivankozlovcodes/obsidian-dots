@@ -1,0 +1,28 @@
+{
+  "settings": {
+    "showSection": true,
+    "defaultSort": "modified-desc",
+    "expandUpTo": 4,
+    "mentionsPerCard": 3,
+    "highlightMatches": true,
+    "showInReadingView": true,
+    "includePropertyLinks": true,
+    "includeTitleMatches": true,
+    "showUnlinkedMentions": true,
+    "combineGroups": false,
+    "showTasks": false,
+    "showCompletedTasks": false,
+    "excludedFolders": [],
+    "excludedNotes": [],
+    "showCreatedOnDay": false,
+    "dailyNoteFormat": "",
+    "dailyNoteFolder": "",
+    "createdProperty": "created",
+    "showCreatedThisWeek": false,
+    "weeklyNoteFormat": "",
+    "weeklyNoteFolder": ""
+  },
+  "collapsed": {},
+  "sortOrders": {},
+  "coreBacklinksChecked": true
+}

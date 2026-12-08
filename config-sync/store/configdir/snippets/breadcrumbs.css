@@ -1,0 +1,4 @@
+/* Keep the note path breadcrumbs in the tab title bar always visible (Minimal shows them on hover only). */
+body .view-header-title-container {
+  opacity: 1;
+}

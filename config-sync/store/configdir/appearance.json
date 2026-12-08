@@ -1,0 +1,18 @@
+{
+  "accentColor": "#53ee96",
+  "theme": "obsidian",
+  "baseFontSize": 15,
+  "showViewHeader": true,
+  "translucency": true,
+  "showRibbon": true,
+  "cssTheme": "Minimal",
+  "textFontFamily": "FiraCode Nerd Font",
+  "monospaceFontFamily": "FiraCode Nerd Font Mono",
+  "enabledCssSnippets": [
+    "sidenote-callout",
+    "embed-height",
+    "wide-embeds",
+    "heading-colors",
+    "breadcrumbs"
+  ]
+}

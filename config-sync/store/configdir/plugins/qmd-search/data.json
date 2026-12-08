@@ -1,0 +1,20 @@
+{
+  "qmdBinaryPath": "/Users/ivankozlov/.bun/bin/qmd",
+  "collectionName": "",
+  "indexName": null,
+  "fileMask": "**/*.md",
+  "debounceMs": 45000,
+  "enablePeriodicUpdates": true,
+  "periodicUpdateMinutes": 15,
+  "defaultSearchMode": "semantic",
+  "fallbackOnSemanticFailure": true,
+  "fallbackOnZeroResults": false,
+  "showEmbeddingsBanner": true,
+  "autoGenerateEmbeddings": true,
+  "enableRibbonIcon": true,
+  "enableSearchPane": false,
+  "showScoresInResults": true,
+  "lastIndexUpdateTime": null,
+  "lastEmbeddingRunTime": null,
+  "lastSearchMode": null
+}

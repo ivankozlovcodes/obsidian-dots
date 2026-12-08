@@ -1,0 +1,4 @@
+/* Full-width page helper for dashboards and multi-column layouts (cssclasses: [wide-embeds]) */
+.wide-embeds {
+  --file-line-width: 100%;
+}

@@ -1,0 +1,13 @@
+{
+  "showFolderNodes": true,
+  "hideRootNode": false,
+  "nodeColor": "#5c8af5",
+  "showHeadingNodes": false,
+  "headingNodeColor": "#f5a55c",
+  "headingLinkAnchorMode": "heading-heading",
+  "hiddenNodes": {},
+  "weightNodesBySubtree": true,
+  "folderFilterMode": "exclude",
+  "folderFilterList": [],
+  "folderFilterHideFiles": false
+}

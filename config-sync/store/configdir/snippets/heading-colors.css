@@ -1,0 +1,146 @@
+/* Subtle, Minimal-compatible accents: headings, links, and inline code (Live Preview & Reading mode) */
+body {
+  /* Headings (Structural Editorial H1-H5 gradual decline) */
+  --h1-color: var(--text-accent);
+  --h2-color: var(--color-orange);
+  --h3-color: var(--color-cyan);
+  --h4-color: color-mix(in srgb, var(--color-purple) 28%, var(--text-normal));
+  --h5-color: var(--text-muted);
+
+  --h1-size: 1.75em;
+  --h2-size: 1.42em;
+  --h3-size: 1.22em;
+  --h4-size: 1.08em;
+  --h5-size: 0.92em;
+
+  --h1-weight: 800;
+  --h2-weight: 700;
+  --h3-weight: 650;
+  --h4-weight: 600;
+  --h5-weight: 600;
+
+  /* Internal wikilinks (purple) */
+  --link-color: var(--color-purple);
+  --link-color-hover: color-mix(in srgb, var(--color-purple) 80%, var(--text-normal));
+  --link-unresolved-color: color-mix(in srgb, var(--color-purple) 55%, var(--text-muted));
+
+  /* HTTP / external links (blue) */
+  --link-external-color: var(--color-blue);
+  --link-external-color-hover: color-mix(in srgb, var(--color-blue) 80%, var(--text-normal));
+}
+
+/* Headings: Structural Editorial (Left Bar + Rule Decay) */
+/* Reading View uses standard margins directly */
+.markdown-rendered h1 {
+  border-left: 4px solid var(--h1-color);
+  background-color: color-mix(in srgb, var(--h1-color) 6%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--h1-color) 28%, transparent);
+  border-radius: 0 4px 0 0;
+  padding: 6px 12px;
+  margin-top: 2.2em;
+  margin-bottom: 0.65em;
+}
+
+/* Live Preview (CM6): never use margin on .cm-line (breaks click hit-testing);
+   use padding for spacing and ::before to keep the box tight around the text. */
+.markdown-source-view.mod-cm6 .HyperMD-header.HyperMD-header-1 {
+  position: relative;
+  isolation: isolate;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  padding: 28px 10px 10px 12px !important;
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-header.HyperMD-header-1::before {
+  content: "";
+  position: absolute;
+  inset: 24px 0 6px 0;
+  border-left: 4px solid var(--h1-color);
+  background-color: color-mix(in srgb, var(--h1-color) 6%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--h1-color) 28%, transparent);
+  border-radius: 0 4px 0 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.markdown-rendered h2 {
+  border-left: 2px solid color-mix(in srgb, var(--h2-color) 65%, transparent);
+  border-bottom: 1px solid var(--background-modifier-border);
+  padding: 2px 0 4px 10px;
+  margin-top: 1.35em;
+  margin-bottom: 0.5em;
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-header.HyperMD-header-2 {
+  position: relative;
+  isolation: isolate;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  padding: 18px 0 7px 10px !important;
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-header.HyperMD-header-2::before {
+  content: "";
+  position: absolute;
+  inset: 16px 0 4px 0;
+  border-left: 2px solid color-mix(in srgb, var(--h2-color) 65%, transparent);
+  border-bottom: 1px solid var(--background-modifier-border);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Keep fold/collapse arrows cleanly in the left gutter outside H1/H2 accent bars */
+.markdown-source-view.mod-cm6 .HyperMD-header.HyperMD-header-1 .cm-fold-indicator .collapse-indicator,
+.markdown-rendered h1 .heading-collapse-indicator {
+  transform: translateX(-14px);
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-header.HyperMD-header-2 .cm-fold-indicator .collapse-indicator,
+.markdown-rendered h2 .heading-collapse-indicator {
+  transform: translateX(-12px);
+}
+
+.markdown-rendered h3 {
+  margin-top: 1.15em;
+  margin-bottom: 0.4em;
+}
+
+.markdown-rendered h4 {
+  margin-top: 1.0em;
+  margin-bottom: 0.3em;
+}
+
+.markdown-rendered h5,
+.markdown-source-view.mod-cm6 .HyperMD-header.HyperMD-header-5 {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.markdown-rendered h5 {
+  margin-top: 0.9em;
+  margin-bottom: 0.25em;
+}
+
+/* HTTP / external links (blue) */
+a.external-link:not(.linkified),
+.markdown-source-view.mod-cm6 .cm-url:not(.cm-formatting):not(.linkified) {
+  color: var(--color-blue);
+}
+
+/* Linkify plugin links (muted off-blue / steel blue) */
+a.linkified,
+.markdown-source-view.mod-cm6 .cm-link.linkified {
+  color: color-mix(in srgb, var(--color-blue) 58%, var(--text-muted));
+}
+
+a.linkified:hover,
+.markdown-source-view.mod-cm6 .cm-link.linkified:hover {
+  color: color-mix(in srgb, var(--color-blue) 78%, var(--text-normal));
+}
+
+/* Inline code (green, leaving fenced code block syntax highlighting untouched) */
+.markdown-rendered :not(pre) > code,
+.markdown-source-view.mod-cm6 .cm-inline-code:not(.cm-formatting) {
+  color: var(--color-green);
+  background-color: color-mix(in srgb, var(--color-green) 10%, var(--background-secondary));
+}

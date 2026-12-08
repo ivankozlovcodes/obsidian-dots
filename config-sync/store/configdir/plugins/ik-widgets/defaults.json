@@ -1,0 +1,67 @@
+{
+  "kinds": {
+    "tasks": "_/bases/Tasks.base",
+    "projects": "_/bases/Projects.base",
+    "people": "_/bases/People.base",
+    "areas": "_/bases/Areas.base",
+    "daily": "_/bases/Daily notes.base",
+    "meetings": "_/bases/Meetings.base",
+    "chats": "_/bases/Chats.base",
+    "issues": "_/bases/Issues.base",
+    "wiki": "_/bases/Wiki.base",
+    "skills": "_/bases/Skills.base",
+    "inbox": "_/bases/Inbox.base",
+    "resources": "_/bases/Resources.base"
+  },
+  "templates": {
+    "task": "_/templates/20-task.md",
+    "project": "_/templates/20-project.md",
+    "area": "_/templates/10-area.md",
+    "resource": "_/templates/30-resource.md",
+    "issue": "_/templates/81-issue.md",
+    "daily": "_/templates/00-inbox/daily.md"
+  },
+  "daily": {
+    "home": "HOME.md",
+    "sections": {
+      "todo": "todo",
+      "notes": "Notes",
+      "ai": "AI"
+    }
+  },
+  "wiki": {
+    "log": "wiki/log.md",
+    "index": "wiki/index.md"
+  },
+  "taskSections": {
+    "goal": "Goal",
+    "waitingOn": "Waiting on",
+    "nextSteps": "Next steps",
+    "result": "Result",
+    "context": "Context"
+  },
+  "priorities": [
+    "Critical",
+    "High",
+    "Medium",
+    "Low"
+  ],
+  "properties": {
+    "status": "status",
+    "priority": "priority",
+    "blocker": "blocker",
+    "project": "project",
+    "created": "created",
+    "completed": "completed",
+    "completedAt": "completed-at",
+    "handedInBy": "handed-in-by",
+    "reviewedBy": "reviewed-by",
+    "area": "area",
+    "type": "type",
+    "description": "description",
+    "source": "source",
+    "sources": "sources",
+    "aliases": "aliases",
+    "updated": "updated"
+  }
+}

@@ -1,0 +1,80 @@
+filters:
+  and:
+    - file.ext == "md"
+    - '!file.inFolder(".trash")'
+    - file.mtime >= now() - "7d"
+formulas:
+  session_id: file.basename.slice(0, 8)
+  workspace_name: if(workspace, workspace.toString().split("/").slice(-1)[0], "—")
+  top_folder: if(file.folder, file.folder.split("/")[0], "root")
+properties:
+  file.name:
+    displayName: Item
+  note.status:
+    displayName: Status
+  note.priority:
+    displayName: Priority
+  note.project:
+    displayName: Project
+  formula.session_id:
+    displayName: Session
+  note.model:
+    displayName: Model
+  formula.workspace_name:
+    displayName: Workspace
+  formula.top_folder:
+    displayName: Folder
+  file.mtime:
+    displayName: Modified
+  note.description:
+    displayName: Summary
+views:
+  - type: table
+    name: Completed This Week
+    filters:
+      and:
+        - file.name.startsWith("(T)")
+        - '!file.path.contains("/.artifacts/")'
+        - or:
+            - status == "Done"
+    order:
+      - file.name
+      - status
+      - priority
+      - project
+      - file.mtime
+      - description
+    sort:
+      - property: file.mtime
+        direction: DESC
+    columnSize:
+      file.name: 360
+      note.description: 380
+  - type: table
+    name: Modified Notes
+    filters:
+      and:
+        - or:
+            - file.inFolder("projects")
+            - file.inFolder("meetings")
+            - file.inFolder("wiki")
+            - file.inFolder("contexts")
+        - '!file.inFolder("archive")'
+        - '!file.path.contains("/archive/")'
+        - '!file.path.contains("/.artifacts/")'
+    groupBy:
+      property: formula.top_folder
+      direction: ASC
+    order:
+      - file.name
+      - status
+      - project
+      - file.mtime
+      - description
+    sort:
+      - property: file.mtime
+        direction: DESC
+    limit: 50
+    columnSize:
+      file.name: 340
+      note.description: 380

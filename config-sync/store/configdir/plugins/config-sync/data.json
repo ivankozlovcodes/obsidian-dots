@@ -1,0 +1,350 @@
+{
+  "schemaVersion": 5,
+  "pkmMode": "default",
+  "ribbonButtons": {
+    "sync": false
+  },
+  "statusInMenu": true,
+  "statusBarItem": true,
+  "statusBarRemote": true,
+  "ribbonDot": false,
+  "mobileStatusBar": false,
+  "remoteAutoCheck": false,
+  "localPeriodicCheck": true,
+  "items": {
+    "obsidian": {
+      "app": {
+        "synced": true
+      },
+      "appearance": {
+        "synced": true,
+        "companions": [
+          {
+            "path": "{configDir}/themes",
+            "device": "all",
+            "enabled": true
+          },
+          {
+            "path": "{configDir}/snippets",
+            "device": "all",
+            "enabled": true
+          }
+        ]
+      },
+      "hotkeys": {
+        "synced": true
+      },
+      "core-plugins": {
+        "synced": true
+      },
+      "community-plugins": {
+        "synced": true
+      }
+    },
+    "core": {
+      "canvas": {
+        "synced": true
+      },
+      "daily-notes": {
+        "synced": true
+      },
+      "note-composer": {
+        "synced": true
+      },
+      "properties": {
+        "synced": true
+      },
+      "switcher": {
+        "synced": true
+      },
+      "global-search": {
+        "synced": true
+      },
+      "backlink": {
+        "synced": true
+      },
+      "templates": {
+        "synced": true
+      }
+    },
+    "community": {
+      "obsidian-tasks-plugin": {
+        "synced": true
+      },
+      "dataview": {
+        "synced": true
+      },
+      "obsidian-kanban": {
+        "synced": true
+      },
+      "templater-obsidian": {
+        "synced": true
+      },
+      "homepage": {
+        "synced": true
+      },
+      "linkify": {
+        "synced": true
+      },
+      "buttons": {
+        "synced": true
+      },
+      "better-inline-fields": {
+        "synced": true
+      },
+      "mehrmaid": {
+        "synced": true
+      },
+      "mermaid-view": {
+        "synced": true
+      },
+      "editor-width-slider": {
+        "synced": true
+      },
+      "nldates-redux": {
+        "synced": true
+      },
+      "obsidian-graph-presets": {
+        "synced": false
+      },
+      "copy-inline-code": {
+        "synced": true
+      },
+      "drift": {
+        "synced": true
+      },
+      "syncscroll": {
+        "synced": true
+      },
+      "better-backlinks": {
+        "synced": true
+      },
+      "folder-links": {
+        "synced": true
+      },
+      "advanced-canvas": {
+        "synced": true
+      },
+      "obsidian-footnotes": {
+        "synced": true
+      },
+      "qmd-search": {
+        "synced": true,
+        "settingsFile": {
+          "mode": "fields",
+          "rules": {
+            "lastError": {
+              "sharing": {
+                "kind": "this-device"
+              },
+              "encrypted": false
+            }
+          },
+          "perElement": {}
+        }
+      },
+      "inline-vars": {
+        "synced": false
+      },
+      "kanban-bases-view": {
+        "synced": true
+      },
+      "obsidian-columns": {
+        "synced": true
+      },
+      "single-choice-property": {
+        "synced": true
+      },
+      "bases-toolbox": {
+        "synced": true
+      },
+      "folders2graph": {
+        "synced": true
+      },
+      "file-undo": {
+        "synced": true
+      },
+      "inline-review-comment": {
+        "synced": true
+      },
+      "quickadd": {
+        "synced": true
+      },
+      "iconic": {
+        "synced": true
+      },
+      "ik-widgets": {
+        "synced": true,
+        "settingsFile": {
+          "mode": "fields",
+          "rules": {
+            "agents": {
+              "sharing": {
+                "kind": "this-device"
+              },
+              "encrypted": false
+            },
+            "workTools": {
+              "sharing": {
+                "kind": "this-device"
+              },
+              "encrypted": false
+            }
+          },
+          "perElement": {}
+        }
+      },
+      "drag-n-drop-lines": {
+        "synced": true
+      },
+      "rebuild-vault-index": {
+        "synced": true
+      },
+      "easy-copy": {
+        "synced": true
+      },
+      "custom-folder-links": {
+        "synced": true
+      },
+      "obsidian-meta-bind-plugin": {
+        "synced": true
+      },
+      "contribution-graph": {
+        "synced": true
+      },
+      "tasks-map": {
+        "synced": true
+      },
+      "config-sync": {
+        "synced": true
+      }
+    },
+    "custom": {
+      "setup-bases": {
+        "synced": true,
+        "type": "folder",
+        "path": "_/bases",
+        "label": "Setup: bases",
+        "description": "Base files that define note kinds and views."
+      },
+      "setup-templates": {
+        "synced": true,
+        "type": "folder",
+        "path": "_/templates",
+        "label": "Setup: templates",
+        "description": "Note templates."
+      },
+      "setup-scripts": {
+        "synced": true,
+        "type": "folder",
+        "path": "_/scripts",
+        "label": "Setup: command scripts",
+        "description": "QuickAdd command scripts."
+      },
+      "setup-graph-presets": {
+        "synced": true,
+        "type": "folder",
+        "path": "_/graph-presets",
+        "label": "Setup: graph presets",
+        "description": "Saved graph views."
+      },
+      "setup-tasks": {
+        "synced": true,
+        "type": "folder",
+        "path": "_/tasks",
+        "label": "Setup: task queries",
+        "description": "Shared task query blocks."
+      },
+      "setup-vault-health": {
+        "synced": true,
+        "type": "file",
+        "path": "_/Vault health.md",
+        "label": "Setup: vault health note",
+        "description": "The vault health dashboard note."
+      },
+      "ikw-main-js": {
+        "synced": true,
+        "type": "file",
+        "path": "{configDir}/plugins/ik-widgets/main.js",
+        "label": "ik/widgets code: main.js",
+        "description": "Plugin code; the plugin is not in the community catalog."
+      },
+      "ikw-lib-js": {
+        "synced": true,
+        "type": "file",
+        "path": "{configDir}/plugins/ik-widgets/lib.js",
+        "label": "ik/widgets code: lib.js",
+        "description": "Plugin code; the plugin is not in the community catalog."
+      },
+      "ikw-settings-js": {
+        "synced": true,
+        "type": "file",
+        "path": "{configDir}/plugins/ik-widgets/settings.js",
+        "label": "ik/widgets code: settings.js",
+        "description": "Plugin code; the plugin is not in the community catalog."
+      },
+      "ikw-insert-js": {
+        "synced": true,
+        "type": "file",
+        "path": "{configDir}/plugins/ik-widgets/insert.js",
+        "label": "ik/widgets code: insert.js",
+        "description": "Plugin code; the plugin is not in the community catalog."
+      },
+      "ikw-styles-css": {
+        "synced": true,
+        "type": "file",
+        "path": "{configDir}/plugins/ik-widgets/styles.css",
+        "label": "ik/widgets code: styles.css",
+        "description": "Plugin code; the plugin is not in the community catalog."
+      },
+      "ikw-manifest-json": {
+        "synced": true,
+        "type": "file",
+        "path": "{configDir}/plugins/ik-widgets/manifest.json",
+        "label": "ik/widgets code: manifest.json",
+        "description": "Plugin code; the plugin is not in the community catalog."
+      },
+      "ikw-defaults-json": {
+        "synced": true,
+        "type": "file",
+        "path": "{configDir}/plugins/ik-widgets/defaults.json",
+        "label": "ik/widgets code: defaults.json",
+        "description": "Plugin code; the plugin is not in the community catalog."
+      },
+      "ikw-widgets": {
+        "synced": true,
+        "type": "folder",
+        "path": "{configDir}/plugins/ik-widgets/widgets",
+        "label": "ik/widgets code: widgets",
+        "description": "Plugin code: one file per widget."
+      },
+      "ikw-ext-herdr": {
+        "synced": true,
+        "type": "folder",
+        "path": "{configDir}/plugins/ik-widgets/extensions/herdr",
+        "label": "ik/widgets code: Herdr extension",
+        "description": "Plugin code: agent sessions."
+      },
+      "code-inline-vars": {
+        "synced": true,
+        "type": "folder",
+        "path": "{configDir}/plugins/inline-vars",
+        "label": "Plugin code: inline-vars",
+        "description": "Hand-installed plugin, code and settings."
+      },
+      "code-graph-presets": {
+        "synced": true,
+        "type": "folder",
+        "path": "{configDir}/plugins/obsidian-graph-presets",
+        "label": "Plugin code: graph presets",
+        "description": "Hand-installed plugin, code and settings."
+      }
+    }
+  },
+  "runHistory": {
+    "enabled": true,
+    "path": "",
+    "maxCount": 50,
+    "maxDays": 30
+  }
+}

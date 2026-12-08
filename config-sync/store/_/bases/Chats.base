@@ -1,0 +1,27 @@
+filters:
+  and:
+    - file.inFolder("wiki/chats")
+    - file.ext == "md"
+    - file.basename != "AGENTS"
+    - file.basename != "HUMAN"
+properties:
+  file.name:
+    displayName: Chat
+  note.updated:
+    displayName: Updated
+  note.sources:
+    displayName: Sources
+  file.mtime:
+    displayName: Modified
+views:
+  - type: table
+    name: All Chats
+    order:
+      - file.name
+      - updated
+      - file.mtime
+    sort:
+      - property: file.name
+        direction: DESC
+    columnSize:
+      file.name: 380

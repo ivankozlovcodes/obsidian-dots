@@ -1,0 +1,68 @@
+filters:
+  and:
+    - file.ext == "md"
+    - file.basename == "AGENTS"
+    - '!file.inFolder(".trash")'
+    - '!file.inFolder("90-archives")'
+    - '!file.inFolder("archive")'
+    - '!file.inFolder("archived")'
+properties:
+  note.governs:
+    displayName: Governs
+  file.name:
+    displayName: File
+  file.folder:
+    displayName: Folder
+  note.agent-create:
+    displayName: Create
+  note.agent-read:
+    displayName: Read
+  note.agent-update:
+    displayName: Update
+  note.agent-delete:
+    displayName: Delete
+  note.description:
+    displayName: Description
+  file.mtime:
+    displayName: Modified
+views:
+  - type: table
+    name: Active AGENTS
+    filters:
+      and:
+        - '!file.inFolder("80-ai")'
+    order:
+      - file.folder
+      - file.name
+      - governs
+      - agent-create
+      - agent-read
+      - agent-update
+      - agent-delete
+      - description
+      - file.mtime
+    sort:
+      - property: agent-create
+        direction: DESC
+      - property: file.folder
+        direction: ASC
+    columnSize:
+      file.folder: 180
+      file.name: 120
+      note.governs: 140
+      note.description: 380
+  - type: table
+    name: All AGENTS
+    order:
+      - file.folder
+      - file.name
+      - governs
+      - description
+      - file.mtime
+    sort:
+      - property: file.folder
+        direction: ASC
+    columnSize:
+      file.folder: 220
+      file.name: 120
+      note.description: 380

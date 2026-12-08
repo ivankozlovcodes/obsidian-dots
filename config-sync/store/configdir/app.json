@@ -1,0 +1,30 @@
+{
+  "alwaysUpdateLinks": true,
+  "promptDelete": false,
+  "showInlineTitle": true,
+  "showLineNumber": false,
+  "vimMode": true,
+  "pdfExportSettings": {
+    "includeName": true,
+    "pageSize": "Letter",
+    "landscape": false,
+    "margin": "0",
+    "downscalePercent": 100
+  },
+  "newFileLocation": "folder",
+  "newFileFolderPath": "00-inbox",
+  "attachmentFolderPath": "_/resources",
+  "readableLineLength": true,
+  "rightToLeft": false,
+  "openBehavior": "daily",
+  "tabSize": 4,
+  "trashOption": "local",
+  "newLinkFormat": "absolute",
+  "showUnsupportedFiles": true,
+  "userIgnoreFilters": [
+    "90-archives/",
+    "conv/",
+    "82-audit/",
+    "issues/"
+  ]
+}

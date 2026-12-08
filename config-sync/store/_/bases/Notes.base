@@ -1,0 +1,126 @@
+filters:
+  and:
+    - or:
+        - file.inFolder("20-projects")
+        - file.inFolder("projects")
+    - '!file.inFolder("90-archives")'
+    - '!file.inFolder("archive")'
+    - '!file.inFolder("archived")'
+    - '!file.inFolder(".trash")'
+    - '!file.inFolder("80-ai")'
+    - '!file.path.contains("/.artifacts/")'
+    - '!file.path.contains("/tasks/")'
+    - '!file.path.contains("/openspec/")'
+    - '!file.path.contains("/feedback/")'
+    - '!file.name.startsWith("(T)")'
+    - '!file.name.startsWith("(F)")'
+    - file.basename != "GEMINI"
+    - file.basename != "AGENTS"
+    - file.basename != "tasks"
+    - file.folder != "20-projects/" + file.basename
+    - file.folder != "projects/" + file.basename
+    - or:
+        - file.ext == "canvas"
+        - and:
+            - file.ext == "md"
+            - type != "project"
+formulas:
+  project_slug: if(file.path.startsWith("20-projects/") || file.path.startsWith("projects/"), file.folder.split("/")[1], if(project, project, "unscoped"))
+  kind: if(file.ext == "canvas", "canvas", if(type, type, "note"))
+properties:
+  file.name:
+    displayName: Note
+  formula.kind:
+    displayName: Kind
+  note.status:
+    displayName: Status
+  note.project:
+    displayName: Project
+  formula.project_slug:
+    displayName: Project Slug
+  note.score:
+    displayName: Score
+  note.created:
+    displayName: Created
+  note.description:
+    displayName: Summary
+  file.mtime:
+    displayName: Modified
+views:
+  - type: table
+    name: All
+    order:
+      - file.name
+      - formula.project_slug
+      - formula.kind
+      - status
+      - created
+      - description
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC
+      - property: file.name
+        direction: ASC
+    columnSize:
+      file.name: 380
+      note.description: 420
+  - type: table
+    name: By Project
+    groupBy:
+      property: formula.project_slug
+      direction: ASC
+    order:
+      - file.name
+      - formula.kind
+      - status
+      - score
+      - created
+      - description
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC
+      - property: file.name
+        direction: ASC
+    columnSize:
+      file.name: 380
+      note.description: 420
+  - type: table
+    name: Recently Edited
+    order:
+      - file.name
+      - formula.project_slug
+      - formula.kind
+      - status
+      - file.mtime
+      - description
+    sort:
+      - property: file.mtime
+        direction: DESC
+    limit: 20
+    columnSize:
+      file.name: 380
+      note.description: 420
+  - type: table
+    name: Project Notes
+    filters:
+      and:
+        - file.path != this.file.path
+        - file.inFolder(this.file.folder)
+    order:
+      - file.name
+      - formula.kind
+      - status
+      - score
+      - created
+      - description
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC
+    columnSize:
+      file.name: 380
+      note.description: 420
+  - type: table
+    name: View

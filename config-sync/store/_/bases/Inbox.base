@@ -1,0 +1,29 @@
+filters:
+  and:
+    - file.folder == "00-inbox"
+    - file.ext == "md"
+    - file.basename != "HUMAN"
+    - file.basename != "AGENTS"
+properties:
+  file.name:
+    displayName: Note
+  note.description:
+    displayName: Summary
+  file.ctime:
+    displayName: Created
+  file.mtime:
+    displayName: Modified
+views:
+  - type: table
+    name: Inbox Notes
+    order:
+      - file.name
+      - description
+      - file.ctime
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC
+    columnSize:
+      file.name: 340
+      note.description: 380

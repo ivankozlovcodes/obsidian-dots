@@ -1,0 +1,19 @@
+{
+  "version": "0.8.0",
+  "data": {
+    "presets": {}
+  },
+  "preferences": {
+    "enablePresetCommands": false,
+    "presetsFolder": "_/graph_presets",
+    "sortBy": "presetNameAsc",
+    "markdownPresets": {
+      "inlineSearchQuery": false,
+      "inlineColorGroups": false
+    },
+    "restoreZoom": true,
+    "restoreCollapsedState": false,
+    "globalFilter": "-path:audit",
+    "autoApplyPreset": true
+  }
+}

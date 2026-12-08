@@ -1,0 +1,32 @@
+filters:
+  and:
+    - file.inFolder("82-skills")
+    - file.ext == "md"
+    - file.basename == "SKILL"
+    - file.folder.contains("/")
+properties:
+  note.name:
+    displayName: Skill
+  file.folder:
+    displayName: Folder
+  note.description:
+    displayName: Description
+  file.mtime:
+    displayName: Modified
+views:
+  - type: table
+    name: All Skills
+    order:
+      - name
+      - file.folder
+      - description
+      - file.mtime
+    sort:
+      - property: name
+        direction: ASC
+      - property: file.folder
+        direction: ASC
+    columnSize:
+      note.name: 200
+      file.folder: 220
+      note.description: 460
