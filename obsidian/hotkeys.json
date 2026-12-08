@@ -1,35 +1,17 @@
 {
-  "app:toggle-left-sidebar": [
-    {
-      "modifiers": [
-        "Mod"
-      ],
-      "key": "B"
-    }
-  ],
-  "app:toggle-right-sidebar": [
-    {
-      "modifiers": [
-        "Mod",
-        "Shift"
-      ],
-      "key": "B"
-    }
-  ],
-  "bookmarks:bookmark-current-view": [
-    {
-      "modifiers": [
-        "Mod",
-        "Shift"
-      ],
-      "key": "K"
-    }
-  ],
   "command-palette:open": [
     {
       "modifiers": [
         "Mod",
         "Shift"
+      ],
+      "key": "P"
+    }
+  ],
+  "switcher:open": [
+    {
+      "modifiers": [
+        "Mod"
       ],
       "key": "P"
     }
@@ -43,31 +25,13 @@
       "key": "ArrowLeft"
     }
   ],
-  "document-comments:add-comment": [
+  "properties:open-local": [
     {
       "modifiers": [
         "Alt",
-        "Meta"
+        "Shift"
       ],
-      "key": "M"
-    }
-  ],
-  "document-comments:open-comments-sidebar": [
-    {
-      "modifiers": [
-        "Alt",
-        "Mod"
-      ],
-      "key": "\\"
-    }
-  ],
-  "editor:toggle-bold": [
-    {
-      "modifiers": [
-        "Alt",
-        "Mod"
-      ],
-      "key": "B"
+      "key": "P"
     }
   ],
   "editor:toggle-bullet-list": [
@@ -79,15 +43,41 @@
       "key": "L"
     }
   ],
-  "editor:toggle-highlight-yellow": [
+  "obsidian-tasks-plugin:edit-task": [
+    {
+      "modifiers": [
+        "Mod",
+        "Shift"
+      ],
+      "key": "R"
+    }
+  ],
+  "app:toggle-left-sidebar": [
     {
       "modifiers": [
         "Mod"
       ],
-      "key": "H"
+      "key": "B"
     }
   ],
-  "file-explorer:move-file": [
+  "editor:toggle-bold": [
+    {
+      "modifiers": [
+        "Alt",
+        "Shift"
+      ],
+      "key": "B"
+    }
+  ],
+  "workspace:split-vertical": [
+    {
+      "modifiers": [
+        "Mod"
+      ],
+      "key": "\\"
+    }
+  ],
+  "app:toggle-right-sidebar": [
     {
       "modifiers": [
         "Mod",
@@ -185,6 +175,22 @@
       "key": "X"
     }
   ],
+  "editor:toggle-highlight-yellow": [
+    {
+      "modifiers": [
+        "Mod"
+      ],
+      "key": "H"
+    }
+  ],
+  "obsidian-footnotes:insert-named-footnote": [
+    {
+      "modifiers": [
+        "Alt"
+      ],
+      "key": "-"
+    }
+  ],
   "obsidian-footnotes:insert-autonumbered-footnote": [
     {
       "modifiers": [
@@ -201,14 +207,6 @@
       "key": "="
     }
   ],
-  "obsidian-footnotes:insert-named-footnote": [
-    {
-      "modifiers": [
-        "Alt"
-      ],
-      "key": "-"
-    }
-  ],
   "obsidian-footnotes:paste-inline-footnote": [
     {
       "modifiers": [
@@ -218,31 +216,22 @@
       "key": "="
     }
   ],
-  "obsidian-tasks-plugin:edit-task": [
-    {
-      "modifiers": [
-        "Mod",
-        "Shift"
-      ],
-      "key": "R"
-    }
-  ],
-  "obsidian-tasks-plugin:toggle-done": [
-    {
-      "modifiers": [
-        "Mod",
-        "Shift"
-      ],
-      "key": "A"
-    }
-  ],
-  "properties:open-local": [
+  "document-comments:add-comment": [
     {
       "modifiers": [
         "Alt",
-        "Shift"
+        "Mod"
       ],
-      "key": "P"
+      "key": "M"
+    }
+  ],
+  "document-comments:open-comments-sidebar": [
+    {
+      "modifiers": [
+        "Alt",
+        "Mod"
+      ],
+      "key": "\\"
     }
   ],
   "qmd-search:search": [
@@ -251,6 +240,15 @@
         "Alt"
       ],
       "key": "F"
+    }
+  ],
+  "bookmarks:bookmark-current-view": [
+    {
+      "modifiers": [
+        "Mod",
+        "Shift"
+      ],
+      "key": "K"
     }
   ],
   "quickadd:choice:73fd4e76-b9db-4494-999a-b6e716230696": [
@@ -262,30 +260,13 @@
       "key": "S"
     }
   ],
-  "switcher:open": [
-    {
-      "modifiers": [
-        "Mod"
-      ],
-      "key": "P"
-    }
-  ],
-  "templater-obsidian:insert-templater": [
-    {
-      "modifiers": [
-        "Alt",
-        "Shift"
-      ],
-      "key": "E"
-    }
-  ],
-  "workspace:copy-path": [
+  "homepage:open-homepage": [
     {
       "modifiers": [
         "Mod",
         "Shift"
       ],
-      "key": "C"
+      "key": "H"
     }
   ],
   "folders2graph:toggle-heading-nodes": [],

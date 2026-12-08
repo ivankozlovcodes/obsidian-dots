@@ -4,8 +4,8 @@
     "presets": {}
   },
   "preferences": {
-    "enablePresetCommands": true,
-    "presetsFolder": "_/graph-presets",
+    "enablePresetCommands": false,
+    "presetsFolder": "_/graph_presets",
     "sortBy": "presetNameAsc",
     "markdownPresets": {
       "inlineSearchQuery": false,
@@ -13,7 +13,7 @@
     },
     "restoreZoom": true,
     "restoreCollapsedState": false,
-    "globalFilter": "",
-    "autoApplyPreset": false
+    "globalFilter": "-path:audit",
+    "autoApplyPreset": true
   }
 }
