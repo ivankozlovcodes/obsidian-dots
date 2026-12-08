@@ -87,6 +87,26 @@
       }
     },
     {
+      "id": "8c3e1a42-9f0b-4d76-a5c1-2e6f8b3d0a19",
+      "name": "Archive Task",
+      "type": "Macro",
+      "command": true,
+      "runOnStartup": false,
+      "macro": {
+        "id": "9d4f2b53-0a1c-4e87-b6d2-3f7a9c4e1b2a",
+        "name": "Archive Task",
+        "commands": [
+          {
+            "name": "archive-task",
+            "type": "UserScript",
+            "id": "ae503c64-1b2d-4f98-c7e3-4a8b0d5f2c3b",
+            "path": "_/scripts/archive-task.js",
+            "settings": {}
+          }
+        ]
+      }
+    },
+    {
       "id": "d1a4b7c2-8e3f-4a91-b2c5-6f8e9d0a1b2c",
       "name": "New Project",
       "type": "Macro",
@@ -245,6 +265,26 @@
             "type": "UserScript",
             "id": "6a0d4e93-8c3f-41b5-b146-3f907c5ea132",
             "path": "_/scripts/new-issue.js",
+            "settings": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "c4f1e290-8b3a-4d72-9e61-2a5c8b4f7d03",
+      "name": "Revert Config Sync",
+      "type": "Macro",
+      "command": true,
+      "runOnStartup": false,
+      "macro": {
+        "id": "d502f3a1-9c4b-4e83-af72-3b6d9c508e14",
+        "name": "Revert Config Sync",
+        "commands": [
+          {
+            "name": "cs-revert",
+            "type": "UserScript",
+            "id": "e61304b2-ad5c-4f94-b083-4c7ead619f25",
+            "path": "_/scripts/cs-revert.js",
             "settings": {}
           }
         ]

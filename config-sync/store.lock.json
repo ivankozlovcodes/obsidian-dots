@@ -1,6 +1,421 @@
 {
-  "capturedAt": "2026-12-08T23:15:00.769Z",
+  "capturedAt": "2026-12-08T23:23:08.107Z",
   "items": {
+    "community": {
+      "quickadd": {
+        "source": {
+          "kind": "plugin",
+          "version": "2.33.3"
+        },
+        "display": {
+          "label": "QuickAdd"
+        },
+        "capturedAt": "2026-12-08T22:47:36.021Z",
+        "hash": "sha256:7ff85aea93dc47d0a50d37ef61ebacb02d24c391c3ccf92014dc5cd3f519b9b5"
+      },
+      "custom-folder-links": {
+        "source": {
+          "kind": "plugin",
+          "version": "1.0.1"
+        },
+        "display": {
+          "label": "Custom Folder Links"
+        },
+        "capturedAt": "2026-12-08T12:10:09.468Z",
+        "hash": "sha256:cc0a2c7f8a5dd8b85136eec9650619457282b089cf84d50ae5ef9df67a2fc59f"
+      },
+      "advanced-canvas": {
+        "source": {
+          "kind": "plugin",
+          "version": "7.1.3"
+        },
+        "display": {
+          "label": "Advanced Canvas"
+        },
+        "capturedAt": "2026-12-08T12:10:09.449Z",
+        "hash": "sha256:608c5f5707a8e8cd200bfd031d8fa7194efa588389e8a58750e8f463402cb756"
+      },
+      "bases-toolbox": {
+        "source": {
+          "kind": "plugin",
+          "version": "0.1.76"
+        },
+        "display": {
+          "label": "Bases Toolbox"
+        },
+        "capturedAt": "2026-12-08T12:10:09.452Z",
+        "hash": "sha256:e5157efc249f5fc4026fba46613724561cdfa9208a6e39a299d490a6269855ac"
+      },
+      "better-backlinks": {
+        "source": {
+          "kind": "plugin",
+          "version": "1.8.0"
+        },
+        "display": {
+          "label": "Better Backlinks"
+        },
+        "capturedAt": "2026-12-08T19:45:58.077Z",
+        "hash": "sha256:0f98a64a66e738d09b204adffbf156b2401c4ca6f948e310d5571edd7b62887c"
+      },
+      "better-inline-fields": {
+        "source": {
+          "kind": "plugin",
+          "version": "0.3.5"
+        },
+        "display": {
+          "label": "Better Inline Fields"
+        },
+        "capturedAt": "2026-12-08T12:10:09.456Z",
+        "hash": "sha256:676915c86cbef6abb93b18d69c4a5bc9ea1d7388fbbd04dc36f49c5232d146c8"
+      },
+      "dataview": {
+        "source": {
+          "kind": "plugin",
+          "version": "0.5.68"
+        },
+        "display": {
+          "label": "Dataview"
+        },
+        "capturedAt": "2026-12-08T12:10:09.469Z",
+        "hash": "sha256:1fecfcc5eedcfe38f95c1cad589486e2ee127b8a93391aec0f9576b9e09e1958"
+      },
+      "drift": {
+        "source": {
+          "kind": "plugin",
+          "version": "0.1.2"
+        },
+        "innate": {
+          "desktopOnly": true
+        },
+        "display": {
+          "label": "Drift"
+        },
+        "capturedAt": "2026-12-08T12:10:09.471Z",
+        "hash": "sha256:34c0b64827b6beb35f4a2012193ac17bf3de690b880c4338cb75eeb9850441a0"
+      },
+      "easy-copy": {
+        "source": {
+          "kind": "plugin",
+          "version": "1.9.2"
+        },
+        "display": {
+          "label": "Easy Copy"
+        },
+        "capturedAt": "2026-12-08T12:10:09.473Z",
+        "hash": "sha256:b8550a3aaffb668f11fdbe9b6b7ea012d1494e318eb1f0713a6ae24f43d0bef4"
+      },
+      "folder-links": {
+        "source": {
+          "kind": "plugin",
+          "version": "1.2.6"
+        },
+        "display": {
+          "label": "Folder Links"
+        },
+        "capturedAt": "2026-12-08T12:10:09.475Z",
+        "hash": "sha256:4d958eb17e9429227c6e92ddf4f21e162c951474f961779efa85e57a77d1eff5"
+      },
+      "folders2graph": {
+        "source": {
+          "kind": "plugin",
+          "version": "1.2.0"
+        },
+        "display": {
+          "label": "Folders to Graph"
+        },
+        "capturedAt": "2026-12-08T19:42:18.241Z",
+        "hash": "sha256:8a401af6a8d2b2712a467a1ebc5d0e34cd18540ef320e19791d46b5babd8155a"
+      },
+      "obsidian-footnotes": {
+        "source": {
+          "kind": "plugin",
+          "version": "0.2.0"
+        },
+        "display": {
+          "label": "Footnote Shortcut"
+        },
+        "capturedAt": "2026-12-08T12:10:09.479Z",
+        "hash": "sha256:ec3d30927652956c7d7390da4604c6b533856826f1219b3b6a64fe1b442eb54a"
+      },
+      "iconic": {
+        "source": {
+          "kind": "plugin",
+          "version": "1.1.11"
+        },
+        "display": {
+          "label": "Iconic"
+        },
+        "capturedAt": "2026-12-08T12:10:09.482Z",
+        "hash": "sha256:d4d7e022c2ede48c538a481966fad8dc8b5cf0ee91e8e58185f2bf0673184ee3"
+      },
+      "inline-review-comment": {
+        "source": {
+          "kind": "plugin",
+          "version": "4.4.0"
+        },
+        "display": {
+          "label": "Inline Review Comments"
+        },
+        "capturedAt": "2026-12-08T19:42:18.244Z",
+        "hash": "sha256:61891273530ca6b2586751ef8fddcfd3105356b9d47987ae26e511c0a9319c04"
+      },
+      "obsidian-meta-bind-plugin": {
+        "source": {
+          "kind": "plugin",
+          "version": "1.5.1"
+        },
+        "display": {
+          "label": "Meta Bind"
+        },
+        "capturedAt": "2026-12-08T12:10:09.538Z",
+        "hash": "sha256:de31e19682accef94e964c51486aa143f2efb0bce6ae0abbdd546c98455e2a35"
+      },
+      "nldates-redux": {
+        "source": {
+          "kind": "plugin",
+          "version": "0.8.31"
+        },
+        "display": {
+          "label": "Natural Language Dates Redux"
+        },
+        "capturedAt": "2026-12-08T12:10:09.540Z",
+        "hash": "sha256:3112a383e10aec0994f041c26db2212bd4c10d70e4ac0c674a7eb14c110135b9"
+      },
+      "single-choice-property": {
+        "source": {
+          "kind": "plugin",
+          "version": "0.1.2"
+        },
+        "display": {
+          "label": "Single Choice Property"
+        },
+        "capturedAt": "2026-12-08T12:10:09.555Z",
+        "hash": "sha256:e17c55590431e2463c85bab30cdb2f9df4f306ecba4c5c1f6e93dfceb15c87c7"
+      },
+      "obsidian-tasks-plugin": {
+        "source": {
+          "kind": "plugin",
+          "version": "8.6.0"
+        },
+        "display": {
+          "label": "Tasks"
+        },
+        "capturedAt": "2026-12-08T12:10:09.557Z",
+        "hash": "sha256:c43d25ee29c9dc6a4b1cba55a067f079e65444f7f4da1ad5154d505591ed983a"
+      },
+      "qmd-search": {
+        "source": {
+          "kind": "plugin",
+          "version": "1.1.4"
+        },
+        "innate": {
+          "desktopOnly": true
+        },
+        "display": {
+          "label": "QMD Semantic Search"
+        },
+        "capturedAt": "2026-12-08T12:19:54.321Z",
+        "hash": "sha256:c6c32ff1cfe7a160a49f4bb0b823bc88e5e195bea4a79504a52a43d31551376a"
+      },
+      "templater-obsidian": {
+        "source": {
+          "kind": "plugin",
+          "version": "2.27.0"
+        },
+        "display": {
+          "label": "Templater"
+        },
+        "capturedAt": "2026-12-08T23:15:00.769Z",
+        "hash": "sha256:e1dd419bad1b9c91db03d309e1cbdea9dfe4e752819698f3789c5ef0d1f64bea"
+      },
+      "homepage": {
+        "source": {
+          "kind": "plugin",
+          "version": "4.6.0"
+        },
+        "display": {
+          "label": "Homepage"
+        },
+        "capturedAt": "2026-12-08T12:10:09.480Z",
+        "hash": "sha256:90a2877ae9852bd5793370644e82813b3bd3dfccf54dbd42822ac0a3a5cb8e56"
+      },
+      "config-sync": {
+        "source": {
+          "kind": "plugin",
+          "version": "2.25.7"
+        },
+        "display": {
+          "label": "Config Sync"
+        },
+        "capturedAt": "2026-12-08T23:15:00.769Z",
+        "hash": "sha256:42ff06dd21585c750b47cf31c48c2b6b3983d563aaed1ca7bd206ba1a371bec7"
+      }
+    },
+    "custom": {
+      "setup-scripts": {
+        "source": {
+          "kind": "app",
+          "version": "1.15.1"
+        },
+        "capturedAt": "2026-12-08T22:46:25.546Z",
+        "hash": "sha256:516c9a59f975d64768987de75a676bf4118854bcb239abdd086e9a055f20979b"
+      },
+      "ikw-defaults-json": {
+        "source": {
+          "kind": "plugin",
+          "version": "0.1.0"
+        },
+        "innate": {
+          "desktopOnly": true
+        },
+        "capturedAt": "2026-12-08T23:23:08.107Z",
+        "hash": "sha256:f35392c1060e74d49fb2ea34a9169b70a78922e501cdf16f9be14465a51ad176"
+      },
+      "setup-graph-presets": {
+        "source": {
+          "kind": "app",
+          "version": "1.15.1"
+        },
+        "capturedAt": "2026-12-08T12:10:09.621Z",
+        "hash": "sha256:582fd44f18f8476a896024ac4026b758c9c9bbff33e2c971125af987fb4f8c68"
+      },
+      "ikw-main-js": {
+        "source": {
+          "kind": "plugin",
+          "version": "0.1.0"
+        },
+        "innate": {
+          "desktopOnly": true
+        },
+        "capturedAt": "2026-12-08T12:10:09.628Z",
+        "hash": "sha256:d8bbf83c03136e0322e0fe8160fa1dc5bc5de6ca2c0856a504224e2b554b4a97"
+      },
+      "ikw-lib-js": {
+        "source": {
+          "kind": "plugin",
+          "version": "0.1.0"
+        },
+        "innate": {
+          "desktopOnly": true
+        },
+        "capturedAt": "2026-12-08T12:10:09.629Z",
+        "hash": "sha256:3841b84a771c88749d6fb11a45c4896b6df305f75276c3a9b8943a4ad05e0618"
+      },
+      "ikw-settings-js": {
+        "source": {
+          "kind": "plugin",
+          "version": "0.1.0"
+        },
+        "innate": {
+          "desktopOnly": true
+        },
+        "capturedAt": "2026-12-08T12:36:50.979Z",
+        "hash": "sha256:50fd3309d10a0fa399f0358c3b13aee64ceda3eb11d97ff07f54cf75e328781d"
+      },
+      "ikw-insert-js": {
+        "source": {
+          "kind": "plugin",
+          "version": "0.1.0"
+        },
+        "innate": {
+          "desktopOnly": true
+        },
+        "capturedAt": "2026-12-08T12:10:09.634Z",
+        "hash": "sha256:c39700bbc763bf11915eea5943a506bf2a6a49d40e18156de0d80dbd871b8ece"
+      },
+      "ikw-styles-css": {
+        "source": {
+          "kind": "plugin",
+          "version": "0.1.0"
+        },
+        "innate": {
+          "desktopOnly": true
+        },
+        "capturedAt": "2026-12-08T12:36:50.981Z",
+        "hash": "sha256:30cbcb815584402aa0faf4cd7dae096da0a2bc4e766eafca9deaf0c28d5ac261"
+      },
+      "ikw-manifest-json": {
+        "source": {
+          "kind": "plugin",
+          "version": "0.1.0"
+        },
+        "innate": {
+          "desktopOnly": true
+        },
+        "capturedAt": "2026-12-08T12:10:09.637Z",
+        "hash": "sha256:6d3930f033a5547aae7a13d7037e4aa753f8204e2e7db07c597231f497dc8288"
+      },
+      "ikw-widgets": {
+        "source": {
+          "kind": "plugin",
+          "version": "0.1.0"
+        },
+        "innate": {
+          "desktopOnly": true
+        },
+        "capturedAt": "2026-12-08T12:10:09.672Z",
+        "hash": "sha256:873459b96ac1bc89edcbd784c556647a6eb29257378fec013bb0147b4091cdbc"
+      },
+      "ikw-ext-herdr": {
+        "source": {
+          "kind": "plugin",
+          "version": "0.1.0"
+        },
+        "innate": {
+          "desktopOnly": true
+        },
+        "capturedAt": "2026-12-08T12:36:50.983Z",
+        "hash": "sha256:ebe0134c460a7865500740e396f8d40d5840cf73a509f6a9046a23bc8764168c"
+      },
+      "code-inline-vars": {
+        "source": {
+          "kind": "plugin",
+          "version": "0.1.0"
+        },
+        "capturedAt": "2026-12-08T12:10:09.684Z",
+        "hash": "sha256:25c7f9fe6952b67ff7e4c625d1a71cfda0abbebd984a1a7cbdddea87a21aee7f"
+      },
+      "code-graph-presets": {
+        "source": {
+          "kind": "plugin",
+          "version": "0.11.2"
+        },
+        "capturedAt": "2026-12-08T12:10:09.727Z",
+        "hash": "sha256:ab0cf4cf0fce31b43dc454fc70827caf91f48d9ee568b18d32ac324e1e0cbc2e"
+      },
+      "setup-bases": {
+        "source": {
+          "kind": "app",
+          "version": "1.15.1"
+        },
+        "capturedAt": "2026-12-08T12:10:09.582Z",
+        "hash": "sha256:2b78882c0f88604d33555408a26f5baa7ad58f779f2ea5ed38b16b679ed1d90c"
+      },
+      "setup-templates": {
+        "source": {
+          "kind": "app",
+          "version": "1.15.1"
+        },
+        "capturedAt": "2026-12-08T23:15:00.769Z",
+        "hash": "sha256:4dbd54665cf3523698d10ba9d5019a4b0a58d1856911da35a8bd03ba1088e85e"
+      },
+      "setup-tasks": {
+        "source": {
+          "kind": "app",
+          "version": "1.15.1"
+        },
+        "capturedAt": "2026-12-08T12:10:09.623Z",
+        "hash": "sha256:c64e9d51847a9c038f9de245a7a6ffb54f452f579fc44c16c863fb53ed61128a"
+      },
+      "setup-vault-health": {
+        "source": {
+          "kind": "app",
+          "version": "1.15.1"
+        },
+        "capturedAt": "2026-12-08T12:10:09.625Z",
+        "hash": "sha256:770f2599b86c77c6bab4f1d52e2ed40b7c461cbfe28190db4bb95cdaa288edba"
+      }
+    },
     "obsidian": {
       "app": {
         "source": {
@@ -224,421 +639,6 @@
         },
         "capturedAt": "2026-12-08T23:15:00.769Z",
         "hash": "sha256:8ffc00e43fccf5a36a7f0f36ab192acddd44b343bf99d65b1716013a59b443bd"
-      }
-    },
-    "community": {
-      "advanced-canvas": {
-        "source": {
-          "kind": "plugin",
-          "version": "7.1.3"
-        },
-        "display": {
-          "label": "Advanced Canvas"
-        },
-        "capturedAt": "2026-12-08T12:10:09.449Z",
-        "hash": "sha256:608c5f5707a8e8cd200bfd031d8fa7194efa588389e8a58750e8f463402cb756"
-      },
-      "bases-toolbox": {
-        "source": {
-          "kind": "plugin",
-          "version": "0.1.76"
-        },
-        "display": {
-          "label": "Bases Toolbox"
-        },
-        "capturedAt": "2026-12-08T12:10:09.452Z",
-        "hash": "sha256:e5157efc249f5fc4026fba46613724561cdfa9208a6e39a299d490a6269855ac"
-      },
-      "better-backlinks": {
-        "source": {
-          "kind": "plugin",
-          "version": "1.8.0"
-        },
-        "display": {
-          "label": "Better Backlinks"
-        },
-        "capturedAt": "2026-12-08T19:45:58.077Z",
-        "hash": "sha256:0f98a64a66e738d09b204adffbf156b2401c4ca6f948e310d5571edd7b62887c"
-      },
-      "better-inline-fields": {
-        "source": {
-          "kind": "plugin",
-          "version": "0.3.5"
-        },
-        "display": {
-          "label": "Better Inline Fields"
-        },
-        "capturedAt": "2026-12-08T12:10:09.456Z",
-        "hash": "sha256:676915c86cbef6abb93b18d69c4a5bc9ea1d7388fbbd04dc36f49c5232d146c8"
-      },
-      "dataview": {
-        "source": {
-          "kind": "plugin",
-          "version": "0.5.68"
-        },
-        "display": {
-          "label": "Dataview"
-        },
-        "capturedAt": "2026-12-08T12:10:09.469Z",
-        "hash": "sha256:1fecfcc5eedcfe38f95c1cad589486e2ee127b8a93391aec0f9576b9e09e1958"
-      },
-      "drift": {
-        "source": {
-          "kind": "plugin",
-          "version": "0.1.2"
-        },
-        "innate": {
-          "desktopOnly": true
-        },
-        "display": {
-          "label": "Drift"
-        },
-        "capturedAt": "2026-12-08T12:10:09.471Z",
-        "hash": "sha256:34c0b64827b6beb35f4a2012193ac17bf3de690b880c4338cb75eeb9850441a0"
-      },
-      "easy-copy": {
-        "source": {
-          "kind": "plugin",
-          "version": "1.9.2"
-        },
-        "display": {
-          "label": "Easy Copy"
-        },
-        "capturedAt": "2026-12-08T12:10:09.473Z",
-        "hash": "sha256:b8550a3aaffb668f11fdbe9b6b7ea012d1494e318eb1f0713a6ae24f43d0bef4"
-      },
-      "folder-links": {
-        "source": {
-          "kind": "plugin",
-          "version": "1.2.6"
-        },
-        "display": {
-          "label": "Folder Links"
-        },
-        "capturedAt": "2026-12-08T12:10:09.475Z",
-        "hash": "sha256:4d958eb17e9429227c6e92ddf4f21e162c951474f961779efa85e57a77d1eff5"
-      },
-      "folders2graph": {
-        "source": {
-          "kind": "plugin",
-          "version": "1.2.0"
-        },
-        "display": {
-          "label": "Folders to Graph"
-        },
-        "capturedAt": "2026-12-08T19:42:18.241Z",
-        "hash": "sha256:8a401af6a8d2b2712a467a1ebc5d0e34cd18540ef320e19791d46b5babd8155a"
-      },
-      "obsidian-footnotes": {
-        "source": {
-          "kind": "plugin",
-          "version": "0.2.0"
-        },
-        "display": {
-          "label": "Footnote Shortcut"
-        },
-        "capturedAt": "2026-12-08T12:10:09.479Z",
-        "hash": "sha256:ec3d30927652956c7d7390da4604c6b533856826f1219b3b6a64fe1b442eb54a"
-      },
-      "iconic": {
-        "source": {
-          "kind": "plugin",
-          "version": "1.1.11"
-        },
-        "display": {
-          "label": "Iconic"
-        },
-        "capturedAt": "2026-12-08T12:10:09.482Z",
-        "hash": "sha256:d4d7e022c2ede48c538a481966fad8dc8b5cf0ee91e8e58185f2bf0673184ee3"
-      },
-      "inline-review-comment": {
-        "source": {
-          "kind": "plugin",
-          "version": "4.4.0"
-        },
-        "display": {
-          "label": "Inline Review Comments"
-        },
-        "capturedAt": "2026-12-08T19:42:18.244Z",
-        "hash": "sha256:61891273530ca6b2586751ef8fddcfd3105356b9d47987ae26e511c0a9319c04"
-      },
-      "obsidian-meta-bind-plugin": {
-        "source": {
-          "kind": "plugin",
-          "version": "1.5.1"
-        },
-        "display": {
-          "label": "Meta Bind"
-        },
-        "capturedAt": "2026-12-08T12:10:09.538Z",
-        "hash": "sha256:de31e19682accef94e964c51486aa143f2efb0bce6ae0abbdd546c98455e2a35"
-      },
-      "nldates-redux": {
-        "source": {
-          "kind": "plugin",
-          "version": "0.8.31"
-        },
-        "display": {
-          "label": "Natural Language Dates Redux"
-        },
-        "capturedAt": "2026-12-08T12:10:09.540Z",
-        "hash": "sha256:3112a383e10aec0994f041c26db2212bd4c10d70e4ac0c674a7eb14c110135b9"
-      },
-      "quickadd": {
-        "source": {
-          "kind": "plugin",
-          "version": "2.33.3"
-        },
-        "display": {
-          "label": "QuickAdd"
-        },
-        "capturedAt": "2026-12-08T19:45:58.078Z",
-        "hash": "sha256:de33e0c73b8a6831e46102822464afd53767f9421083101bed5e4783943fe7a3"
-      },
-      "single-choice-property": {
-        "source": {
-          "kind": "plugin",
-          "version": "0.1.2"
-        },
-        "display": {
-          "label": "Single Choice Property"
-        },
-        "capturedAt": "2026-12-08T12:10:09.555Z",
-        "hash": "sha256:e17c55590431e2463c85bab30cdb2f9df4f306ecba4c5c1f6e93dfceb15c87c7"
-      },
-      "obsidian-tasks-plugin": {
-        "source": {
-          "kind": "plugin",
-          "version": "8.6.0"
-        },
-        "display": {
-          "label": "Tasks"
-        },
-        "capturedAt": "2026-12-08T12:10:09.557Z",
-        "hash": "sha256:c43d25ee29c9dc6a4b1cba55a067f079e65444f7f4da1ad5154d505591ed983a"
-      },
-      "custom-folder-links": {
-        "source": {
-          "kind": "plugin",
-          "version": "1.0.1"
-        },
-        "display": {
-          "label": "Custom Folder Links"
-        },
-        "capturedAt": "2026-12-08T12:10:09.468Z",
-        "hash": "sha256:cc0a2c7f8a5dd8b85136eec9650619457282b089cf84d50ae5ef9df67a2fc59f"
-      },
-      "qmd-search": {
-        "source": {
-          "kind": "plugin",
-          "version": "1.1.4"
-        },
-        "innate": {
-          "desktopOnly": true
-        },
-        "display": {
-          "label": "QMD Semantic Search"
-        },
-        "capturedAt": "2026-12-08T12:19:54.321Z",
-        "hash": "sha256:c6c32ff1cfe7a160a49f4bb0b823bc88e5e195bea4a79504a52a43d31551376a"
-      },
-      "templater-obsidian": {
-        "source": {
-          "kind": "plugin",
-          "version": "2.27.0"
-        },
-        "display": {
-          "label": "Templater"
-        },
-        "capturedAt": "2026-12-08T23:15:00.769Z",
-        "hash": "sha256:e1dd419bad1b9c91db03d309e1cbdea9dfe4e752819698f3789c5ef0d1f64bea"
-      },
-      "homepage": {
-        "source": {
-          "kind": "plugin",
-          "version": "4.6.0"
-        },
-        "display": {
-          "label": "Homepage"
-        },
-        "capturedAt": "2026-12-08T12:10:09.480Z",
-        "hash": "sha256:90a2877ae9852bd5793370644e82813b3bd3dfccf54dbd42822ac0a3a5cb8e56"
-      },
-      "config-sync": {
-        "source": {
-          "kind": "plugin",
-          "version": "2.25.7"
-        },
-        "display": {
-          "label": "Config Sync"
-        },
-        "capturedAt": "2026-12-08T23:15:00.769Z",
-        "hash": "sha256:42ff06dd21585c750b47cf31c48c2b6b3983d563aaed1ca7bd206ba1a371bec7"
-      }
-    },
-    "custom": {
-      "setup-scripts": {
-        "source": {
-          "kind": "app",
-          "version": "1.15.1"
-        },
-        "capturedAt": "2026-12-08T12:10:09.619Z",
-        "hash": "sha256:ff6f7df0f1a1f3ee7839479e7364951c39c0f1f7152aff330a13c916d44455b8"
-      },
-      "setup-graph-presets": {
-        "source": {
-          "kind": "app",
-          "version": "1.15.1"
-        },
-        "capturedAt": "2026-12-08T12:10:09.621Z",
-        "hash": "sha256:582fd44f18f8476a896024ac4026b758c9c9bbff33e2c971125af987fb4f8c68"
-      },
-      "ikw-main-js": {
-        "source": {
-          "kind": "plugin",
-          "version": "0.1.0"
-        },
-        "innate": {
-          "desktopOnly": true
-        },
-        "capturedAt": "2026-12-08T12:10:09.628Z",
-        "hash": "sha256:d8bbf83c03136e0322e0fe8160fa1dc5bc5de6ca2c0856a504224e2b554b4a97"
-      },
-      "ikw-lib-js": {
-        "source": {
-          "kind": "plugin",
-          "version": "0.1.0"
-        },
-        "innate": {
-          "desktopOnly": true
-        },
-        "capturedAt": "2026-12-08T12:10:09.629Z",
-        "hash": "sha256:3841b84a771c88749d6fb11a45c4896b6df305f75276c3a9b8943a4ad05e0618"
-      },
-      "ikw-settings-js": {
-        "source": {
-          "kind": "plugin",
-          "version": "0.1.0"
-        },
-        "innate": {
-          "desktopOnly": true
-        },
-        "capturedAt": "2026-12-08T12:36:50.979Z",
-        "hash": "sha256:50fd3309d10a0fa399f0358c3b13aee64ceda3eb11d97ff07f54cf75e328781d"
-      },
-      "ikw-insert-js": {
-        "source": {
-          "kind": "plugin",
-          "version": "0.1.0"
-        },
-        "innate": {
-          "desktopOnly": true
-        },
-        "capturedAt": "2026-12-08T12:10:09.634Z",
-        "hash": "sha256:c39700bbc763bf11915eea5943a506bf2a6a49d40e18156de0d80dbd871b8ece"
-      },
-      "ikw-styles-css": {
-        "source": {
-          "kind": "plugin",
-          "version": "0.1.0"
-        },
-        "innate": {
-          "desktopOnly": true
-        },
-        "capturedAt": "2026-12-08T12:36:50.981Z",
-        "hash": "sha256:30cbcb815584402aa0faf4cd7dae096da0a2bc4e766eafca9deaf0c28d5ac261"
-      },
-      "ikw-manifest-json": {
-        "source": {
-          "kind": "plugin",
-          "version": "0.1.0"
-        },
-        "innate": {
-          "desktopOnly": true
-        },
-        "capturedAt": "2026-12-08T12:10:09.637Z",
-        "hash": "sha256:6d3930f033a5547aae7a13d7037e4aa753f8204e2e7db07c597231f497dc8288"
-      },
-      "ikw-defaults-json": {
-        "source": {
-          "kind": "plugin",
-          "version": "0.1.0"
-        },
-        "innate": {
-          "desktopOnly": true
-        },
-        "capturedAt": "2026-12-08T23:15:00.769Z",
-        "hash": "sha256:3aa0e973002b0ae0a14fddaac92ca44f87c980c4af7fde6b35ea7db4ea1a5577"
-      },
-      "ikw-widgets": {
-        "source": {
-          "kind": "plugin",
-          "version": "0.1.0"
-        },
-        "innate": {
-          "desktopOnly": true
-        },
-        "capturedAt": "2026-12-08T12:10:09.672Z",
-        "hash": "sha256:873459b96ac1bc89edcbd784c556647a6eb29257378fec013bb0147b4091cdbc"
-      },
-      "ikw-ext-herdr": {
-        "source": {
-          "kind": "plugin",
-          "version": "0.1.0"
-        },
-        "innate": {
-          "desktopOnly": true
-        },
-        "capturedAt": "2026-12-08T12:36:50.983Z",
-        "hash": "sha256:ebe0134c460a7865500740e396f8d40d5840cf73a509f6a9046a23bc8764168c"
-      },
-      "code-inline-vars": {
-        "source": {
-          "kind": "plugin",
-          "version": "0.1.0"
-        },
-        "capturedAt": "2026-12-08T12:10:09.684Z",
-        "hash": "sha256:25c7f9fe6952b67ff7e4c625d1a71cfda0abbebd984a1a7cbdddea87a21aee7f"
-      },
-      "code-graph-presets": {
-        "source": {
-          "kind": "plugin",
-          "version": "0.11.2"
-        },
-        "capturedAt": "2026-12-08T12:10:09.727Z",
-        "hash": "sha256:ab0cf4cf0fce31b43dc454fc70827caf91f48d9ee568b18d32ac324e1e0cbc2e"
-      },
-      "setup-bases": {
-        "source": {
-          "kind": "app",
-          "version": "1.15.1"
-        },
-        "capturedAt": "2026-12-08T12:10:09.582Z",
-        "hash": "sha256:2b78882c0f88604d33555408a26f5baa7ad58f779f2ea5ed38b16b679ed1d90c"
-      },
-      "setup-templates": {
-        "source": {
-          "kind": "app",
-          "version": "1.15.1"
-        },
-        "capturedAt": "2026-12-08T23:15:00.769Z",
-        "hash": "sha256:4dbd54665cf3523698d10ba9d5019a4b0a58d1856911da35a8bd03ba1088e85e"
-      },
-      "setup-tasks": {
-        "source": {
-          "kind": "app",
-          "version": "1.15.1"
-        },
-        "capturedAt": "2026-12-08T12:10:09.623Z",
-        "hash": "sha256:c64e9d51847a9c038f9de245a7a6ffb54f452f579fc44c16c863fb53ed61128a"
-      },
-      "setup-vault-health": {
-        "source": {
-          "kind": "app",
-          "version": "1.15.1"
-        },
-        "capturedAt": "2026-12-08T12:10:09.625Z",
-        "hash": "sha256:770f2599b86c77c6bab4f1d52e2ed40b7c461cbfe28190db4bb95cdaa288edba"
       }
     }
   },
