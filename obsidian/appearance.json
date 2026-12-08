@@ -1,20 +1,18 @@
 {
   "accentColor": "#53ee96",
-  "textFontFamily": "FiraCode Nerd Font",
-  "cssTheme": "Minimal",
   "theme": "obsidian",
-  "nativeMenus": false,
+  "baseFontSize": 15,
+  "showViewHeader": true,
+  "translucency": true,
   "showRibbon": true,
+  "cssTheme": "Minimal",
+  "textFontFamily": "FiraCode Nerd Font",
+  "monospaceFontFamily": "FiraCode Nerd Font Mono",
   "enabledCssSnippets": [
     "sidenote-callout",
     "embed-height",
     "wide-embeds",
     "heading-colors",
-    "breadcrumbs",
-    "better-backlinks-align"
-  ],
-  "baseFontSize": 15,
-  "showViewHeader": true,
-  "translucency": true,
-  "monospaceFontFamily": "FiraCode Nerd Font Mono"
+    "breadcrumbs"
+  ]
 }
