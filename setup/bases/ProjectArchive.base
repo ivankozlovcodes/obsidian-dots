@@ -1,0 +1,61 @@
+filters:
+  and:
+    - file.inFolder("archive/projects")
+    - file.ext == "md"
+    - or:
+        - type == "project"
+        - file.folder == "archive/projects/" + file.basename
+formulas:
+  tasks: file.backlinks.filter((value.asFile().name.startsWith("(T)") || value.asFile().path.contains("/tasks/")) && !value.asFile().inFolder(".trash") && !value.asFile().path.contains("/.artifacts/") && value.asFile().basename != "GEMINI")
+  total_tasks: formula.tasks.length
+  done_tasks: formula.tasks.filter(value.asFile().properties.status == "Done").length
+  review_tasks: formula.tasks.filter(value.asFile().properties.status == "Blocked").length
+  open_tasks: formula.tasks.filter(value.asFile().properties.status != "Done" && value.asFile().properties.status != "Cancelled").length
+  progress: if(formula.total_tasks > 0, (formula.done_tasks / formula.total_tasks * 100).round(1), "")
+properties:
+  file.name:
+    displayName: Project
+  note.status:
+    displayName: Status
+  note.score:
+    displayName: Score
+  formula.open_tasks:
+    displayName: Open
+  formula.review_tasks:
+    displayName: Review
+  formula.done_tasks:
+    displayName: Done
+  formula.total_tasks:
+    displayName: Total
+  formula.progress:
+    displayName: Progress %
+  note.created:
+    displayName: Created
+  note.description:
+    displayName: Summary
+  file.mtime:
+    displayName: Modified
+views:
+  - type: table
+    name: All
+    order:
+      - file.name
+      - status
+      - formula.progress
+      - formula.done_tasks
+      - formula.total_tasks
+      - formula.open_tasks
+      - formula.review_tasks
+      - description
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC
+    summaries:
+      formula.done_tasks: Sum
+      formula.total_tasks: Sum
+      formula.open_tasks: Sum
+      formula.review_tasks: Sum
+    columnSize:
+      file.name: 280
+      note.description: 420

@@ -1,0 +1,26 @@
+filters:
+  and:
+    - file.ext == "md"
+    - file.mtime.format("YYYY-MM-DD") == this.file.basename
+    - file.path != this.file.path
+    - '!file.inFolder(".trash")'
+properties:
+  file.name:
+    displayName: Note
+  file.folder:
+    displayName: Folder
+  note.status:
+    displayName: Status
+  file.mtime:
+    displayName: Modified
+views:
+  - type: table
+    name: Modified
+    order:
+      - file.name
+      - file.folder
+      - status
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC

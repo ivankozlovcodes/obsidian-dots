@@ -1,0 +1,39 @@
+filters:
+  and:
+    - file.inFolder("81-issues")
+    - file.ext == "md"
+    - file.basename != "AGENTS"
+    - file.basename != "HUMAN"
+properties:
+  file.name:
+    displayName: Issue
+  note.status:
+    displayName: Status
+  note.project:
+    displayName: Project
+  note.created:
+    displayName: Created
+  note.description:
+    displayName: Summary
+  file.folder:
+    displayName: Folder
+  file.mtime:
+    displayName: Modified
+views:
+  - type: table
+    name: All Issues
+    order:
+      - file.name
+      - status
+      - project
+      - created
+      - description
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC
+      - property: file.name
+        direction: ASC
+    columnSize:
+      file.name: 340
+      note.description: 380

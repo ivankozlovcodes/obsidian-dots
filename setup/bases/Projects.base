@@ -1,0 +1,224 @@
+filters:
+  and:
+    - '!file.inFolder("90-archives")'
+    - '!file.inFolder("archive")'
+    - '!file.inFolder("archived")'
+    - '!file.inFolder(".trash")'
+    - '!file.inFolder("80-ai")'
+    - file.ext == "md"
+    - or:
+        - and:
+            - file.inFolder("20-projects")
+            - file.folder == "20-projects/" + file.basename
+        - and:
+            - file.inFolder("projects")
+            - file.folder == "projects/" + file.basename
+formulas:
+  tasks: file.backlinks.filter((value.asFile().name.startsWith("(T)") || value.asFile().path.contains("/tasks/")) && !value.asFile().inFolder("archive") && !value.asFile().inFolder("archived") && !value.asFile().inFolder("90-archives") && !value.asFile().inFolder(".trash") && !value.asFile().inFolder("80-ai") && !value.asFile().path.contains("/.artifacts/") && value.asFile().basename != "GEMINI")
+  total_tasks: formula.tasks.length
+  done_tasks: formula.tasks.filter(value.asFile().properties.status == "Done").length
+  review_tasks: formula.tasks.filter(value.asFile().properties.status == "Blocked").length
+  open_tasks: formula.tasks.filter(value.asFile().properties.status != "Done" && value.asFile().properties.status != "Cancelled").length
+  progress: if(formula.total_tasks > 0, (formula.done_tasks / formula.total_tasks * 100).round(1), "")
+properties:
+  file.name:
+    displayName: Project
+  note.area:
+    displayName: Area
+  note.status:
+    displayName: Status
+  note.score:
+    displayName: Score
+  formula.open_tasks:
+    displayName: Open
+  formula.review_tasks:
+    displayName: Review
+  formula.done_tasks:
+    displayName: Done
+  formula.total_tasks:
+    displayName: Total
+  formula.progress:
+    displayName: Progress %
+  note.created:
+    displayName: Created
+  note.description:
+    displayName: Summary
+  formula.tasks:
+    displayName: Tasks
+  file.mtime:
+    displayName: Modified
+views:
+  - type: table
+    name: Active
+    filters:
+      and:
+        - status == "Active"
+    order:
+      - file.name
+      - status
+      - formula.open_tasks
+      - formula.review_tasks
+      - formula.done_tasks
+      - formula.total_tasks
+      - formula.progress
+      - score
+      - description
+    sort:
+      - property: score
+        direction: DESC
+      - property: formula.open_tasks
+        direction: DESC
+      - property: file.name
+        direction: ASC
+    summaries:
+      formula.open_tasks: Sum
+      formula.review_tasks: Sum
+      formula.done_tasks: Sum
+      formula.total_tasks: Sum
+    columnSize:
+      file.name: 240
+      note.description: 440
+    image: file.file
+  - type: table
+    name: Active - Compact
+    filters:
+      and:
+        - status == "Active"
+    order:
+      - file.name
+      - formula.review_tasks
+      - formula.open_tasks
+    sort:
+      - property: file.name
+        direction: DESC
+      - property: status
+        direction: ASC
+      - property: score
+        direction: DESC
+      - property: formula.open_tasks
+        direction: DESC
+    columnSize:
+      file.name: 240
+  - type: cards
+    name: Cards
+    filters:
+      and:
+        - status == "Active"
+    order:
+      - file.name
+      - description
+      - formula.open_tasks
+      - formula.review_tasks
+      - formula.progress
+      - score
+    sort:
+      - property: score
+        direction: DESC
+      - property: file.name
+        direction: ASC
+    cardSize: 240
+  - type: table
+    name: All
+    groupBy:
+      property: status
+      direction: ASC
+    order:
+      - file.name
+      - formula.open_tasks
+      - formula.review_tasks
+      - formula.done_tasks
+      - formula.total_tasks
+      - formula.progress
+      - score
+      - created
+      - description
+    sort:
+      - property: score
+        direction: DESC
+      - property: file.name
+        direction: ASC
+    summaries:
+      formula.open_tasks: Sum
+      formula.review_tasks: Sum
+      formula.done_tasks: Sum
+      formula.total_tasks: Sum
+    columnSize:
+      file.name: 240
+      note.description: 440
+  - type: table
+    name: Area Projects
+    filters:
+      or:
+        - area == this.file.asLink()
+        - list(area).contains(this.file.asLink())
+    order:
+      - file.name
+      - status
+      - formula.open_tasks
+      - formula.review_tasks
+      - formula.done_tasks
+      - formula.progress
+      - description
+    sort:
+      - property: status
+        direction: ASC
+      - property: formula.open_tasks
+        direction: DESC
+      - property: file.name
+        direction: ASC
+    summaries:
+      formula.open_tasks: Sum
+      formula.review_tasks: Sum
+      formula.done_tasks: Sum
+    columnSize:
+      file.name: 240
+      note.description: 643
+  - type: table
+    name: By Area
+    filters:
+      and:
+        - status == "Active"
+    groupBy:
+      property: area
+      direction: ASC
+    order:
+      - file.name
+      - formula.open_tasks
+      - formula.review_tasks
+      - formula.done_tasks
+      - formula.progress
+    sort:
+      - property: formula.progress
+        direction: DESC
+      - property: score
+        direction: DESC
+      - property: formula.open_tasks
+        direction: DESC
+    summaries:
+      formula.open_tasks: Sum
+      formula.review_tasks: Sum
+      formula.done_tasks: Sum
+    columnSize:
+      file.name: 240
+    cardSize: 280
+    imageAspectRatio: 0.95
+  - type: table
+    name: Missing Area
+    filters:
+      and:
+        - status == "Active"
+        - area.isEmpty()
+    order:
+      - file.name
+      - formula.open_tasks
+      - formula.review_tasks
+      - formula.progress
+      - description
+    sort:
+      - property: score
+        direction: DESC
+      - property: file.name
+        direction: ASC
+    columnSize:
+      file.name: 240
+      note.description: 420

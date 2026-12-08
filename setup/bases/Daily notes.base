@@ -1,0 +1,26 @@
+filters:
+  and:
+    - file.inFolder("00-inbox")
+    - file.ext == "md"
+    - /^\d{4}-\d{2}-\d{2}$/.matches(file.basename)
+    - /\/\d{4}$/.matches(file.folder)
+properties:
+  file.name:
+    displayName: Date
+  file.folder:
+    displayName: Folder
+  file.mtime:
+    displayName: Modified
+views:
+  - type: table
+    name: All Daily Notes
+    order:
+      - file.name
+      - file.folder
+      - file.mtime
+    sort:
+      - property: file.name
+        direction: DESC
+    columnSize:
+      file.name: 180
+      file.folder: 180

@@ -1,0 +1,37 @@
+filters:
+  and:
+    - file.inFolder("wiki")
+    - file.ext == "md"
+    - file.basename != "index"
+    - file.basename != "log"
+    - file.basename != "AGENTS"
+    - file.basename != "HUMAN"
+properties:
+  file.name:
+    displayName: Page
+  file.folder:
+    displayName: Topic
+  note.type:
+    displayName: Type
+  note.updated:
+    displayName: Updated
+  file.mtime:
+    displayName: Modified
+views:
+  - type: table
+    name: All Wiki Pages
+    order:
+      - file.name
+      - aliases
+      - file.folder
+      - type
+      - updated
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC
+      - property: file.name
+        direction: ASC
+    columnSize:
+      file.name: 300
+      file.folder: 220

@@ -1,0 +1,55 @@
+filters:
+  and:
+    - file.inFolder("10-areas")
+    - file.ext == "md"
+    - type == "area"
+formulas:
+  linked_projects: file.backlinks.filter((value.asFile().inFolder("20-projects") || value.asFile().inFolder("projects")) && (value.asFile().properties.type == "project" || value.asFile().folder == "20-projects/" + value.asFile().basename || value.asFile().folder == "projects/" + value.asFile().basename) && !value.asFile().inFolder("90-archives") && !value.asFile().inFolder("archive") && !value.asFile().inFolder("archived") && !value.asFile().inFolder(".trash") && !value.asFile().inFolder("80-ai"))
+  project_count: formula.linked_projects.length
+properties:
+  file.name:
+    displayName: Area
+  formula.project_count:
+    displayName: Projects
+  formula.linked_projects:
+    displayName: Linked Projects
+  note.description:
+    displayName: Summary
+  note.created:
+    displayName: Created
+  file.mtime:
+    displayName: Modified
+views:
+  - type: table
+    name: Active Areas
+    order:
+      - file.name
+      - formula.project_count
+      - description
+      - created
+      - file.mtime
+    sort:
+      - property: description
+        direction: ASC
+      - property: formula.project_count
+        direction: DESC
+      - property: file.name
+        direction: ASC
+    summaries:
+      formula.project_count: Sum
+    columnSize:
+      file.name: 220
+      note.description: 360
+  - type: cards
+    name: Area Cards
+    order:
+      - file.name
+      - formula.project_count
+      - description
+      - created
+    sort:
+      - property: formula.project_count
+        direction: DESC
+      - property: file.name
+        direction: ASC
+    cardSize: 240
