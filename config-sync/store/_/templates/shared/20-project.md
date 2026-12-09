@@ -21,7 +21,7 @@ project-bar
 ![[_/bases/Tasks.base#Project Tasks|Tasks h400]]
 
 # Notes
-![[_/bases/Notes.base#Project Notes|Notes h400]]
+![[_/bases/shared/Notes.base#Project Notes|Notes h400]]
 
 # Map
 ```ik-widgets
@@ -34,4 +34,4 @@ note-context
 ```
 
 # Archived Tasks
-![[_/bases/TaskArchive.base#Project Tasks|Archived Tasks h300]]
+![[_/bases/shared/TaskArchive.base#Project Tasks|Archived Tasks h300]]

@@ -223,9 +223,16 @@
       "setup-bases": {
         "synced": true,
         "type": "folder",
-        "path": "_/bases",
+        "path": "_/bases/shared",
         "label": "Setup: bases",
-        "description": "Base files that define note kinds and views."
+        "description": "Shared base files that define note kinds and views."
+      },
+      "setup-tasks-base": {
+        "synced": true,
+        "type": "file",
+        "path": "_/bases/Tasks.base",
+        "label": "Setup: tasks base",
+        "description": "Tasks base (kanban cardOrders stay local to work)."
       },
       "setup-templates": {
         "synced": true,

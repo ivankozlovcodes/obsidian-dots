@@ -1,17 +1,17 @@
 {
   "kinds": {
     "tasks": "_/bases/Tasks.base",
-    "projects": "_/bases/Projects.base",
-    "people": "_/bases/People.base",
-    "areas": "_/bases/Areas.base",
-    "daily": "_/bases/Daily notes.base",
-    "meetings": "_/bases/Meetings.base",
-    "chats": "_/bases/Chats.base",
-    "issues": "_/bases/Issues.base",
-    "wiki": "_/bases/Wiki.base",
-    "skills": "_/bases/Skills.base",
-    "inbox": "_/bases/Inbox.base",
-    "resources": "_/bases/Resources.base"
+    "projects": "_/bases/shared/Projects.base",
+    "people": "_/bases/shared/People.base",
+    "areas": "_/bases/shared/Areas.base",
+    "daily": "_/bases/shared/Daily notes.base",
+    "meetings": "_/bases/shared/Meetings.base",
+    "chats": "_/bases/shared/Chats.base",
+    "issues": "_/bases/shared/Issues.base",
+    "wiki": "_/bases/shared/Wiki.base",
+    "skills": "_/bases/shared/Skills.base",
+    "inbox": "_/bases/shared/Inbox.base",
+    "resources": "_/bases/shared/Resources.base"
   },
   "templates": {
     "task": "_/templates/shared/20-task.md",

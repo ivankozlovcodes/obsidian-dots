@@ -8,7 +8,7 @@ description: ""
 <% tp.file.cursor() %>
 
 # Projects
-![[_/bases/Projects.base#Area Projects|Projects h300]]
+![[_/bases/shared/Projects.base#Area Projects|Projects h300]]
 
 # Links
 ## Wiki

@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-09T00:08:30.000Z",
+  "capturedAt": "2026-12-09T00:12:30.000Z",
   "items": {
     "community": {
       "quickadd": {
@@ -247,8 +247,8 @@
         "display": {
           "label": "Config Sync"
         },
-        "capturedAt": "2026-12-08T23:15:00.769Z",
-        "hash": "sha256:42ff06dd21585c750b47cf31c48c2b6b3983d563aaed1ca7bd206ba1a371bec7"
+        "capturedAt": "2026-12-09T00:12:30.000Z",
+        "hash": "sha256:367bcbbe1cebf3132161ade721d6bfdd029b5d5cfc31f22900e3bea046598e95"
       }
     },
     "custom": {
@@ -268,8 +268,8 @@
         "innate": {
           "desktopOnly": true
         },
-        "capturedAt": "2026-12-08T23:23:08.107Z",
-        "hash": "sha256:f35392c1060e74d49fb2ea34a9169b70a78922e501cdf16f9be14465a51ad176"
+        "capturedAt": "2026-12-09T00:12:30.000Z",
+        "hash": "sha256:123341254fe68f2fc9281a1e0a026486e128c07967a75108d9acd1da6e08e612"
       },
       "setup-graph-presets": {
         "source": {
@@ -388,16 +388,24 @@
           "kind": "app",
           "version": "1.15.1"
         },
-        "capturedAt": "2026-12-09T00:08:30.000Z",
-        "hash": "sha256:b18d7c11b34d117de12689f7013a89bd2ef316df7555f4fe20b99ec1f9f2269e"
+        "capturedAt": "2026-12-09T00:12:30.000Z",
+        "hash": "sha256:01b75a366d491985e8468e354db9ce57f9b74283147d2031e67ae40495b2566b"
+      },
+      "setup-tasks-base": {
+        "source": {
+          "kind": "app",
+          "version": "1.15.1"
+        },
+        "capturedAt": "2026-12-09T00:12:30.000Z",
+        "hash": "sha256:c3901e6addc3e61632621fba01349f385efa81136c767bbd355f094ee04610bf"
       },
       "setup-templates": {
         "source": {
           "kind": "app",
           "version": "1.15.1"
         },
-        "capturedAt": "2026-12-08T23:15:00.769Z",
-        "hash": "sha256:4dbd54665cf3523698d10ba9d5019a4b0a58d1856911da35a8bd03ba1088e85e"
+        "capturedAt": "2026-12-09T00:12:30.000Z",
+        "hash": "sha256:175533fde6e3e9b0b20699ca9d1a7a834d3f77bacf619ebf877d5ada469b4929"
       },
       "setup-tasks": {
         "source": {
