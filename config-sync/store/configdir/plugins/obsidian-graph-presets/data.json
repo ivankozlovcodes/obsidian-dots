@@ -5,7 +5,7 @@
   },
   "preferences": {
     "enablePresetCommands": false,
-    "presetsFolder": "_/graph_presets",
+    "presetsFolder": "_/graph-presets",
     "sortBy": "presetNameAsc",
     "markdownPresets": {
       "inlineSearchQuery": false,

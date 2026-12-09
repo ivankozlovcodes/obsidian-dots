@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-08T23:23:08.107Z",
+  "capturedAt": "2026-12-09T00:08:30.000Z",
   "items": {
     "community": {
       "quickadd": {
@@ -380,16 +380,16 @@
           "kind": "plugin",
           "version": "0.11.2"
         },
-        "capturedAt": "2026-12-08T12:10:09.727Z",
-        "hash": "sha256:ab0cf4cf0fce31b43dc454fc70827caf91f48d9ee568b18d32ac324e1e0cbc2e"
+        "capturedAt": "2026-12-09T00:08:30.000Z",
+        "hash": "sha256:3f6d7dfac376e6ece4949f4b7ba908f1de18ad406c2d28aff35c889133f22c90"
       },
       "setup-bases": {
         "source": {
           "kind": "app",
           "version": "1.15.1"
         },
-        "capturedAt": "2026-12-08T12:10:09.582Z",
-        "hash": "sha256:2b78882c0f88604d33555408a26f5baa7ad58f779f2ea5ed38b16b679ed1d90c"
+        "capturedAt": "2026-12-09T00:08:30.000Z",
+        "hash": "sha256:b18d7c11b34d117de12689f7013a89bd2ef316df7555f4fe20b99ec1f9f2269e"
       },
       "setup-templates": {
         "source": {

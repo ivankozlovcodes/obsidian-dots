@@ -1,6 +1,6 @@
 filters:
   and:
-    - file.inFolder("archive")
+    - file.inFolder("90-archives")
     - file.ext == "md"
     - '!file.path.contains("/.artifacts/")'
     - file.name != "GEMINI"

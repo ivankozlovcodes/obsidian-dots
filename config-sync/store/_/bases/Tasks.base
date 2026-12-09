@@ -85,7 +85,6 @@ views:
         Blocked: red
         Todo: blue
         In Progress: yellow
-        New: green
     collapsedColumns:
       note.status: []
     wrapPropertyValues: false
