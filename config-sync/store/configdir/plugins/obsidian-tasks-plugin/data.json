@@ -1,5 +1,5 @@
 {
-  "includes": {},
+  "presets": {},
   "globalQuery": "",
   "globalFilter": "",
   "removeGlobalFilter": false,
@@ -7,6 +7,9 @@
   "setCreatedDate": true,
   "setDoneDate": true,
   "setCancelledDate": true,
+  "postpone": {
+    "dateField": "due-scheduled-start"
+  },
   "autoSuggestInEditor": true,
   "autoSuggestMinMatch": 1,
   "autoSuggestMaxItems": 6,
@@ -16,12 +19,18 @@
   "filenameAsDateFolders": [],
   "recurrenceOnNextLine": false,
   "removeScheduledDateOnRecurrence": false,
+  "searchResults": {
+    "taskCountLocation": "bottom"
+  },
+  "quickSearch": {
+    "fuzzyMatching": true
+  },
   "statusSettings": {
     "coreStatuses": [
       {
         "symbol": " ",
         "name": "Todo",
-        "nextStatusSymbol": "x",
+        "nextStatusSymbol": "/",
         "availableAsCommand": true,
         "type": "TODO"
       },
@@ -47,16 +56,31 @@
         "nextStatusSymbol": " ",
         "availableAsCommand": true,
         "type": "CANCELLED"
+      },
+      {
+        "symbol": ">",
+        "name": "Forwarded",
+        "nextStatusSymbol": "x",
+        "availableAsCommand": false,
+        "type": "NON_TASK"
       }
     ]
   },
-  "features": {
-    "INTERNAL_TESTING_ENABLED_BY_DEFAULT": true
+  "isShownInEditModal": {
+    "priority": true,
+    "recurrence": true,
+    "due": true,
+    "scheduled": true,
+    "start": true,
+    "before_this": true,
+    "after_this": true,
+    "status": true,
+    "created": true,
+    "done": true,
+    "cancelled": true
   },
-  "generalSettings": {},
-  "headingOpened": {
-    "Core Statuses": true,
-    "Custom Statuses": true
+  "dismissedNotices": {
+    "live-preview-callout-warning": false
   },
   "debugSettings": {
     "ignoreSortInstructions": false,

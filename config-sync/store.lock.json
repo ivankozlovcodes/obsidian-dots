@@ -1,29 +1,216 @@
 {
-  "capturedAt": "2026-12-09T00:12:30.000Z",
+  "capturedAt": "2026-12-09T06:30:01.387Z",
   "items": {
+    "obsidian": {
+      "app": {
+        "source": {
+          "kind": "app",
+          "version": "1.15.1"
+        },
+        "capturedAt": "2026-12-08T19:42:18.195Z",
+        "hash": "sha256:5f0d0e7f890c206dee5f20e9d83543d9f70ac73b5897d4ebf3d9ca16275325ac"
+      },
+      "appearance/themes": {
+        "source": {
+          "kind": "app",
+          "version": "1.15.1"
+        },
+        "capturedAt": "2026-12-08T12:10:09.392Z",
+        "hash": "sha256:1831fa1bd1a9d81fe6c18318252c9e35875e3acf17b3cf46aedfd2e6458b1230"
+      },
+      "hotkeys": {
+        "source": {
+          "kind": "app",
+          "version": "1.15.1"
+        },
+        "capturedAt": "2026-12-08T12:19:54.309Z",
+        "hash": "sha256:38f5f1b6df6637257c7f705af98a7d08ae4d42c64bdc892656ec152d384f82be"
+      },
+      "core-plugins": {
+        "source": {
+          "kind": "app",
+          "version": "1.15.1"
+        },
+        "display": {
+          "elements": {
+            "file-explorer": "Files",
+            "global-search": "Search",
+            "switcher": "Quick switcher",
+            "graph": "Graph view",
+            "backlink": "Backlinks",
+            "canvas": "Canvas",
+            "outgoing-link": "Outgoing links",
+            "tag-pane": "Tags view",
+            "page-preview": "Page preview",
+            "daily-notes": "Daily notes",
+            "templates": "Templates",
+            "note-composer": "Note composer",
+            "command-palette": "Command palette",
+            "slash-command": "Slash commands",
+            "editor-status": "Show editing mode in status bar",
+            "zk-prefixer": "Unique note creator",
+            "random-note": "Random note",
+            "outline": "Outline",
+            "word-count": "Word count",
+            "slides": "Slides",
+            "audio-recorder": "Audio recorder",
+            "workspaces": "Workspaces",
+            "file-recovery": "File recovery",
+            "publish": "Publish",
+            "sync": "Sync",
+            "bookmarks": "Bookmarks",
+            "properties": "Properties view",
+            "webviewer": "Web viewer",
+            "footnotes": "Footnotes view",
+            "bases": "Bases"
+          }
+        },
+        "capturedAt": "2026-12-08T23:23:08.082Z",
+        "hash": "sha256:5e24686c157e5c6270468f2fce1167a0d4952aa200efdac8740268df72ae1988"
+      },
+      "community-plugins": {
+        "source": {
+          "kind": "app",
+          "version": "1.15.1"
+        },
+        "display": {
+          "elements": {
+            "obsidian-tasks-plugin": "Tasks",
+            "dataview": "Dataview",
+            "obsidian-kanban": "Kanban",
+            "templater-obsidian": "Templater",
+            "homepage": "Homepage",
+            "linkify": "Linkify",
+            "buttons": "Buttons",
+            "better-inline-fields": "Better Inline Fields",
+            "mehrmaid": "Mehrmaid",
+            "mermaid-view": "Mermaid View",
+            "editor-width-slider": "Editor Width Slider",
+            "nldates-redux": "Natural Language Dates Redux",
+            "obsidian-graph-presets": "Graph Presets",
+            "copy-inline-code": "Copy Inline Code",
+            "drift": "Drift",
+            "syncscroll": "SyncScroll",
+            "better-backlinks": "Better Backlinks",
+            "advanced-canvas": "Advanced Canvas",
+            "obsidian-footnotes": "Footnote Shortcut",
+            "qmd-search": "QMD Semantic Search",
+            "inline-vars": "Inline Vars",
+            "kanban-bases-view": "Kanban Bases View",
+            "obsidian-columns": "Columns",
+            "single-choice-property": "Single Choice Property",
+            "bases-toolbox": "Bases Toolbox",
+            "folders2graph": "Folders to Graph",
+            "file-undo": "File Undo",
+            "inline-review-comment": "Inline Review Comments",
+            "quickadd": "QuickAdd",
+            "iconic": "Iconic",
+            "ik-widgets": "ik/widgets",
+            "drag-n-drop-lines": "Drag and Drop Lines",
+            "rebuild-vault-index": "Rebuild Vault Index",
+            "easy-copy": "Easy Copy",
+            "obsidian-meta-bind-plugin": "Meta Bind",
+            "contribution-graph": "Contribution Graph",
+            "tasks-map": "Tasks Map",
+            "folder-links": "Folder Links",
+            "config-sync": "Config Sync"
+          }
+        },
+        "capturedAt": "2026-12-09T06:30:01.387Z",
+        "hash": "sha256:db0c8384c579f556a33f626a26f82b8ff83450927f62e0f132558b339fb15638"
+      }
+    },
+    "core": {
+      "backlink": {
+        "source": {
+          "kind": "app",
+          "version": "1.15.1"
+        },
+        "display": {
+          "label": "Backlinks"
+        },
+        "capturedAt": "2026-12-08T12:10:09.433Z",
+        "hash": "sha256:b86f7fdccefb83d7627917af0aeb47b2db47cb6e034c1c15d0a9da15190f9da4"
+      },
+      "canvas": {
+        "source": {
+          "kind": "app",
+          "version": "1.15.1"
+        },
+        "display": {
+          "label": "Canvas"
+        },
+        "capturedAt": "2026-12-08T12:10:09.434Z",
+        "hash": "sha256:492fd2911e8b1c1dd25e9e6ecd9d24b3f6e4acb56f664a7b7c93f69bfe288b9f"
+      },
+      "note-composer": {
+        "source": {
+          "kind": "app",
+          "version": "1.15.1"
+        },
+        "display": {
+          "label": "Note composer"
+        },
+        "capturedAt": "2026-12-08T12:10:09.438Z",
+        "hash": "sha256:3e1d61beb4a67767797ccd5ff5a7ea595eb90d886cc80b1a52655ffba2f2aa70"
+      },
+      "properties": {
+        "source": {
+          "kind": "app",
+          "version": "1.15.1"
+        },
+        "display": {
+          "label": "Properties view"
+        },
+        "capturedAt": "2026-12-08T12:10:09.440Z",
+        "hash": "sha256:136a1a9b8b04ef086c84320b5101188429f446f6c1942ac6754845e35bcdac85"
+      },
+      "switcher": {
+        "source": {
+          "kind": "app",
+          "version": "1.15.1"
+        },
+        "display": {
+          "label": "Quick switcher"
+        },
+        "capturedAt": "2026-12-08T12:10:09.443Z",
+        "hash": "sha256:62d964a722d12e53d0e8adaf932fe212ba4a5c4e77d8fda204a92cfc5cbc5c28"
+      },
+      "global-search": {
+        "source": {
+          "kind": "app",
+          "version": "1.15.1"
+        },
+        "display": {
+          "label": "Search"
+        },
+        "capturedAt": "2026-12-08T12:10:09.445Z",
+        "hash": "sha256:e411ac416829539d442178f6d23a8997daedd709d12d6cb3bdb179b8a258571b"
+      },
+      "templates": {
+        "source": {
+          "kind": "app",
+          "version": "1.15.1"
+        },
+        "display": {
+          "label": "Templates"
+        },
+        "capturedAt": "2026-12-08T12:10:09.447Z",
+        "hash": "sha256:f082fd42744d23aecf693e4c6641d4077af9086409c5369f915801c4969a105c"
+      },
+      "daily-notes": {
+        "source": {
+          "kind": "app",
+          "version": "1.15.1"
+        },
+        "display": {
+          "label": "Daily notes"
+        },
+        "capturedAt": "2026-12-08T23:15:00.769Z",
+        "hash": "sha256:8ffc00e43fccf5a36a7f0f36ab192acddd44b343bf99d65b1716013a59b443bd"
+      }
+    },
     "community": {
-      "quickadd": {
-        "source": {
-          "kind": "plugin",
-          "version": "2.33.3"
-        },
-        "display": {
-          "label": "QuickAdd"
-        },
-        "capturedAt": "2026-12-08T22:47:36.021Z",
-        "hash": "sha256:7ff85aea93dc47d0a50d37ef61ebacb02d24c391c3ccf92014dc5cd3f519b9b5"
-      },
-      "custom-folder-links": {
-        "source": {
-          "kind": "plugin",
-          "version": "1.0.1"
-        },
-        "display": {
-          "label": "Custom Folder Links"
-        },
-        "capturedAt": "2026-12-08T12:10:09.468Z",
-        "hash": "sha256:cc0a2c7f8a5dd8b85136eec9650619457282b089cf84d50ae5ef9df67a2fc59f"
-      },
       "advanced-canvas": {
         "source": {
           "kind": "plugin",
@@ -181,6 +368,17 @@
         "capturedAt": "2026-12-08T12:10:09.540Z",
         "hash": "sha256:3112a383e10aec0994f041c26db2212bd4c10d70e4ac0c674a7eb14c110135b9"
       },
+      "quickadd": {
+        "source": {
+          "kind": "plugin",
+          "version": "2.33.3"
+        },
+        "display": {
+          "label": "QuickAdd"
+        },
+        "capturedAt": "2026-12-08T22:47:36.021Z",
+        "hash": "sha256:7ff85aea93dc47d0a50d37ef61ebacb02d24c391c3ccf92014dc5cd3f519b9b5"
+      },
       "single-choice-property": {
         "source": {
           "kind": "plugin",
@@ -200,8 +398,19 @@
         "display": {
           "label": "Tasks"
         },
-        "capturedAt": "2026-12-08T12:10:09.557Z",
-        "hash": "sha256:c43d25ee29c9dc6a4b1cba55a067f079e65444f7f4da1ad5154d505591ed983a"
+        "capturedAt": "2026-12-09T06:29:51.251Z",
+        "hash": "sha256:2c89a0e25518231d005e860ec088cfada4ff3ea0e1e19ac24ca014250948623f"
+      },
+      "custom-folder-links": {
+        "source": {
+          "kind": "plugin",
+          "version": "1.0.1"
+        },
+        "display": {
+          "label": "Custom Folder Links"
+        },
+        "capturedAt": "2026-12-08T12:10:09.468Z",
+        "hash": "sha256:cc0a2c7f8a5dd8b85136eec9650619457282b089cf84d50ae5ef9df67a2fc59f"
       },
       "qmd-search": {
         "source": {
@@ -252,6 +461,14 @@
       }
     },
     "custom": {
+      "setup-templates": {
+        "source": {
+          "kind": "app",
+          "version": "1.15.1"
+        },
+        "capturedAt": "2026-12-09T06:29:51.259Z",
+        "hash": "sha256:175533fde6e3e9b0b20699ca9d1a7a834d3f77bacf619ebf877d5ada469b4929"
+      },
       "setup-scripts": {
         "source": {
           "kind": "app",
@@ -260,17 +477,6 @@
         "capturedAt": "2026-12-08T22:46:25.546Z",
         "hash": "sha256:516c9a59f975d64768987de75a676bf4118854bcb239abdd086e9a055f20979b"
       },
-      "ikw-defaults-json": {
-        "source": {
-          "kind": "plugin",
-          "version": "0.1.0"
-        },
-        "innate": {
-          "desktopOnly": true
-        },
-        "capturedAt": "2026-12-09T00:12:30.000Z",
-        "hash": "sha256:123341254fe68f2fc9281a1e0a026486e128c07967a75108d9acd1da6e08e612"
-      },
       "setup-graph-presets": {
         "source": {
           "kind": "app",
@@ -278,6 +484,14 @@
         },
         "capturedAt": "2026-12-08T12:10:09.621Z",
         "hash": "sha256:582fd44f18f8476a896024ac4026b758c9c9bbff33e2c971125af987fb4f8c68"
+      },
+      "setup-tasks": {
+        "source": {
+          "kind": "app",
+          "version": "1.15.1"
+        },
+        "capturedAt": "2026-12-08T12:10:09.623Z",
+        "hash": "sha256:c64e9d51847a9c038f9de245a7a6ffb54f452f579fc44c16c863fb53ed61128a"
       },
       "ikw-main-js": {
         "source": {
@@ -345,6 +559,17 @@
         "capturedAt": "2026-12-08T12:10:09.637Z",
         "hash": "sha256:6d3930f033a5547aae7a13d7037e4aa753f8204e2e7db07c597231f497dc8288"
       },
+      "ikw-defaults-json": {
+        "source": {
+          "kind": "plugin",
+          "version": "0.1.0"
+        },
+        "innate": {
+          "desktopOnly": true
+        },
+        "capturedAt": "2026-12-09T06:29:51.260Z",
+        "hash": "sha256:123341254fe68f2fc9281a1e0a026486e128c07967a75108d9acd1da6e08e612"
+      },
       "ikw-widgets": {
         "source": {
           "kind": "plugin",
@@ -380,16 +605,8 @@
           "kind": "plugin",
           "version": "0.11.2"
         },
-        "capturedAt": "2026-12-09T00:08:30.000Z",
+        "capturedAt": "2026-12-09T06:29:51.273Z",
         "hash": "sha256:3f6d7dfac376e6ece4949f4b7ba908f1de18ad406c2d28aff35c889133f22c90"
-      },
-      "setup-bases": {
-        "source": {
-          "kind": "app",
-          "version": "1.15.1"
-        },
-        "capturedAt": "2026-12-09T00:12:30.000Z",
-        "hash": "sha256:01b75a366d491985e8468e354db9ce57f9b74283147d2031e67ae40495b2566b"
       },
       "setup-tasks-base": {
         "source": {
@@ -399,22 +616,6 @@
         "capturedAt": "2026-12-09T00:12:30.000Z",
         "hash": "sha256:c3901e6addc3e61632621fba01349f385efa81136c767bbd355f094ee04610bf"
       },
-      "setup-templates": {
-        "source": {
-          "kind": "app",
-          "version": "1.15.1"
-        },
-        "capturedAt": "2026-12-09T00:12:30.000Z",
-        "hash": "sha256:175533fde6e3e9b0b20699ca9d1a7a834d3f77bacf619ebf877d5ada469b4929"
-      },
-      "setup-tasks": {
-        "source": {
-          "kind": "app",
-          "version": "1.15.1"
-        },
-        "capturedAt": "2026-12-08T12:10:09.623Z",
-        "hash": "sha256:c64e9d51847a9c038f9de245a7a6ffb54f452f579fc44c16c863fb53ed61128a"
-      },
       "setup-vault-health": {
         "source": {
           "kind": "app",
@@ -422,231 +623,6 @@
         },
         "capturedAt": "2026-12-08T12:10:09.625Z",
         "hash": "sha256:770f2599b86c77c6bab4f1d52e2ed40b7c461cbfe28190db4bb95cdaa288edba"
-      }
-    },
-    "obsidian": {
-      "app": {
-        "source": {
-          "kind": "app",
-          "version": "1.15.1"
-        },
-        "capturedAt": "2026-12-08T19:42:18.195Z",
-        "hash": "sha256:5f0d0e7f890c206dee5f20e9d83543d9f70ac73b5897d4ebf3d9ca16275325ac"
-      },
-      "appearance": {
-        "source": {
-          "kind": "app",
-          "version": "1.15.1"
-        },
-        "capturedAt": "2026-12-08T12:10:09.261Z",
-        "hash": "sha256:77c3aaa2f6724b20137178f8ab76e3d811996d002b17758baa1adec5516e9a13"
-      },
-      "appearance/themes": {
-        "source": {
-          "kind": "app",
-          "version": "1.15.1"
-        },
-        "capturedAt": "2026-12-08T12:10:09.392Z",
-        "hash": "sha256:1831fa1bd1a9d81fe6c18318252c9e35875e3acf17b3cf46aedfd2e6458b1230"
-      },
-      "appearance/snippets": {
-        "source": {
-          "kind": "app",
-          "version": "1.15.1"
-        },
-        "capturedAt": "2026-12-08T12:10:09.419Z",
-        "hash": "sha256:ebf3362c235e0e1e05ed93ec3db47ba29800e4dbaa3c8d549dee8ae95bc68f3d"
-      },
-      "hotkeys": {
-        "source": {
-          "kind": "app",
-          "version": "1.15.1"
-        },
-        "capturedAt": "2026-12-08T12:19:54.309Z",
-        "hash": "sha256:38f5f1b6df6637257c7f705af98a7d08ae4d42c64bdc892656ec152d384f82be"
-      },
-      "core-plugins": {
-        "source": {
-          "kind": "app",
-          "version": "1.15.1"
-        },
-        "display": {
-          "elements": {
-            "file-explorer": "Files",
-            "global-search": "Search",
-            "switcher": "Quick switcher",
-            "graph": "Graph view",
-            "backlink": "Backlinks",
-            "canvas": "Canvas",
-            "outgoing-link": "Outgoing links",
-            "tag-pane": "Tags view",
-            "page-preview": "Page preview",
-            "daily-notes": "Daily notes",
-            "templates": "Templates",
-            "note-composer": "Note composer",
-            "command-palette": "Command palette",
-            "slash-command": "Slash commands",
-            "editor-status": "Show editing mode in status bar",
-            "zk-prefixer": "Unique note creator",
-            "random-note": "Random note",
-            "outline": "Outline",
-            "word-count": "Word count",
-            "slides": "Slides",
-            "audio-recorder": "Audio recorder",
-            "workspaces": "Workspaces",
-            "file-recovery": "File recovery",
-            "publish": "Publish",
-            "sync": "Sync",
-            "bookmarks": "Bookmarks",
-            "properties": "Properties view",
-            "webviewer": "Web viewer",
-            "footnotes": "Footnotes view",
-            "bases": "Bases"
-          }
-        },
-        "capturedAt": "2026-12-08T12:10:09.430Z",
-        "hash": "sha256:5e24686c157e5c6270468f2fce1167a0d4952aa200efdac8740268df72ae1988"
-      },
-      "community-plugins": {
-        "source": {
-          "kind": "app",
-          "version": "1.15.1"
-        },
-        "display": {
-          "elements": {
-            "obsidian-tasks-plugin": "Tasks",
-            "dataview": "Dataview",
-            "obsidian-kanban": "Kanban",
-            "templater-obsidian": "Templater",
-            "homepage": "Homepage",
-            "linkify": "Linkify",
-            "buttons": "Buttons",
-            "better-inline-fields": "Better Inline Fields",
-            "mehrmaid": "Mehrmaid",
-            "mermaid-view": "Mermaid View",
-            "editor-width-slider": "Editor Width Slider",
-            "nldates-redux": "Natural Language Dates Redux",
-            "obsidian-graph-presets": "Graph Presets",
-            "copy-inline-code": "Copy Inline Code",
-            "drift": "Drift",
-            "syncscroll": "SyncScroll",
-            "better-backlinks": "Better Backlinks",
-            "advanced-canvas": "Advanced Canvas",
-            "obsidian-footnotes": "Footnote Shortcut",
-            "qmd-search": "QMD Semantic Search",
-            "inline-vars": "Inline Vars",
-            "kanban-bases-view": "Kanban Bases View",
-            "obsidian-columns": "Columns",
-            "single-choice-property": "Single Choice Property",
-            "bases-toolbox": "Bases Toolbox",
-            "folders2graph": "Folders to Graph",
-            "file-undo": "File Undo",
-            "inline-review-comment": "Inline Review Comments",
-            "quickadd": "QuickAdd",
-            "iconic": "Iconic",
-            "ik-widgets": "ik/widgets",
-            "drag-n-drop-lines": "Drag and Drop Lines",
-            "rebuild-vault-index": "Rebuild Vault Index",
-            "easy-copy": "Easy Copy",
-            "obsidian-meta-bind-plugin": "Meta Bind",
-            "contribution-graph": "Contribution Graph",
-            "tasks-map": "Tasks Map",
-            "folder-links": "Folder Links",
-            "config-sync": "Config Sync"
-          }
-        },
-        "capturedAt": "2026-12-08T19:42:18.227Z",
-        "hash": "sha256:db0c8384c579f556a33f626a26f82b8ff83450927f62e0f132558b339fb15638"
-      }
-    },
-    "core": {
-      "backlink": {
-        "source": {
-          "kind": "app",
-          "version": "1.15.1"
-        },
-        "display": {
-          "label": "Backlinks"
-        },
-        "capturedAt": "2026-12-08T12:10:09.433Z",
-        "hash": "sha256:b86f7fdccefb83d7627917af0aeb47b2db47cb6e034c1c15d0a9da15190f9da4"
-      },
-      "canvas": {
-        "source": {
-          "kind": "app",
-          "version": "1.15.1"
-        },
-        "display": {
-          "label": "Canvas"
-        },
-        "capturedAt": "2026-12-08T12:10:09.434Z",
-        "hash": "sha256:492fd2911e8b1c1dd25e9e6ecd9d24b3f6e4acb56f664a7b7c93f69bfe288b9f"
-      },
-      "note-composer": {
-        "source": {
-          "kind": "app",
-          "version": "1.15.1"
-        },
-        "display": {
-          "label": "Note composer"
-        },
-        "capturedAt": "2026-12-08T12:10:09.438Z",
-        "hash": "sha256:3e1d61beb4a67767797ccd5ff5a7ea595eb90d886cc80b1a52655ffba2f2aa70"
-      },
-      "properties": {
-        "source": {
-          "kind": "app",
-          "version": "1.15.1"
-        },
-        "display": {
-          "label": "Properties view"
-        },
-        "capturedAt": "2026-12-08T12:10:09.440Z",
-        "hash": "sha256:136a1a9b8b04ef086c84320b5101188429f446f6c1942ac6754845e35bcdac85"
-      },
-      "switcher": {
-        "source": {
-          "kind": "app",
-          "version": "1.15.1"
-        },
-        "display": {
-          "label": "Quick switcher"
-        },
-        "capturedAt": "2026-12-08T12:10:09.443Z",
-        "hash": "sha256:62d964a722d12e53d0e8adaf932fe212ba4a5c4e77d8fda204a92cfc5cbc5c28"
-      },
-      "global-search": {
-        "source": {
-          "kind": "app",
-          "version": "1.15.1"
-        },
-        "display": {
-          "label": "Search"
-        },
-        "capturedAt": "2026-12-08T12:10:09.445Z",
-        "hash": "sha256:e411ac416829539d442178f6d23a8997daedd709d12d6cb3bdb179b8a258571b"
-      },
-      "templates": {
-        "source": {
-          "kind": "app",
-          "version": "1.15.1"
-        },
-        "display": {
-          "label": "Templates"
-        },
-        "capturedAt": "2026-12-08T12:10:09.447Z",
-        "hash": "sha256:f082fd42744d23aecf693e4c6641d4077af9086409c5369f915801c4969a105c"
-      },
-      "daily-notes": {
-        "source": {
-          "kind": "app",
-          "version": "1.15.1"
-        },
-        "display": {
-          "label": "Daily notes"
-        },
-        "capturedAt": "2026-12-08T23:15:00.769Z",
-        "hash": "sha256:8ffc00e43fccf5a36a7f0f36ab192acddd44b343bf99d65b1716013a59b443bd"
       }
     }
   },
