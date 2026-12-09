@@ -46,6 +46,7 @@ function createEmptyAgentsSettings() {
     agentName: "",
     agentLabel: "",
     promptPrefix: "",
+    model: "",
     agentCommand: [],
     agentBinaries: [],
     machines: {},
@@ -283,9 +284,10 @@ function register(api) {
       { id: "agents.agentName", label: "Agent name", desc: "Name of the agent to track in Herdr. Leave blank to show every active agent." },
       { id: "agents.agentLabel", label: "Agent label", desc: 'Word shown in empty-state messages, such as "No <word> agents working".' },
       { id: "agents.promptPrefix", label: "Prompt prefix", desc: "Text placed before the note path when starting an agent, such as a slash command." },
-      { id: "agents.agentCommand", label: "Agent command", desc: "Command and arguments to start an agent locally, one per line. Put {prompt} where the prompt goes." },
+      { id: "agents.model", label: "Default model", desc: "Optional model passed to {model} in command templates. Leave blank to use the agent's default." },
+      { id: "agents.agentCommand", label: "Agent command", desc: "Command and arguments to start an agent locally, one per line. Put {prompt} where the prompt goes (and optionally {model})." },
       { id: "agents.agentBinaries", label: "Agent binaries", desc: "Optional full paths to try for the first command word, one per line. The first executable found is used." },
-      { id: "agents.machines", label: "Machines", desc: 'Remote machine commands, one per line as machine: ["command", "{prompt}"].' },
+      { id: "agents.machines", label: "Machines", desc: 'Remote machine commands, one per line as machine: ["command", "{prompt}"]. Optional {model} placeholder.' },
     ],
 
     normalize(raw, settings) {
@@ -298,6 +300,7 @@ function register(api) {
           agentName: typeof ag.agentName === "string" ? ag.agentName.trim() : "",
           agentLabel: typeof ag.agentLabel === "string" ? ag.agentLabel.trim() : "",
           promptPrefix: typeof ag.promptPrefix === "string" ? ag.promptPrefix.trim() : "",
+          model: typeof ag.model === "string" ? ag.model.trim() : "",
           agentCommand: normalizeStringList(ag.agentCommand),
           agentBinaries: normalizeStringList(ag.agentBinaries),
           machines: normalizeMachines(ag.machines),
@@ -327,7 +330,7 @@ function register(api) {
     },
 
     countChanged(before, after, cmp) {
-      for (const k of ["enabled", "launcherScript", "agentName", "agentLabel", "promptPrefix", "agentCommand", "agentBinaries", "machines"]) {
+      for (const k of ["enabled", "launcherScript", "agentName", "agentLabel", "promptPrefix", "model", "agentCommand", "agentBinaries", "machines"]) {
         cmp(before.agents?.[k], after.agents?.[k]);
       }
     },
@@ -353,6 +356,7 @@ function register(api) {
         ["agentName", "Agent name", "Name of the agent to track in Herdr. Leave blank to show every active agent.", "Any agent"],
         ["agentLabel", "Agent label", 'Word shown in empty-state messages, such as "No <word> agents working".', "agent"],
         ["promptPrefix", "Prompt prefix", "Text placed before the note path when starting an agent, such as a slash command.", ""],
+        ["model", "Default model", "Optional model passed to {model} in command templates. Leave blank to use the agent's default.", ""],
       ];
       for (const [key, label, desc, placeholder] of textFields) {
         tab.renderTextRow(
@@ -366,7 +370,7 @@ function register(api) {
       }
 
       const listAreas = [
-        ["agentCommand", "Agent command", "Command and arguments to start an agent locally, one per line. Put {prompt} where the prompt goes.", "agent-cli\n-i\n{prompt}", 4],
+        ["agentCommand", "Agent command", "Command and arguments to start an agent locally, one per line. Put {prompt} where the prompt goes (and optionally {model}).", "agent-cli\n-i\n{prompt}", 4],
         ["agentBinaries", "Agent binaries", "Optional full paths to try for the first command word, one per line. The first executable found is used.", "/usr/local/bin/agent-cli\n~/.local/bin/agent-cli", 3],
       ];
       for (const [key, label, desc, placeholder, rows] of listAreas) {
@@ -384,7 +388,7 @@ function register(api) {
 
       const machinesRow = new Setting(drawerEl)
         .setName("Machines")
-        .setDesc('Remote machine commands, one per line as machine: ["command", "{prompt}"].');
+        .setDesc('Remote machine commands, one per line as machine: ["command", "{prompt}"]. Optional {model} placeholder.');
       machinesRow.settingEl.dataset.ikwAnchor = "agents.machines";
       const machinesWarn = tab.createWarningEl(drawerEl);
       machinesRow.addTextArea((ta) => {

@@ -80,9 +80,19 @@ function extractProjectSlug(relPath) {
   return null;
 }
 
-function substitutePrompt(argv, prompt) {
-  // A function as the replacement keeps "$" sequences in the prompt as they are.
-  return argv.map((arg) => String(arg).replace(/\{prompt\}/g, () => prompt));
+function substituteArgv(argv, prompt, model) {
+  const m = String(model || "").trim();
+  const out = [];
+  for (let i = 0; i < argv.length; i++) {
+    const raw = String(argv[i]);
+    if (!m && raw === "{model}") {
+      if (out.length > 0 && String(argv[i - 1]).startsWith("-")) out.pop();
+      continue;
+    }
+    // Single-pass function replacement keeps "$" sequences intact and avoids cross-substitution.
+    out.push(raw.replace(/\{(prompt|model)\}/g, (_, key) => (key === "prompt" ? prompt : m)));
+  }
+  return out;
 }
 
 function resolveLocalArgv(agentsConfig, prompt) {
@@ -108,7 +118,7 @@ function resolveLocalArgv(agentsConfig, prompt) {
     }
     bin = found;
   }
-  return { ok: true, error: "", argv: substitutePrompt([bin, ...cmd.slice(1)], prompt) };
+  return { ok: true, error: "", argv: substituteArgv([bin, ...cmd.slice(1)], prompt, agentsConfig?.model) };
 }
 
 function resolveMachineArgv(agentsConfig, machineName, prompt) {
@@ -116,7 +126,7 @@ function resolveMachineArgv(agentsConfig, machineName, prompt) {
   const template = machines[machineName];
   const valid =
     Array.isArray(template) && template.length > 0 && template.every((x) => typeof x === "string" && x.length > 0);
-  return valid ? substitutePrompt(template, prompt) : null;
+  return valid ? substituteArgv(template, prompt, agentsConfig?.model) : null;
 }
 
 // Decides where the tab goes:
