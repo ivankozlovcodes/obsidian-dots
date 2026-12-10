@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-10T01:12:47.144Z",
+  "capturedAt": "2026-12-10T01:26:38.159Z",
   "items": {
     "obsidian": {
       "app": {
@@ -9,6 +9,14 @@
         },
         "capturedAt": "2026-12-10T01:08:45.091Z",
         "hash": "sha256:09a521a43b4eefc17db8099e6dbc1a33a33aac6bf04a7c6d9e8df63f74c137f3"
+      },
+      "appearance": {
+        "source": {
+          "kind": "app",
+          "version": "1.15.1"
+        },
+        "capturedAt": "2026-12-10T01:26:38.159Z",
+        "hash": "sha256:223d1e61ff306d97d1a72e044a9bbedb23814699bb86f92530d873d8600a5b78"
       },
       "appearance/themes": {
         "source": {
@@ -244,17 +252,6 @@
         "capturedAt": "2026-12-08T12:10:09.452Z",
         "hash": "sha256:e5157efc249f5fc4026fba46613724561cdfa9208a6e39a299d490a6269855ac"
       },
-      "better-backlinks": {
-        "source": {
-          "kind": "plugin",
-          "version": "1.8.0"
-        },
-        "display": {
-          "label": "Better Backlinks"
-        },
-        "capturedAt": "2026-12-08T19:45:58.077Z",
-        "hash": "sha256:0f98a64a66e738d09b204adffbf156b2401c4ca6f948e310d5571edd7b62887c"
-      },
       "better-inline-fields": {
         "source": {
           "kind": "plugin",
@@ -422,6 +419,17 @@
         },
         "capturedAt": "2026-12-08T12:10:09.468Z",
         "hash": "sha256:cc0a2c7f8a5dd8b85136eec9650619457282b089cf84d50ae5ef9df67a2fc59f"
+      },
+      "better-backlinks": {
+        "source": {
+          "kind": "plugin",
+          "version": "1.8.0"
+        },
+        "display": {
+          "label": "Better Backlinks"
+        },
+        "capturedAt": "2026-12-08T19:45:58.077Z",
+        "hash": "sha256:0f98a64a66e738d09b204adffbf156b2401c4ca6f948e310d5571edd7b62887c"
       },
       "qmd-search": {
         "source": {
