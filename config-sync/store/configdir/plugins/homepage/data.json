@@ -2,8 +2,8 @@
   "version": 5,
   "homepages": {
     "Main Homepage": {
-      "value": "",
-      "kind": "New note",
+      "value": "HOME.md",
+      "kind": "File",
       "openOnStartup": true,
       "openMode": "Replace all open notes",
       "manualOpenMode": "Keep open notes",

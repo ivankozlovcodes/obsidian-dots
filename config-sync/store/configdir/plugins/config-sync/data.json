@@ -168,7 +168,19 @@
         "synced": true
       },
       "quickadd": {
-        "synced": true
+        "synced": true,
+        "settingsFile": {
+          "mode": "fields",
+          "rules": {
+            "version": {
+              "sharing": {
+                "kind": "this-device"
+              },
+              "encrypted": false
+            }
+          },
+          "perElement": {}
+        }
       },
       "iconic": {
         "synced": true

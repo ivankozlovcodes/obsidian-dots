@@ -11,7 +11,7 @@
     "dateField": "due-scheduled-start"
   },
   "autoSuggestInEditor": true,
-  "autoSuggestMinMatch": 1,
+  "autoSuggestMinMatch": 2,
   "autoSuggestMaxItems": 6,
   "provideAccessKeys": true,
   "useFilenameAsScheduledDate": false,

@@ -300,7 +300,6 @@
   "devMode": false,
   "templateFolderPaths": [],
   "announceUpdates": "major",
-  "version": "2.33.3",
   "globalVariables": {},
   "onePageInputEnabled": false,
   "disableOnlineFeatures": true,
