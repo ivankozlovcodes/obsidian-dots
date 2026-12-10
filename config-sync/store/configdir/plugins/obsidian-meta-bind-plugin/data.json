@@ -9,7 +9,110 @@
   "enableSyntaxHighlighting": true,
   "enableEditorRightClickMenu": true,
   "inputFieldTemplates": [],
-  "buttonTemplates": [],
+  "buttonTemplates": [
+    {
+      "label": "New task",
+      "icon": "plus",
+      "style": "default",
+      "class": "",
+      "cssStyle": "",
+      "backgroundImage": "",
+      "tooltip": "",
+      "id": "bd-new-task",
+      "hidden": false,
+      "actions": [
+        {
+          "type": "command",
+          "command": "quickadd:choice:ae64fc07-8b95-42ef-a08a-cb472ced3b76"
+        }
+      ]
+    },
+    {
+      "label": "New project",
+      "icon": "folder-plus",
+      "style": "default",
+      "class": "",
+      "cssStyle": "",
+      "backgroundImage": "",
+      "tooltip": "",
+      "id": "bd-new-project",
+      "hidden": false,
+      "actions": [
+        {
+          "type": "command",
+          "command": "quickadd:choice:d1a4b7c2-8e3f-4a91-b2c5-6f8e9d0a1b2c"
+        }
+      ]
+    },
+    {
+      "label": "New issue",
+      "icon": "bug",
+      "style": "default",
+      "class": "",
+      "cssStyle": "",
+      "backgroundImage": "",
+      "tooltip": "",
+      "id": "bd-new-issue",
+      "hidden": false,
+      "actions": [
+        {
+          "type": "command",
+          "command": "quickadd:choice:4e8b2c71-6a1d-4f93-9b24-1d7e5a3c8f10"
+        }
+      ]
+    },
+    {
+      "label": "Scratchpad",
+      "icon": "pencil",
+      "style": "default",
+      "class": "",
+      "cssStyle": "",
+      "backgroundImage": "",
+      "tooltip": "",
+      "id": "bd-scratch",
+      "hidden": false,
+      "actions": [
+        {
+          "type": "command",
+          "command": "quickadd:choice:73fd4e76-b9db-4494-999a-b6e716230696"
+        }
+      ]
+    },
+    {
+      "label": "Jump to project or task",
+      "icon": "search",
+      "style": "default",
+      "class": "",
+      "cssStyle": "",
+      "backgroundImage": "",
+      "tooltip": "",
+      "id": "bd-jump",
+      "hidden": false,
+      "actions": [
+        {
+          "type": "command",
+          "command": "quickadd:choice:9a4c2e81-7b3d-4f10-8e52-3c6a9d1f4b02"
+        }
+      ]
+    },
+    {
+      "label": "Open in Herdr",
+      "icon": "terminal",
+      "style": "default",
+      "class": "",
+      "cssStyle": "",
+      "backgroundImage": "",
+      "tooltip": "",
+      "id": "bd-herdr",
+      "hidden": false,
+      "actions": [
+        {
+          "type": "command",
+          "command": "quickadd:choice:2c8d4e1f-9a3b-4c5d-8e7f-1a2b3c4d5e6f"
+        }
+      ]
+    }
+  ],
   "excludedFolders": [
     "templates"
   ]

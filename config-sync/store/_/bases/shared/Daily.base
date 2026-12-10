@@ -1,7 +1,9 @@
 filters:
   and:
     - file.ext == "md"
-    - file.mtime.format("YYYY-MM-DD") == this.file.basename
+    - or:
+        - file.mtime.format("YYYY-MM-DD") == this.file.basename
+        - if(note["Date"].isEmpty(), "", date(note["Date"]).format("YYYY-MM-DD")) == this.file.basename
     - file.path != this.file.path
     - '!file.inFolder(".trash")'
 properties:
@@ -20,6 +22,19 @@ views:
       - file.name
       - file.folder
       - status
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC
+  - type: table
+    name: Modified Human Only
+    filters:
+      not:
+        - file.inFolder("80-ai")
+    order:
+      - file.name
+      - file.folder
+      - creator
       - file.mtime
     sort:
       - property: file.mtime

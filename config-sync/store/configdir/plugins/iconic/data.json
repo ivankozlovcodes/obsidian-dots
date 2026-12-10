@@ -10,7 +10,7 @@
   "showMenuActions": true,
   "showSuggestionIcons": false,
   "showQuickSwitcherIcons": true,
-  "showMoveFileIcons": true,
+  "showMoveFileIcons": false,
   "showItemName": "desktop",
   "useSearchKeywords": "on",
   "maxSearchResults": 100,
@@ -35,6 +35,10 @@
   "fileIcons": {
     "00-inbox": {
       "icon": "lucide-mail-open",
+      "color": "yellow"
+    },
+    "01-daily": {
+      "icon": "lucide-notepad-text",
       "color": "yellow"
     },
     "10-areas": {
@@ -67,10 +71,6 @@
     "90-archives": {
       "icon": "lucide-archive",
       "color": "gray"
-    },
-    "HOME.md": {
-      "icon": "lucide-home",
-      "color": "cyan"
     },
     "README.md": {
       "icon": "lucide-bot",

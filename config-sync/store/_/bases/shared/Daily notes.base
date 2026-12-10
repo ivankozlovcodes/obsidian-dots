@@ -1,6 +1,6 @@
 filters:
   and:
-    - file.inFolder("00-inbox")
+    - file.inFolder("01-daily")
     - file.ext == "md"
     - /^\d{4}-\d{2}-\d{2}$/.matches(file.basename)
     - /\/\d{4}$/.matches(file.folder)

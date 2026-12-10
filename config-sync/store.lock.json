@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-09T06:30:01.387Z",
+  "capturedAt": "2026-12-10T01:12:47.144Z",
   "items": {
     "obsidian": {
       "app": {
@@ -7,8 +7,8 @@
           "kind": "app",
           "version": "1.15.1"
         },
-        "capturedAt": "2026-12-08T19:42:18.195Z",
-        "hash": "sha256:5f0d0e7f890c206dee5f20e9d83543d9f70ac73b5897d4ebf3d9ca16275325ac"
+        "capturedAt": "2026-12-10T01:08:45.091Z",
+        "hash": "sha256:09a521a43b4eefc17db8099e6dbc1a33a33aac6bf04a7c6d9e8df63f74c137f3"
       },
       "appearance/themes": {
         "source": {
@@ -17,6 +17,14 @@
         },
         "capturedAt": "2026-12-08T12:10:09.392Z",
         "hash": "sha256:1831fa1bd1a9d81fe6c18318252c9e35875e3acf17b3cf46aedfd2e6458b1230"
+      },
+      "appearance/snippets": {
+        "source": {
+          "kind": "app",
+          "version": "1.15.1"
+        },
+        "capturedAt": "2026-12-10T01:12:47.144Z",
+        "hash": "sha256:f8c6e9c89e277698dcb2e3ae54d8ea6e4cceb78f107131c3cc2d7cd4ef4c8ca0"
       },
       "hotkeys": {
         "source": {
@@ -113,11 +121,14 @@
             "contribution-graph": "Contribution Graph",
             "tasks-map": "Tasks Map",
             "folder-links": "Folder Links",
-            "config-sync": "Config Sync"
+            "config-sync": "Config Sync",
+            "life-tracker": "Life Tracker",
+            "bases-chart-views": "Bases Chart Views",
+            "force-read-mode": "Force Read Mode"
           }
         },
-        "capturedAt": "2026-12-09T06:30:01.387Z",
-        "hash": "sha256:db0c8384c579f556a33f626a26f82b8ff83450927f62e0f132558b339fb15638"
+        "capturedAt": "2026-12-10T01:08:45.102Z",
+        "hash": "sha256:149664c15a970020cd96cbe2e171225dc0858a0d742ccfcc6e9745f014291e7b"
       }
     },
     "core": {
@@ -332,8 +343,8 @@
         "display": {
           "label": "Iconic"
         },
-        "capturedAt": "2026-12-08T12:10:09.482Z",
-        "hash": "sha256:d4d7e022c2ede48c538a481966fad8dc8b5cf0ee91e8e58185f2bf0673184ee3"
+        "capturedAt": "2026-12-10T01:08:45.104Z",
+        "hash": "sha256:b874fa32b21e1472cbbdee09637fbf3bb3fb6db4865eb3c2787ffb8801eac734"
       },
       "inline-review-comment": {
         "source": {
@@ -354,8 +365,8 @@
         "display": {
           "label": "Meta Bind"
         },
-        "capturedAt": "2026-12-08T12:10:09.538Z",
-        "hash": "sha256:de31e19682accef94e964c51486aa143f2efb0bce6ae0abbdd546c98455e2a35"
+        "capturedAt": "2026-12-10T01:08:45.106Z",
+        "hash": "sha256:c31892b136be7bf43acd87b8507b5aaf6fcdf862475f3932db15cc0f3c013340"
       },
       "nldates-redux": {
         "source": {
@@ -461,6 +472,14 @@
       }
     },
     "custom": {
+      "setup-bases": {
+        "source": {
+          "kind": "app",
+          "version": "1.15.1"
+        },
+        "capturedAt": "2026-12-10T01:08:45.114Z",
+        "hash": "sha256:44e956f24fd7910525525c2f9ea7969e0e8ca054b62fa4e78f54396612a704b0"
+      },
       "setup-templates": {
         "source": {
           "kind": "app",
@@ -578,8 +597,8 @@
         "innate": {
           "desktopOnly": true
         },
-        "capturedAt": "2026-12-08T12:10:09.672Z",
-        "hash": "sha256:873459b96ac1bc89edcbd784c556647a6eb29257378fec013bb0147b4091cdbc"
+        "capturedAt": "2026-12-10T01:08:45.121Z",
+        "hash": "sha256:0c35e33d339e3284fa90bb3611acae57de3128750fa345e51780e6c2271a1ad8"
       },
       "ikw-ext-herdr": {
         "source": {

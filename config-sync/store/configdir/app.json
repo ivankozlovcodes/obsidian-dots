@@ -22,7 +22,6 @@
   "newLinkFormat": "absolute",
   "showUnsupportedFiles": true,
   "userIgnoreFilters": [
-    "90-archives/",
     "conv/",
     "82-audit/",
     "issues/"

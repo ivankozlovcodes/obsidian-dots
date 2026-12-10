@@ -1,0 +1,165 @@
+filters:
+  and:
+    - file.ext == "md"
+    - '!file.inFolder(".trash")'
+formulas:
+  one: "1"
+properties:
+  formula.one:
+    displayName: Notes modified
+views:
+  - type: life-tracker
+    name: Activity
+    dateAnchorProperty: file.mtime
+    granularity: daily
+    timeFrame: last-90-days
+    gridColumns: 1
+    hideControlBar: true
+    heatmapCellSize: 12
+    heatmapShowMonthLabels: true
+    heatmapShowDayLabels: true
+    heatmapShowStreaks: true
+    order:
+      - formula.one
+    columnConfigs:
+      formula.one:
+        - id: activity-all--green
+          propertyId: formula.one
+          visualizationType: heatmap
+          displayName: All notes
+          colorScheme: green
+          aggregationMethod: sum
+          configuredAt: 1796776800300
+  - type: life-tracker
+    name: Inbox
+    filters:
+      and:
+        - or:
+            - file.inFolder("00-inbox")
+    dateAnchorProperty: file.mtime
+    granularity: daily
+    timeFrame: last-90-days
+    gridColumns: 1
+    hideControlBar: true
+    heatmapCellSize: 12
+    heatmapShowMonthLabels: true
+    heatmapShowDayLabels: true
+    heatmapShowStreaks: true
+    order:
+      - formula.one
+    columnConfigs:
+      formula.one:
+        - id: activity-inbox--purple
+          propertyId: formula.one
+          visualizationType: heatmap
+          displayName: Inbox
+          colorScheme: green
+          aggregationMethod: sum
+          configuredAt: 1796776800300
+  - type: life-tracker
+    name: Wiki
+    filters:
+      and:
+        - or:
+            - file.inFolder("wiki")
+    dateAnchorProperty: file.mtime
+    granularity: daily
+    timeFrame: last-90-days
+    gridColumns: 1
+    hideControlBar: true
+    heatmapCellSize: 12
+    heatmapShowMonthLabels: true
+    heatmapShowDayLabels: true
+    heatmapShowStreaks: true
+    order:
+      - formula.one
+    columnConfigs:
+      formula.one:
+        - id: activity-wiki--blue
+          propertyId: formula.one
+          visualizationType: heatmap
+          displayName: Wiki
+          colorScheme: green
+          aggregationMethod: sum
+          configuredAt: 1796776800300
+  - type: life-tracker
+    name: AI
+    filters:
+      and:
+        - or:
+            - file.inFolder("80-ai")
+    dateAnchorProperty: file.mtime
+    granularity: daily
+    timeFrame: last-90-days
+    gridColumns: 1
+    hideControlBar: true
+    heatmapCellSize: 12
+    heatmapShowMonthLabels: true
+    heatmapShowDayLabels: true
+    heatmapShowStreaks: true
+    order:
+      - formula.one
+    columnConfigs:
+      formula.one:
+        - id: activity-ai--cyan
+          propertyId: formula.one
+          visualizationType: heatmap
+          displayName: AI
+          colorScheme: green
+          aggregationMethod: sum
+          configuredAt: 1796776800300
+  - type: life-tracker
+    name: Issues, projects, areas
+    filters:
+      and:
+        - or:
+            - file.inFolder("81-issues")
+            - file.inFolder("20-projects")
+            - file.inFolder("projects")
+            - file.inFolder("10-areas")
+    dateAnchorProperty: file.mtime
+    granularity: daily
+    timeFrame: last-90-days
+    gridColumns: 1
+    hideControlBar: true
+    heatmapCellSize: 12
+    heatmapShowMonthLabels: true
+    heatmapShowDayLabels: true
+    heatmapShowStreaks: true
+    order:
+      - formula.one
+    columnConfigs:
+      formula.one:
+        - id: activity-work--orange
+          propertyId: formula.one
+          visualizationType: heatmap
+          displayName: Issues, projects, areas
+          colorScheme: green
+          aggregationMethod: sum
+          configuredAt: 1796776800300
+  - type: life-tracker
+    name: Archives
+    filters:
+      and:
+        - or:
+            - file.inFolder("90-archives")
+    dateAnchorProperty: file.mtime
+    granularity: daily
+    timeFrame: last-90-days
+    gridColumns: 1
+    hideControlBar: true
+    heatmapCellSize: 12
+    heatmapShowMonthLabels: true
+    heatmapShowDayLabels: true
+    heatmapShowStreaks: true
+    order:
+      - formula.one
+    columnConfigs:
+      formula.one:
+        - id: activity-archives--yellow
+          propertyId: formula.one
+          visualizationType: heatmap
+          displayName: Archives
+          colorScheme: green
+          aggregationMethod: sum
+          configuredAt: 1796776800300

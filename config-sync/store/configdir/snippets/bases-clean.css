@@ -1,0 +1,642 @@
+/* Opt-in dashboard styling for embedded Obsidian Bases (cssclasses: [bases-clean]).
+   Scoped to .bases-clean, so notes without the class stay untouched.
+   Colours come only from the theme tokens (Minimal --color-*, --text-accent),
+   so the dashboards follow the theme and heading-colors.css. */
+
+/* ---------- tokens ---------- */
+.bases-clean {
+  --bd-surface: var(--background-secondary);
+  --bd-border: var(--background-modifier-border);
+  --bd-radius: var(--radius-m);
+  --bd-gap: 12px;
+  --bd-small: max(11px, var(--font-smallest)); /* smallest text on a dashboard */
+  --bd-chart-h: 188px;          /* height of one chart inside a cell */
+  --bd-tone: var(--text-accent); /* tone of a heatmap or accent rule */
+  /* theme tokens captured once, so cells can remap series colours without cycles */
+  --bd-red: var(--color-red);
+  --bd-orange: var(--color-orange);
+  --bd-yellow: var(--color-yellow);
+  --bd-green: var(--color-green);
+  --bd-cyan: var(--color-cyan);
+  --bd-blue: var(--color-blue);
+  --bd-purple: var(--color-purple);
+  --bd-grey: color-mix(in srgb, var(--text-muted) 50%, var(--text-faint));
+}
+
+/* ---------- layout: > [!grid] with nested > > [!cell] Title ---------- */
+.bases-clean .callout:is([data-callout="grid"], [data-callout="cell"], [data-callout="fold"]) {
+  --callout-color: transparent;
+  mix-blend-mode: normal;
+  box-shadow: none;
+}
+.bases-clean .callout[data-callout="grid"] {
+  margin: 0.5em 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+.bases-clean .callout[data-callout="grid"] > .callout-title { display: none; }
+.bases-clean .callout[data-callout="grid"] > .callout-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--bd-gap);
+  padding: 0;
+  overflow: visible;
+}
+.bases-clean .callout[data-callout="grid"][data-callout-metadata~="2"] > .callout-content { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.bases-clean .callout[data-callout="grid"][data-callout-metadata~="3"] > .callout-content { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.bases-clean .callout[data-callout="grid"][data-callout-metadata~="4"] > .callout-content { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.bases-clean .callout[data-callout="grid"][data-callout-metadata~="1-2"] > .callout-content { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+.bases-clean .callout[data-callout="grid"][data-callout-metadata~="2-1"] > .callout-content { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.bases-clean .callout[data-callout="grid"] > .callout-content > :not(.callout) { display: none; }
+/* > [!grid|4 top]: cells keep their own height (rows of screenshots) */
+.bases-clean .callout[data-callout="grid"][data-callout-metadata~="top"] > .callout-content { align-items: start; }
+
+.bases-clean .callout[data-callout="cell"] {
+  margin: 0;
+  padding: 10px 12px 8px;
+  min-width: 0;
+  border: 1px solid var(--bd-border);
+  border-radius: var(--bd-radius);
+  background: var(--bd-surface);
+  overflow: hidden;
+}
+.bases-clean .callout[data-callout="cell"] > .callout-title {
+  padding: 0 0 6px;
+  gap: 6px;
+  align-items: center;
+  color: var(--text-muted);
+  font-size: var(--bd-small);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.bases-clean .callout[data-callout="cell"] > .callout-title .callout-icon { display: none; }
+.bases-clean .callout[data-callout="cell"] > .callout-title::before {
+  content: "";
+  flex: 0 0 3px;
+  align-self: stretch;
+  border-radius: 2px;
+  background: var(--bd-tone);
+}
+.bases-clean .callout[data-callout="cell"] > .callout-content { padding: 0; overflow: visible; }
+.bases-clean .callout[data-callout="cell"] > .callout-content > p { margin: 0 0 4px; color: var(--text-muted); font-size: var(--bd-small); }
+
+/* tone per cell: > > [!cell|orange] Title */
+.bases-clean [data-callout-metadata~="accent"] { --bd-tone: var(--text-accent); }
+.bases-clean [data-callout-metadata~="red"] { --bd-tone: var(--color-red); }
+.bases-clean [data-callout-metadata~="orange"] { --bd-tone: var(--color-orange); }
+.bases-clean [data-callout-metadata~="yellow"] { --bd-tone: var(--color-yellow); }
+.bases-clean [data-callout-metadata~="green"] { --bd-tone: var(--color-green); }
+.bases-clean [data-callout-metadata~="cyan"] { --bd-tone: var(--color-cyan); }
+.bases-clean [data-callout-metadata~="blue"] { --bd-tone: var(--color-blue); }
+.bases-clean [data-callout-metadata~="purple"] { --bd-tone: var(--color-purple); }
+.bases-clean [data-callout-metadata~="pink"] { --bd-tone: var(--color-pink); }
+/* height per cell: > > [!cell|tall] or [!cell|short] */
+.bases-clean [data-callout-metadata~="short"] { --bd-chart-h: 132px; }
+.bases-clean [data-callout-metadata~="tall"] { --bd-chart-h: 240px; }
+
+/* ---------- embedded bases: flat, compact, toolbar only on hover ---------- */
+.bases-clean :is(.block-language-base, .bases-embed) {
+  --bases-embed-border-width: 0px;
+  --bases-embed-border-color: transparent;
+  --bases-embed-radius: var(--bd-radius);
+  --bases-embed-border-radius: var(--bd-radius);
+  --bases-table-row-height: 26px;
+  --bases-cards-line-height: 20px;
+  --bases-cards-background: var(--bd-surface);
+  --bases-cards-radius: var(--bd-radius);
+  --list-spacing: 0.15em;
+  position: relative;
+}
+.bases-clean :is(.internal-embed.bases-embed, .cm-embed-block.cm-lang-base) {
+  margin: 0.4em 0;
+  padding: 0;
+  border: 0;
+}
+/* The toolbar floats over the top right corner on hover, so nothing shifts. */
+.bases-clean :is(.block-language-base, .bases-embed) .bases-header {
+  position: absolute;
+  inset: 0 0 auto auto;
+  z-index: 5;
+  height: auto;
+  min-height: 0;
+  max-width: 100%;
+  padding: 0 4px;
+  border: 1px solid var(--bd-border);
+  border-radius: var(--radius-s);
+  background: var(--background-primary);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms ease;
+}
+.bases-clean :is(.block-language-base, .bases-embed):is(:hover, :focus-within) .bases-header {
+  opacity: 1;
+  pointer-events: auto;
+}
+@media (hover: none), (pointer: coarse) {
+  .bases-clean :is(.block-language-base, .bases-embed) .bases-header {
+    position: static;
+    opacity: 0.72;
+    pointer-events: auto;
+    border: 0;
+  }
+}
+.bases-clean :is(.block-language-base, .bases-embed) .bases-view {
+  --bases-embed-padding: 0;
+  padding: 0;
+  background: transparent;
+}
+.bases-clean .bases-list-container { min-height: 0; }
+
+/* A base outside a cell gets the same card surface as a cell. */
+.bases-clean :is(.block-language-base, .bases-embed):not(.callout *) > .bases-view:not([data-view-type="cards"], [data-view-type="kanban-view"], [data-view-type="life-tracker"], [data-view-type="life-tracker-grid"]) {
+  padding: 8px 12px;
+  border: 1px solid var(--bd-border);
+  border-radius: var(--bd-radius);
+  background: var(--bd-surface);
+}
+
+/* ---------- charts (Bases Chart Views and Bases Charts) ---------- */
+.bases-clean .bases-chart-view {
+  --bases-charts-min-height: 0px;
+  --bases-charts-min-width: 0px;
+  --bases-charts-accent: var(--bd-tone);
+  padding: 0;
+  gap: 4px;
+  overflow: hidden;
+}
+.bases-clean .bases-chart-view .bases-charts-plot-grid { gap: 8px; }
+.bases-clean .bases-chart-view .bases-charts-plot-grid-item,
+.bases-clean .bases-data-chart-view > .bases-charts-plot-grid > .bases-charts-plot-grid-item {
+  aspect-ratio: auto;
+  height: var(--bd-chart-h);
+  min-height: 0;
+  max-height: none;
+}
+.bases-clean .bases-charts-plot-legend {
+  gap: 2px 10px;
+  justify-content: flex-start;
+  color: var(--text-muted);
+  font-size: var(--bd-small);
+}
+
+/* ---------- Life Tracker ---------- */
+.bases-clean .lt-container { padding: 0; }
+.bases-clean .lt-grid { gap: var(--bd-gap); }
+.bases-clean .lt-card {
+  padding: 10px 12px 8px;
+  border: 1px solid var(--bd-border);
+  border-radius: var(--bd-radius);
+  background: var(--bd-surface);
+  box-shadow: none;
+}
+.bases-clean .callout[data-callout="cell"] .lt-card { padding: 0; border: 0; background: transparent; }
+.bases-clean .callout[data-callout="cell"] .lt-section-header { display: none; }
+.bases-clean .lt-section-header { padding: 0 0 6px; border: 0; }
+.bases-clean .lt-section-title {
+  color: var(--text-muted);
+  font-size: var(--bd-small);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.bases-clean .lt-card :is(.lt-card-drag-handle, .lt-section-actions) { opacity: 0; transition: opacity 120ms ease; }
+.bases-clean .lt-card:hover :is(.lt-card-drag-handle, .lt-section-actions) { opacity: 1; }
+/* Heatmap levels are mixed from one theme tone instead of the stock GitHub greens. */
+.bases-clean .lt-heatmap {
+  --lt-heatmap-empty: color-mix(in srgb, var(--text-faint) 16%, transparent) !important;
+  --lt-heatmap-level-0: color-mix(in srgb, var(--text-faint) 16%, transparent) !important;
+  --lt-heatmap-level-1: color-mix(in srgb, var(--bd-tone) 30%, var(--bd-surface)) !important;
+  --lt-heatmap-level-2: color-mix(in srgb, var(--bd-tone) 52%, var(--bd-surface)) !important;
+  --lt-heatmap-level-3: color-mix(in srgb, var(--bd-tone) 76%, var(--bd-surface)) !important;
+  --lt-heatmap-level-4: var(--bd-tone) !important;
+}
+.bases-clean :is(.lt-heatmap-month-label, .lt-heatmap-day-label, .lt-heatmap-legend, .lt-heatmap-streaks) {
+  color: var(--text-faint);
+  font-size: var(--bd-small);
+}
+.bases-clean .lt-card[data-visualization-id$="--accent"] { --bd-tone: var(--text-accent); }
+.bases-clean .lt-card[data-visualization-id$="--red"] { --bd-tone: var(--color-red); }
+.bases-clean .lt-card[data-visualization-id$="--orange"] { --bd-tone: var(--color-orange); }
+.bases-clean .lt-card[data-visualization-id$="--yellow"] { --bd-tone: var(--color-yellow); }
+.bases-clean .lt-card[data-visualization-id$="--green"] { --bd-tone: var(--color-green); }
+.bases-clean .lt-card[data-visualization-id$="--cyan"] { --bd-tone: var(--color-cyan); }
+.bases-clean .lt-card[data-visualization-id$="--blue"] { --bd-tone: var(--color-blue); }
+.bases-clean .lt-card[data-visualization-id$="--purple"] { --bd-tone: var(--color-purple); }
+
+/* ---------- cell modifiers ---------- */
+/* > > [!cell|nolegend]: the x axis already names the series */
+.bases-clean [data-callout-metadata~="nolegend"] .bases-charts-plot-legend { display: none; }
+/* > > [!cell|noxtitle]: Bases Charts x axis title off (the cell title already says it) */
+.bases-clean [data-callout-metadata~="noxtitle"] .bases-charts-plot .axis-x-title { display: none; }
+/* > > [!cell|bare]: label only, no card (for views that bring their own cards) */
+.bases-clean .callout[data-callout="cell"][data-callout-metadata~="bare"] {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+/* ---------- Kanban Bases View ---------- */
+.bases-clean .obk-board { gap: var(--bd-gap); padding-bottom: 0; }
+.bases-clean .obk-column { min-height: 0; background: var(--bd-surface); }
+.bases-clean .obk-column:not(.obk-column--collapsed) { flex: 1 1 0; min-width: 200px; }
+.bases-clean .obk-column-body { gap: 6px; }
+.bases-clean .obk-card { padding: 7px 10px; box-shadow: none; }
+.bases-clean .obk-card-title { font-size: var(--font-smaller); line-height: 1.35; }
+.bases-clean .obk-card-property { font-size: var(--bd-small); color: var(--text-faint); }
+
+/* ---------- page density ---------- */
+/* cssclasses: [bd-roomy] gives full-width charts outside a grid a taller plot */
+.bases-clean.bd-roomy { --bd-chart-h: 300px; }
+/* cssclasses: [bd-no-props] hides the properties block on dashboard notes */
+.markdown-preview-view.bd-no-props .metadata-container { display: none; }
+.bases-clean.markdown-rendered h1 { margin-top: 1.3em; margin-bottom: 0.5em; }
+/* > > [!cell|span2] in a 4 column grid */
+.bases-clean .callout[data-callout="cell"][data-callout-metadata~="span2"] { grid-column: span 2; }
+.bases-clean .callout[data-callout="cell"][data-callout-metadata~="span3"] { grid-column: span 3; }
+
+/* ---------- chart text and native cards ---------- */
+.bases-clean .bases-chart-view { font-size: 11px; }
+.bases-clean .bases-cards-label { display: none; }
+.bases-clean .bases-cards-item { padding: 8px 10px; gap: 2px; border: 1px solid var(--bd-border); box-shadow: none; }
+.bases-clean .bases-cards-property:not(.mod-title) .bases-cards-line { color: var(--text-muted); font-size: var(--bd-small); }
+
+/* ---------- native list view: "task · detail" with a muted detail ---------- */
+.bases-clean .bases-list-separator { font-size: 0; }
+.bases-clean .bases-list-separator::after { content: "·"; padding: 0 0.6ch; font-size: var(--font-text-size); color: var(--text-faint); }
+.bases-clean .bases-list-separator ~ .bases-list-property .bases-rendered-value { color: var(--text-muted); }
+.bases-clean .bases-list-item .list-bullet { color: var(--bd-tone); }
+
+/* ---------- Bases Charts series colours ----------
+   Bases Charts paints series 1..n with --color-blue, -orange, -red, -cyan, -green.
+   > > [!cell|status-tones] remaps that order to the status colours for groups
+   sorted A to Z (Backlog, Blocked, In Progress, Todo). */
+.bases-clean [data-callout-metadata~="status-tones"] .bases-chart-view {
+  --color-blue: var(--bd-grey);
+  --color-orange: var(--bd-red);
+  --color-red: var(--bd-yellow);
+  --color-cyan: var(--bd-blue);
+}
+/* Stacked one-per-note segments read as one bar, not as stripes. */
+.bases-clean .bases-charts-plot rect { shape-rendering: crispEdges; }
+.bases-clean .bases-charts-plot { font-family: var(--font-text); }
+
+/* ---------- > [!fold]- Title: a collapsed group of grids ---------- */
+.bases-clean .callout[data-callout="fold"] {
+  margin: 0.5em 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+.bases-clean .callout[data-callout="fold"] > .callout-title {
+  padding: 7px 12px;
+  gap: 6px;
+  align-items: center;
+  border: 1px solid var(--bd-border);
+  border-radius: var(--bd-radius);
+  background: var(--bd-surface);
+  color: var(--text-muted);
+  font-size: var(--bd-small);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.bases-clean .callout[data-callout="fold"] > .callout-title .callout-icon { display: none; }
+.bases-clean .callout[data-callout="fold"] > .callout-content { padding: 0; overflow: visible; }
+
+/* ---------- images inside cells (screenshots in the hub) ---------- */
+.bases-clean .callout[data-callout="cell"] .internal-embed.image-embed { display: block; }
+.bases-clean .callout[data-callout="cell"] img { display: block; width: 100%; height: auto; border-radius: var(--radius-s); }
+
+/* =====================================================================
+   Widget look-alikes. HTML comes from Bases html() formulas and from
+   Dataview table cells; every class below is prefixed bd- and only
+   styled inside .bases-clean.
+   ===================================================================== */
+.bases-clean {
+  --bd-s-backlog: var(--color-yellow);
+  --bd-s-todo: var(--color-blue);
+  --bd-s-progress: var(--color-orange);
+  --bd-s-blocked: var(--color-red);
+  --bd-s-done: var(--color-green);
+}
+.bases-clean :is(.s-backlog) { --bd-c: var(--bd-s-backlog); }
+.bases-clean :is(.s-todo) { --bd-c: var(--bd-s-todo); }
+.bases-clean :is(.s-progress) { --bd-c: var(--bd-s-progress); }
+.bases-clean :is(.s-blocked) { --bd-c: var(--bd-s-blocked); }
+.bases-clean :is(.s-done) { --bd-c: var(--bd-s-done); }
+.bases-clean :is(.s-muted) { --bd-c: var(--text-faint); }
+.bases-clean :is(.s-input) { --bd-c: var(--color-blue); }
+.bases-clean :is(.s-cached) { --bd-c: var(--color-green); }
+.bases-clean :is(.s-output) { --bd-c: var(--color-orange); }
+
+/* > > [!cell|widget] Title: a card that reads like an ik-widgets card */
+.bases-clean .callout[data-callout="cell"][data-callout-metadata~="widget"] > .callout-title {
+  color: var(--text-normal);
+  font-size: var(--font-ui-small);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.bases-clean .callout[data-callout="cell"][data-callout-metadata~="widget"] > .callout-title::before { display: none; }
+/* > > [!cell|notitle]: the content brings its own header */
+.bases-clean .callout[data-callout="cell"][data-callout-metadata~="notitle"] > .callout-title { display: none; }
+
+/* Dataview output inside a cell: no table chrome, no result count */
+.bases-clean .callout[data-callout="cell"] .dataview.table-view-table { width: 100%; margin: 0; border: 0; }
+.bases-clean .callout[data-callout="cell"] .dataview.table-view-table thead { display: none; }
+.bases-clean .callout[data-callout="cell"] .dataview.table-view-table :is(tr, td) { border: 0; background: transparent; padding: 0; }
+.bases-clean .callout[data-callout="cell"] .dataview.table-view-table td > span { display: block; }
+.bases-clean .callout[data-callout="cell"] .dataview.small-text { display: none; }
+.bases-clean .callout[data-callout="cell"] .dataview.result-group { padding: 0; }
+.bases-clean .callout[data-callout="cell"] .dataview ul.contains-task-list { margin: 0; padding-inline-start: 0; }
+.bases-clean .callout[data-callout="cell"] .dataview .task-list-item { margin: 0; padding: 1px 0; font-size: var(--font-ui-small); }
+.bases-clean .callout[data-callout="cell"] .dataview.dataview-error { font-size: var(--bd-small); white-space: pre-wrap; }
+/* "No results" of an empty query, and the label that announces it, take no room */
+.bases-clean .callout[data-callout="cell"] .dataview-error-box { display: none; }
+.bases-clean .bd-label:has(+ .block-language-dataview .dataview-error-box),
+.bases-clean .bd-label:has(+ p .bases-list-container:empty),
+.bases-clean .bd-label:has(+ p .bases-view[data-view-type="list"] .bases-list-container[style*="height: 0px"]) { display: none; }
+.bases-clean .callout[data-callout="cell"] p:has(> .dataview) { margin: 0; }
+.bases-clean .callout[data-callout="cell"] .dataview.list-view-ul { margin: 0; padding: 0; list-style: none; }
+
+/* header line: title left, figures right */
+.bases-clean .bd-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 6px; font-size: var(--font-ui-small); }
+.bases-clean .bd-head > :first-child { font-weight: 700; color: var(--text-normal); text-decoration: none; }
+.bases-clean .bd-head > span, .bases-clean .bd-sub { color: var(--text-muted); font-size: var(--bd-small); }
+.bases-clean .bd-sub { margin: 2px 0 6px; }
+.bases-clean .bd-label { margin: 8px 0 3px; color: var(--text-muted); font-size: var(--bd-small); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.bases-clean .bd-label.s-blocked, .bases-clean .bd-label.s-done { color: var(--bd-c); }
+.bases-clean .bd-row { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 1px 0; font-size: var(--font-ui-small); }
+.bases-clean .bd-row > :first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bases-clean .bd-note { color: var(--text-muted); font-size: var(--bd-small); white-space: nowrap; }
+.bases-clean .bd-note.s-blocked { color: var(--bd-c); white-space: normal; }
+.bases-clean .bd-slug { color: var(--text-faint); font-size: var(--bd-small); margin-right: 6px; }
+.bases-clean .bd-dot { display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: var(--bd-c, var(--text-faint)); }
+
+/* segmented bar and its buckets (status chart, project mini bars) */
+.bases-clean .bd-seg { display: flex; gap: 2px; height: 10px; border-radius: 5px; overflow: hidden; background: var(--background-modifier-hover); }
+.bases-clean .bd-seg > i { display: block; min-width: 4px; background: var(--bd-c); }
+.bases-clean .bd-seg.mini { width: 110px; height: 7px; flex: 0 0 110px; align-self: center; }
+.bases-clean .bd-buckets { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
+.bases-clean .bd-bk > div:first-child { display: flex; justify-content: space-between; align-items: baseline; font-size: var(--bd-small); color: var(--text-muted); }
+.bases-clean .bd-bk b { color: var(--text-normal); margin-right: 4px; }
+.bases-clean .bd-track { height: 3px; margin-top: 4px; border-radius: 2px; background: var(--background-modifier-hover); overflow: hidden; }
+.bases-clean .bd-track > i { display: block; height: 100%; background: var(--bd-c); }
+
+/* pills and badges */
+.bases-clean .bd-pill { display: inline-block; padding: 0 6px; border-radius: 4px; background: var(--background-modifier-hover); color: var(--bd-c, var(--text-muted)); font-size: var(--bd-small); line-height: 1.6; white-space: nowrap; }
+.bases-clean .bd-badges { display: flex; gap: 10px; color: var(--text-muted); font-size: var(--bd-small); white-space: nowrap; }
+.bases-clean .bd-badges > :is(.s-blocked, .s-done) { color: var(--bd-c); font-weight: 600; }
+
+/* area cards */
+.bases-clean .bd-card { margin: 0 0 8px; padding: 10px 12px; border: 1px solid var(--bd-border); border-radius: var(--bd-radius); background: var(--bd-surface); }
+.bases-clean .bd-card.dashed { border-style: dashed; }
+.bases-clean .bd-card > .bd-head > :first-child { font-size: var(--font-ui-medium); }
+
+/* gantt: 21 day window, today at 14/21 */
+.bases-clean .bd-gantt { position: relative; height: 12px; margin-top: 7px; border-radius: 3px; background: linear-gradient(to right, var(--background-modifier-hover) 0 66.667%, color-mix(in srgb, var(--background-modifier-hover) 45%, transparent) 66.667% 100%); }
+.bases-clean .bd-gantt::after { content: ""; position: absolute; top: -3px; bottom: -3px; left: 66.667%; width: 1px; background: var(--text-accent); }
+.bases-clean .bd-gantt > :is(i, a) { position: absolute; top: 2px; height: 8px; min-width: 8px; border-radius: 4px; background: var(--bd-c); }
+.bases-clean .bd-gantt > :is(i, a).clip { border-radius: 0 4px 4px 0; }
+.bases-clean .bd-gantt > :is(i, a).s-blocked { background: repeating-linear-gradient(-45deg, var(--bd-c) 0 4px, color-mix(in srgb, var(--bd-c) 35%, transparent) 4px 8px); outline: 1.5px solid var(--bd-c); outline-offset: -1.5px; }
+.bases-clean .bd-legend { display: flex; gap: 10px; flex-wrap: wrap; color: var(--text-muted); font-size: var(--bd-small); }
+.bases-clean .bd-legend i { display: inline-block; width: 10px; height: 8px; margin-right: 4px; border-radius: 2px; background: var(--bd-c); }
+
+/* KPI tiles */
+.bases-clean .bd-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
+.bases-clean .bd-kpi { padding: 8px 10px; border: 1px solid var(--bd-border); border-radius: var(--radius-s); background: var(--background-primary); }
+.bases-clean .bd-kpi > span { display: block; color: var(--text-muted); font-size: var(--bd-small); }
+.bases-clean .bd-kpi > b { display: block; color: var(--bd-c, var(--text-normal)); font-size: 1.35em; line-height: 1.25; }
+
+/* week strip */
+.bases-clean .bd-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.bases-clean .bd-day { display: block; padding: 4px 6px; border: 1px solid var(--bd-border); border-radius: var(--radius-s); text-align: center; color: var(--text-muted); font-size: var(--bd-small); text-decoration: none; }
+.bases-clean .bd-day.is-today { border-color: var(--text-accent); color: var(--text-accent); font-weight: 700; }
+.bases-clean .bd-day.is-missing { opacity: 0.45; }
+.bases-clean .bd-day b { display: block; color: inherit; font-size: var(--font-ui-small); }
+
+/* Do Now: the "Next" line */
+.bases-clean .bd-next { display: flex; gap: 10px; align-items: baseline; margin: 4px 0 6px; padding: 6px 10px; border-left: 3px solid var(--text-accent); border-radius: var(--radius-s); background: var(--background-modifier-hover); font-size: var(--font-ui-small); }
+.bases-clean .bd-next > span:first-child { color: var(--text-accent); font-size: var(--bd-small); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* gantt as rows: name left, 21 day track right; groups and axis */
+.bases-clean .bd-g-row { display: grid; grid-template-columns: minmax(160px, 32%) minmax(0, 1fr); gap: 14px; align-items: center; padding: 1px 0; font-size: var(--font-ui-small); }
+.bases-clean .bd-g-row > :first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bases-clean .bd-g-row > .bd-gantt { margin-top: 0; }
+.bases-clean .bd-gantt > a { display: block; text-decoration: none; }
+.bases-clean .bd-gantt > a:hover { filter: brightness(1.2); }
+.bases-clean .bd-g-group { display: flex; gap: 8px; align-items: baseline; margin: 8px 0 2px; font-size: var(--font-ui-small); font-weight: 700; }
+.bases-clean .bd-g-group > span { color: var(--text-muted); font-size: var(--bd-small); font-weight: 400; }
+.bases-clean .bd-g-axis { padding-bottom: 3px; border-bottom: 1px solid var(--bd-border); color: var(--text-muted); font-size: var(--bd-small); }
+.bases-clean .bd-ticks { position: relative; height: 16px; }
+.bases-clean .bd-ticks > span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+.bases-clean .bd-ticks > span:first-child { transform: none; }
+.bases-clean .bd-ticks > span:last-child { transform: translateX(-100%); }
+.bases-clean .bd-ticks > .is-today { color: var(--text-accent); font-weight: 700; }
+
+/* change timeline: week header */
+.bases-clean .bd-wk { display: flex; justify-content: space-between; margin: 8px 0 2px; padding-bottom: 2px; border-bottom: 1px solid var(--bd-border); color: var(--text-muted); font-size: var(--bd-small); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* calendar heatmap from one query: 12 week columns, Monday on top */
+.bases-clean .bd-heat { --bd-hc: 16px; display: inline-block; }
+.bases-clean .bd-heat-months { display: grid; grid-template-columns: repeat(12, calc(var(--bd-hc) + 3px)); margin-left: 36px; height: 17px; color: var(--text-muted); font-size: 11px; }
+.bases-clean .bd-heat-months > span { white-space: nowrap; }
+.bases-clean .bd-heat-body { display: flex; gap: 6px; }
+.bases-clean .bd-heat-days { display: grid; grid-template-rows: repeat(7, var(--bd-hc)); gap: 3px; width: 30px; color: var(--text-muted); font-size: var(--bd-small); line-height: var(--bd-hc); }
+.bases-clean .bd-heat-grid { display: grid; grid-template-rows: repeat(7, var(--bd-hc)); grid-auto-flow: column; grid-auto-columns: var(--bd-hc); gap: 3px; }
+.bases-clean :is(.bd-heat-grid, .bd-heat-legend) > i { display: block; width: var(--bd-hc, 13px); height: var(--bd-hc, 13px); box-sizing: border-box; border: 1px solid var(--background-modifier-border); border-radius: 2px; background: var(--background-primary-alt); }
+.bases-clean :is(.bd-heat-grid, .bd-heat-legend) > i:is(.l1, .l2, .l3, .l4) { border-color: transparent; }
+.bases-clean :is(.bd-heat-grid, .bd-heat-legend) > .l1 { background: color-mix(in srgb, var(--bd-hue, var(--color-green)) 28%, var(--background-primary)); }
+.bases-clean :is(.bd-heat-grid, .bd-heat-legend) > .l2 { background: color-mix(in srgb, var(--bd-hue, var(--color-green)) 52%, var(--background-primary)); }
+.bases-clean :is(.bd-heat-grid, .bd-heat-legend) > .l3 { background: color-mix(in srgb, var(--bd-hue, var(--color-green)) 76%, var(--background-primary)); }
+.bases-clean :is(.bd-heat-grid, .bd-heat-legend) > .l4 { background: var(--bd-hue, var(--color-green)); }
+.bases-clean .bd-heat-grid > .f { visibility: hidden; }
+.bases-clean .bd-heat-legend { display: inline-flex; gap: 3px; align-items: center; }
+.bases-clean .bd-head .bd-note { font-size: inherit; font-weight: 400; }
+.bases-clean .callout[data-callout="cell"] .dataview.table-view-table { table-layout: fixed; }
+.bases-clean .bd-row > span:last-child { flex: 0 0 auto; }
+
+/* native <details>: collapsed card bodies without script */
+.bases-clean .bd-details > summary { display: flex; align-items: baseline; gap: 6px; cursor: pointer; list-style: none; font-size: var(--font-ui-small); }
+.bases-clean .bd-details > summary::-webkit-details-marker { display: none; }
+.bases-clean .bd-details > summary::before { content: "▸"; color: var(--text-muted); }
+.bases-clean .bd-details[open] > summary::before { content: "▾"; }
+.bases-clean .bd-details.bd-done > summary { justify-content: flex-end; margin: -1.9em 0 6px; }
+.bases-clean .bd-details.bd-done > summary::before { order: 2; }
+.bases-clean .bd-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 6px; }
+.bases-clean .bd-item { padding: 3px 0; font-size: var(--font-ui-small); }
+.bases-clean .bd-item > .bd-note { white-space: normal; }
+.bases-clean .bd-label > span { margin-left: 6px; color: var(--text-faint); font-weight: 400; }
+.bases-clean .bd-label > .bd-asof { float: right; letter-spacing: 0; text-transform: none; }
+.bases-clean .bd-day > span { display: block; }
+.bases-clean .bd-day > .bd-open::before { content: ""; display: inline-block; width: 5px; height: 5px; margin-right: 4px; border-radius: 50%; background: var(--text-accent); vertical-align: middle; }
+.bases-clean .callout[data-callout="cell"] .dataview pre { margin: 6px 0 0; padding: 8px 10px; max-height: 190px; overflow: auto; font-size: var(--bd-small); }
+.bases-clean .callout[data-callout="cell"] .dataview pre code { font-size: var(--bd-small); }
+.bases-clean .bd-head > span:first-child { font-size: var(--font-ui-small); }
+
+/* Bases Charts series colours for the widget look-alikes (groups sorted A to Z).
+   widget-tones: Backlog, Blocked, Done, In Progress, Todo. usage-tones: Cached, Input, Output. */
+.bases-clean [data-callout-metadata~="widget-tones"] .bases-chart-view {
+  --color-blue: #e5b567; --color-orange: #d04255; --color-red: #a8c373; --color-cyan: #d5763f; --color-green: #6c99bb;
+}
+.bases-clean [data-callout-metadata~="usage-tones"] .bases-chart-view {
+  --color-blue: #a8c373; --color-orange: #6c99bb; --color-red: #d5763f;
+}
+.bases-clean .callout[data-callout="cell"] { min-width: 0; }
+.bases-clean .callout[data-callout="cell"] > .callout-content { min-width: 0; }
+.bases-clean .callout[data-callout="cell"] .block-language-dataview { max-width: 100%; overflow: hidden; }
+.bases-clean .bd-row > :first-child { flex: 1 1 0; }
+
+/* =====================================================================
+   Cockpit: a whole dashboard on one screen. cssclasses: [bd-cockpit]
+   Cells take a fixed height (h120 .. h300) and scroll inside.
+   ===================================================================== */
+.markdown-preview-view.bd-cockpit { --bd-gap: 8px; --bd-chart-h: 112px; padding-top: 6px; padding-bottom: 0; }
+.markdown-preview-view.bd-cockpit .markdown-preview-sizer { max-width: 1500px !important; padding-bottom: 0 !important; min-height: 0 !important; }
+.markdown-preview-view.bd-cockpit :is(.inline-title, .mod-header, .mod-footer) { display: none; }
+.bd-cockpit.bases-clean .callout[data-callout="grid"] { margin: 0 0 var(--bd-gap); }
+.bd-cockpit.bases-clean .callout[data-callout="cell"] { padding: 8px 10px; }
+.bd-cockpit.bases-clean .callout[data-callout="cell"] > .callout-content { overflow: auto; scrollbar-width: thin; }
+.bases-clean [data-callout-metadata~="h120"] > .callout-content { height: 120px; }
+.bases-clean [data-callout-metadata~="h150"] > .callout-content { height: 150px; }
+.bases-clean [data-callout-metadata~="h180"] > .callout-content { height: 180px; }
+.bases-clean [data-callout-metadata~="h200"] > .callout-content { height: 200px; }
+.bases-clean [data-callout-metadata~="h220"] > .callout-content { height: 220px; }
+.bases-clean [data-callout-metadata~="h240"] > .callout-content { height: 240px; }
+.bases-clean [data-callout-metadata~="h260"] > .callout-content { height: 260px; }
+.bases-clean [data-callout-metadata~="h280"] > .callout-content { height: 280px; }
+.bases-clean [data-callout-metadata~="h300"] > .callout-content { height: 300px; }
+.bd-cockpit.bases-clean .bd-kpi { padding: 4px 8px; }
+.bd-cockpit.bases-clean .bd-kpi > b { font-size: 1.15em; }
+.bd-cockpit.bases-clean .bd-head { margin-bottom: 4px; }
+
+/* strip: links left, headline numbers right */
+.bases-clean .bd-strip { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 2px 4px 6px; font-size: var(--font-ui-small); }
+.bases-clean .bd-chips { display: flex; flex-wrap: wrap; gap: 4px 14px; color: var(--text-muted); font-size: var(--bd-small); }
+.bases-clean .bd-chips b { margin-right: 3px; color: var(--bd-c, var(--text-normal)); font-size: var(--font-ui-medium); }
+.bases-clean .block-language-dataview:has(.bd-strip) :is(thead, .dataview.small-text) { display: none; }
+.bases-clean .block-language-dataview:has(.bd-strip) :is(table, tr, td) { width: 100%; margin: 0; padding: 0; border: 0; background: transparent; }
+
+/* in-flight columns */
+.bases-clean .bd-flight { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 6px; }
+.bases-clean .bd-flight .bd-label { color: var(--bd-c); }
+.bases-clean .bd-fl { margin: 2px 0; padding-left: 6px; border-left: 2px solid var(--bd-c); font-size: var(--bd-small); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* one line per project */
+.bases-clean .bd-prow { display: grid; grid-template-columns: minmax(0, 1fr) 90px auto; gap: 8px; align-items: center; padding: 1px 0; font-size: var(--font-ui-small); }
+.bases-clean .bd-prow > :first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bases-clean .bd-prow > .bd-seg.mini { width: 90px; flex: none; }
+/* swim lanes */
+.bases-clean .bd-lane { display: grid; grid-template-columns: 215px minmax(0, 1fr); gap: 10px; align-items: start; padding: 2px 0; font-size: var(--font-ui-small); }
+.bases-clean .bd-lane + .bd-lane { border-top: 1px solid color-mix(in srgb, var(--bd-border) 55%, transparent); }
+.bases-clean .bd-lane > :first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bases-clean .bd-lane-track { display: flex; flex-direction: column; gap: 2px; padding: 4px 0 2px; }
+.bases-clean .bd-gantt.thin { height: 5px; margin: 0; border-radius: 2px; }
+.bases-clean .bd-gantt.thin > a { top: 0; height: 5px; min-width: 5px; border-radius: 2.5px; }
+.bases-clean .bd-gantt.thin::after { top: -2px; bottom: -2px; opacity: 0.6; }
+.bases-clean .bd-gantt.thin.dense > a { opacity: 0.6; }
+/* chips */
+.bases-clean .bd-chiprow { display: flex; flex-wrap: wrap; gap: 4px; }
+.bases-clean a.bd-chip { display: inline-flex; align-items: center; padding: 0 7px 0 6px; border-radius: 4px; background: var(--background-modifier-hover); background-image: none; color: var(--text-normal); font-size: var(--bd-small); line-height: 1.75; text-decoration: none; }
+.bases-clean a.bd-chip:hover { background: var(--background-modifier-active-hover); }
+/* four small heatmaps */
+.bases-clean .bd-heats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; }
+.bases-clean .bd-heat.mini { --bd-hc: 9px; }
+.bases-clean .bd-heat.mini .bd-heat-grid { gap: 2px; }
+.bases-clean .bd-heat.mini > .bd-label { margin: 2px 0 3px; color: var(--bd-hue); }
+/* cockpit, second pass */
+.markdown-preview-view.bd-cockpit { --file-line-width: 100%; --bd-chart-h: 176px; padding-left: 16px; padding-right: 16px; }
+.bd-cockpit.bases-clean .bd-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.bd-cockpit.bases-clean .bd-kpi > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bd-cockpit.bases-clean .callout[data-callout="cell"] .markdown-embed { margin: 0; padding: 0; border: 0; }
+.bd-cockpit.bases-clean .callout[data-callout="cell"] .markdown-embed :is(.markdown-embed-title, .markdown-embed-link) { display: none; }
+.bd-cockpit.bases-clean .callout[data-callout="cell"] .markdown-embed .markdown-preview-view { padding: 0; }
+.bd-cockpit.bases-clean .callout[data-callout="cell"] .markdown-embed :is(h1, h2, h3):first-child { display: none; }
+.bd-cockpit.bases-clean .callout[data-callout="cell"] .markdown-embed { font-size: var(--font-ui-small); }
+.bases-clean .bd-prow { grid-template-columns: minmax(0, 1fr) auto; row-gap: 2px; padding: 2px 0 3px; }
+.bases-clean .bd-prow > .bd-seg.mini { grid-column: 1 / -1; width: 100%; height: 4px; }
+.bases-clean .bd-gantt.thin { height: 4px; }
+.bases-clean .bd-gantt.thin > a { height: 4px; min-width: 4px; border-radius: 2px; }
+.bases-clean .bd-lane-track { gap: 1px; }
+.bases-clean .bd-lane { grid-template-columns: 190px minmax(0, 1fr); }
+.bases-clean a.bd-chip { padding: 0 5px; border-left: 2px solid var(--bd-c, var(--text-faint)); border-radius: 2px 4px 4px 2px; font-size: 11px; }
+.bases-clean .bd-heat.mini > .bd-label { white-space: nowrap; letter-spacing: 0.04em; }
+.markdown-preview-view.bd-cockpit .markdown-preview-sizer > div { width: 100% !important; max-width: 100% !important; margin-left: 0 !important; margin-right: 0 !important; padding-left: 0 !important; }
+.bases-clean .bd-lane > span:first-child { display: flex; gap: 6px; align-items: baseline; }
+.bases-clean .bd-lane > span:first-child > a { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.bases-clean .bd-lane > span:first-child > .bd-note { flex: none; }
+/* fold-out tabs: closed ones share a row, the open one takes the full width below */
+.bases-clean .bd-tabs { display: flex; flex-wrap: wrap; gap: 6px 8px; margin-top: 6px; }
+.bases-clean .bd-tabs > details { flex: 0 0 auto; padding: 2px 10px; border: 1px solid var(--bd-border); border-radius: var(--radius-s); background: var(--background-primary); }
+.bases-clean .bd-tabs > details[open] { flex: 1 1 100%; order: 2; padding-bottom: 8px; }
+.bases-clean .bd-tabs > details > summary > b { margin-right: 2px; }
+.markdown-preview-view.bd-cockpit.bd-cockpit.bd-cockpit.bases-clean.wide-embeds .markdown-preview-sizer.markdown-preview-sizer > div:is(div, .el-div, .el-pre, .el-p) { margin: 0 !important; margin-inline: 0 !important; }
+.bases-clean [data-callout-metadata~="mid"] { --bd-chart-h: 144px; }
+.bases-clean .bd-head + .bd-note { white-space: normal; }
+/* full-width blocks for any wide dashboard note that is not a cockpit */
+.markdown-preview-view.bd-full.bd-full.bd-full.bases-clean.wide-embeds .markdown-preview-sizer.markdown-preview-sizer > div:is(div, .el-div, .el-pre, .el-p) { width: 100% !important; max-width: 100% !important; margin: 0 !important; margin-inline: 0 !important; padding-left: 0 !important; }
+/* cockpit: the button row sits tight under the strip; hidden Meta Bind definitions take no room */
+.markdown-preview-view.bd-cockpit .markdown-preview-sizer > div:has(> .block-language-meta-bind-button) { display: none; }
+.markdown-preview-view.bd-cockpit .markdown-preview-sizer > div > p { margin: 0 0 8px; }
+.markdown-preview-view.bd-cockpit .mb-button-group { gap: 4px; }
+.markdown-preview-view.bd-cockpit { --bd-chart-h: 186px; }
+/* Minimal widens blocks that hold a table; on a dashboard every block keeps one width */
+.markdown-preview-view.bases-clean { --line-width-wide: var(--line-width); }
+/* every dashboard grid takes the page line width, whether or not it holds an embed */
+.markdown-preview-view.bases-clean.bases-clean.bases-clean:not(.bd-cockpit):not(.bd-full) .markdown-preview-sizer.markdown-preview-sizer > div:has(> .callout[data-callout="grid"]) { width: var(--line-width) !important; }
+/* review fixes */
+.bases-clean .bd-heat-months > .pre { transform: translateX(-26px); }
+.bases-clean .callout[data-callout="cell"] .dataview pre { max-height: 300px; }
+.bd-cockpit.bases-clean .callout[data-callout="cell"] .plugin-tasks-toolbar { display: none; }
+.bd-cockpit.bases-clean .callout[data-callout="cell"] .block-language-tasks :is(h4, h5, h6) { margin: 4px 0 2px; color: var(--text-muted); font-size: var(--bd-small); }
+.bd-cockpit.bases-clean .callout[data-callout="cell"] .block-language-tasks :is(ul, li) { margin-top: 0; margin-bottom: 0; }
+.bases-clean .bd-chips.tight { gap: 2px 10px; margin-bottom: 2px; }
+.bases-clean .bd-chips.tight b { font-size: var(--font-ui-small); }
+.bases-clean .bd-chips.tight { flex-wrap: nowrap; gap: 0 6px; white-space: nowrap; overflow: hidden; }
+.bases-clean .bd-chips.tight { overflow: visible; }
+/* hidden Meta Bind button definitions take no room on any dashboard note */
+.markdown-preview-view.bases-clean .markdown-preview-sizer > div:has(> .block-language-meta-bind-button) { display: none; }
+/* a cell with a fixed height (h120 .. h300) scrolls inside, on any dashboard note */
+.bases-clean .callout[data-callout="cell"]:is([data-callout-metadata~="h120"], [data-callout-metadata~="h150"], [data-callout-metadata~="h180"], [data-callout-metadata~="h200"], [data-callout-metadata~="h220"], [data-callout-metadata~="h240"], [data-callout-metadata~="h260"], [data-callout-metadata~="h280"], [data-callout-metadata~="h300"]) > .callout-content { overflow: auto; scrollbar-width: thin; }
+/* a Tasks query inside a cell: no search toolbar, compact rows */
+.bases-clean .callout[data-callout="cell"] .plugin-tasks-toolbar { display: none; }
+.bases-clean .callout[data-callout="cell"] .block-language-tasks :is(ul, li) { margin-top: 0; margin-bottom: 0; font-size: var(--font-ui-small); }
+/* status buckets without a track bar: each bucket keeps its natural width and wraps as a whole */
+.bases-clean .bd-buckets:not(:has(.bd-track)) { display: flex; flex-wrap: wrap; gap: 2px 18px; }
+.bases-clean .bd-buckets:not(:has(.bd-track)) .bd-bk > div:first-child { gap: 6px; white-space: nowrap; }
+/* one project per line: the name is never cut; the numbers move to the next line when both do not fit */
+.bases-clean .bd-prow { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
+.bases-clean .bd-prow > :first-child { overflow: visible; text-overflow: clip; white-space: nowrap; }
+.bases-clean .bd-prow > .bd-note { margin-left: auto; }
+.bases-clean .bd-prow > .bd-seg.mini { flex: 0 0 100%; width: 100%; }
+
+/* outside the cockpit, a cell height (h120 .. h300) is a ceiling: the card ends where its content ends and scrolls only beyond that */
+.bases-clean:not(.bd-cockpit) [data-callout-metadata~="h120"] > .callout-content { height: auto; max-height: 120px; }
+.bases-clean:not(.bd-cockpit) [data-callout-metadata~="h150"] > .callout-content { height: auto; max-height: 150px; }
+.bases-clean:not(.bd-cockpit) [data-callout-metadata~="h180"] > .callout-content { height: auto; max-height: 180px; }
+.bases-clean:not(.bd-cockpit) [data-callout-metadata~="h200"] > .callout-content { height: auto; max-height: 200px; }
+.bases-clean:not(.bd-cockpit) [data-callout-metadata~="h220"] > .callout-content { height: auto; max-height: 220px; }
+.bases-clean:not(.bd-cockpit) [data-callout-metadata~="h240"] > .callout-content { height: auto; max-height: 240px; }
+.bases-clean:not(.bd-cockpit) [data-callout-metadata~="h260"] > .callout-content { height: auto; max-height: 260px; }
+.bases-clean:not(.bd-cockpit) [data-callout-metadata~="h280"] > .callout-content { height: auto; max-height: 280px; }
+.bases-clean:not(.bd-cockpit) [data-callout-metadata~="h300"] > .callout-content { height: auto; max-height: 300px; }
+/* inside a cell nothing is narrower than the cell: Minimal caps tables and nested callouts at 88% */
+.bases-clean .callout[data-callout="cell"] { --max-width: 100%; --container-table-max-width: 100%; --container-table-width: 100%; --container-dataview-table-width: 100%; --table-max-width: 100%; --table-width: 100%; --table-min-width: 0; }
+.bases-clean .callout[data-callout="cell"] :is(.block-language-dataview, .table-wrapper, table.dataview) { width: 100% !important; max-width: 100% !important; min-width: 0 !important; margin-inline: 0 !important; }
+/* Minimal lays out a block that holds a table 32px wider and 16px further left than other blocks.
+   On a dashboard every block takes the same width and margins, so card edges line up. */
+.bases-clean {
+  --container-table-width: var(--line-width);
+  --container-dataview-table-width: var(--line-width);
+  --container-table-max-width: var(--max-width);
+  --container-table-margin: var(--content-margin);
+  --table-drag-padding: 0px;
+}
+/* small heatmaps sit side by side, as many as fit */
+.bases-clean .bd-heats { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+/* a base inside a fold: the toolbar (views, sort, filter, search) is always shown, in its normal place */
+.bases-clean .callout[data-callout="fold"] :is(.block-language-base, .bases-embed) .bases-header { position: static; opacity: 1; pointer-events: auto; border: 0; background: transparent; padding: 0; }

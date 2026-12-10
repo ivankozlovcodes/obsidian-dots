@@ -37,5 +37,8 @@
   "contribution-graph",
   "tasks-map",
   "folder-links",
-  "config-sync"
+  "config-sync",
+  "life-tracker",
+  "bases-chart-views",
+  "force-read-mode"
 ]

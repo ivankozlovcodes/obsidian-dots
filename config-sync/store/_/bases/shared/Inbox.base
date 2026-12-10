@@ -4,6 +4,9 @@ filters:
     - file.ext == "md"
     - file.basename != "HUMAN"
     - file.basename != "AGENTS"
+formulas:
+  day: if(/^\d{4}-\d{2}-\d{2}$/.matches(this.file.basename), this.file.basename, today().format("YYYY-MM-DD"))
+  added_on: if(note["Date"].isEmpty(), file.ctime.format("YYYY-MM-DD"), date(note["Date"]).format("YYYY-MM-DD"))
 properties:
   file.name:
     displayName: Note
@@ -27,3 +30,14 @@ views:
     columnSize:
       file.name: 340
       note.description: 380
+  - type: list
+    name: New that day
+    filters:
+      and:
+        - formula.added_on == formula.day
+    order:
+      - file.name
+      - note.Area
+    sort:
+      - property: file.name
+        direction: ASC
