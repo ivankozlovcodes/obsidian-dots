@@ -638,5 +638,5 @@
 }
 /* small heatmaps sit side by side, as many as fit */
 .bases-clean .bd-heats { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
-/* a base inside a fold: the toolbar (views, sort, filter, search) is always shown, in its normal place */
-.bases-clean .callout[data-callout="fold"] :is(.block-language-base, .bases-embed) .bases-header { position: static; opacity: 1; pointer-events: auto; border: 0; background: transparent; padding: 0; }
+/* a base inside a fold or a cell with toolbar: the toolbar (views, sort, filter, search) is always shown, in its normal place */
+.bases-clean :is(.callout[data-callout="fold"], .callout[data-callout="cell"][data-callout-metadata~="toolbar"]) :is(.block-language-base, .bases-embed) .bases-header { position: static; opacity: 1; pointer-events: auto; border: 0; background: transparent; padding: 0; }

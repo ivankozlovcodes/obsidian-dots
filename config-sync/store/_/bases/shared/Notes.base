@@ -118,7 +118,7 @@ views:
       - file.mtime
     sort:
       - property: file.mtime
-        direction: DESC
+        direction: ASC
     columnSize:
       file.name: 380
       note.description: 420

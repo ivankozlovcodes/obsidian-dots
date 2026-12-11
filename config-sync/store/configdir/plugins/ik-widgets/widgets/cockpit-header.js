@@ -4,7 +4,7 @@
 module.exports = {
   id: "cockpit-header",
   title: "Cockpit Header",
-  options: ["mode", "project", "base"],
+  options: ["mode", "project", "base", "blockers"],
   sample: {
     kind: "projects",
     input: {},
@@ -292,8 +292,8 @@ module.exports = {
       }
       card.appendChild(line4);
 
-      // Line 5: Blockers in plain words (shown only when present).
-      if (data.blockers.length > 0) {
+      // Line 5: Blockers in plain words (shown only when enabled and present).
+      if (input?.blockers === true && data.blockers.length > 0) {
         const line5 = W.el("div", "display: flex; align-items: baseline; gap: 6px; font-size: 0.82em; min-width: 0; overflow: hidden;");
         line5.appendChild(W.el("span", "font-weight: 600; color: var(--color-red, #f7768e); flex-shrink: 0;", "Waiting on:"));
         const shown = data.blockers.slice(0, 2);

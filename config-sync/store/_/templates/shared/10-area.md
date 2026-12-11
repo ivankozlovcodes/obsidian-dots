@@ -1,6 +1,6 @@
 ---
 created: <% tp.date.now("YYYY-MM-DD") %>
-creator: <% "human" %>
+creator: human
 type: area
 description: ""
 ---

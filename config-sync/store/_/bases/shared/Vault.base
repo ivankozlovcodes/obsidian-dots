@@ -163,3 +163,28 @@ views:
           colorScheme: green
           aggregationMethod: sum
           configuredAt: 1796776800300
+  - type: life-tracker
+    name: Project Activity
+    filters:
+      and:
+        - file.inFolder(this.file.folder)
+    dateAnchorProperty: file.mtime
+    granularity: daily
+    timeFrame: last-90-days
+    gridColumns: 1
+    hideControlBar: true
+    heatmapCellSize: 12
+    heatmapShowMonthLabels: true
+    heatmapShowDayLabels: true
+    heatmapShowStreaks: true
+    order:
+      - formula.one
+    columnConfigs:
+      formula.one:
+        - id: activity-project--blue
+          propertyId: formula.one
+          visualizationType: heatmap
+          displayName: Project files
+          colorScheme: green
+          aggregationMethod: sum
+          configuredAt: 1796776800300

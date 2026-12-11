@@ -18,6 +18,7 @@
   "better-backlinks",
   "advanced-canvas",
   "obsidian-footnotes",
+  "qmd-search",
   "inline-vars",
   "kanban-bases-view",
   "obsidian-columns",
@@ -39,5 +40,7 @@
   "config-sync",
   "life-tracker",
   "bases-chart-views",
-  "force-read-mode"
+  "force-read-mode",
+  "obsidian-style-settings",
+  "fileclass"
 ]

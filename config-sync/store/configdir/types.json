@@ -30,7 +30,7 @@
     "TQ_show_tree": "checkbox",
     "TQ_show_urgency": "checkbox",
     "notes": "multitext",
-    "status": "multitext",
+    "status": "text",
     "ivan-score": "number",
     "asdfasdf": "multitext",
     "updated": "datetime",
@@ -89,6 +89,7 @@
     "Timeline": "text",
     "Topics": "multitext",
     "Type": "text",
-    "URL": "text"
+    "URL": "text",
+    "completed-at": "date"
   }
 }

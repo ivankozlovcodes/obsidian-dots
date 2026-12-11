@@ -1,10 +1,12 @@
 /* Subtle, Minimal-compatible accents: headings, links, and inline code (Live Preview & Reading mode) */
 body {
   /* Headings (Structural Editorial H1-H5 gradual decline) */
+  /* Neutral fallbacks: hue is reserved for the actionability colors.
+     Per-level overrides live in Style Settings > Minimal > Headings. */
   --h1-color: var(--text-accent);
-  --h2-color: var(--color-orange);
-  --h3-color: var(--color-cyan);
-  --h4-color: color-mix(in srgb, var(--color-purple) 28%, var(--text-normal));
+  --h2-color: var(--text-normal);
+  --h3-color: color-mix(in srgb, var(--text-normal) 70%, var(--text-muted));
+  --h4-color: color-mix(in srgb, var(--text-normal) 35%, var(--text-muted));
   --h5-color: var(--text-muted);
 
   --h1-size: 1.75em;

@@ -111,6 +111,23 @@
           "command": "quickadd:choice:2c8d4e1f-9a3b-4c5d-8e7f-1a2b3c4d5e6f"
         }
       ]
+    },
+    {
+      "label": "Archive project",
+      "icon": "archive",
+      "style": "default",
+      "class": "",
+      "cssStyle": "",
+      "backgroundImage": "",
+      "tooltip": "",
+      "id": "bd-archive-project",
+      "hidden": false,
+      "actions": [
+        {
+          "type": "command",
+          "command": "quickadd:choice:a6f2e8c1-4b7d-4e9a-9c31-8f5d2a1b4e07"
+        }
+      ]
     }
   ],
   "excludedFolders": [

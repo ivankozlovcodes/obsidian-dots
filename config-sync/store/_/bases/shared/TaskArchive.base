@@ -69,6 +69,7 @@ views:
       or:
         - project == this.file.asLink()
         - file.folder == this.file.folder + "/tasks"
+        - file.folder == "90-archives/projects/" + this.file.basename + "/tasks"
     order:
       - file.name
       - status

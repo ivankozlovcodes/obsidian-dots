@@ -1,4 +1,5 @@
 ---
+type: task
 status: Backlog
 priority: Medium
 created: <% tp.date.now("YYYY-MM-DD") %>
@@ -23,7 +24,3 @@ Proof links only: CLs, test runs, diffs, or updated notes.
 
 # Context
 Keep this card scannable in 10 seconds. Put deep analysis, command logs, and technical context in [[wiki/]] and link those pages here.
-
-```ik-widgets
-note-context
-```

@@ -1,5 +1,5 @@
 {
-  "biggerIcons": "mobile",
+  "biggerIcons": "on",
   "clickableIcons": "desktop",
   "showAllFileIcons": true,
   "showAllFolderIcons": true,
@@ -43,15 +43,15 @@
     },
     "10-areas": {
       "icon": "lucide-square-activity",
-      "color": "green"
+      "color": "blue"
     },
     "20-projects": {
       "icon": "lucide-briefcase",
-      "color": "red"
+      "color": "orange"
     },
     "30-resources": {
       "icon": "lucide-library",
-      "color": "blue"
+      "color": "green"
     },
     "80-ai": {
       "icon": "lucide-bot",
@@ -59,14 +59,14 @@
     },
     "81-issues": {
       "icon": "lucide-bug",
-      "color": "orange"
+      "color": "red"
     },
     "82-audit": {
       "icon": "🔍"
     },
     "82-skills": {
       "icon": "lucide-book-a",
-      "color": "pink"
+      "color": "purple"
     },
     "90-archives": {
       "icon": "lucide-archive",
@@ -74,14 +74,15 @@
     },
     "README.md": {
       "icon": "lucide-bot",
-      "color": "pink"
+      "color": "purple"
     },
     "SCRATCHPAD.md": {
       "icon": "lucide-pencil",
       "color": "orange"
     },
     "_": {
-      "icon": "lucide-wrench"
+      "icon": "lucide-wrench",
+      "color": "purple"
     },
     "_/Vault health.md": {
       "icon": "lucide-cross",
@@ -89,11 +90,15 @@
     },
     "projects": {
       "icon": "lucide-briefcase",
-      "color": "red"
+      "color": "orange"
     },
     "wiki": {
-      "icon": "🌎",
-      "color": "pink"
+      "icon": "lucide-globe",
+      "color": "green"
+    },
+    "wiki/people": {
+      "icon": "lucide-users",
+      "color": "green"
     }
   },
   "bookmarkIcons": {},
@@ -142,7 +147,7 @@
       ],
       "enabled": true,
       "icon": "lucide-square-pilcrow",
-      "color": "pink"
+      "color": "purple"
     },
     {
       "id": "scryTask",
@@ -162,7 +167,7 @@
       ],
       "enabled": true,
       "icon": "lucide-circle-check-big",
-      "color": "green"
+      "color": "orange"
     },
     {
       "id": "scryIssue",

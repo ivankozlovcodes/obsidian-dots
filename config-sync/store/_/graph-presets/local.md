@@ -17,58 +17,66 @@ hideUnresolved: true
 showOrphans: true
 collapse-color-groups: false
 colorGroups:
-  - query: tag:#anno-hominis  OR file:human OR path:human
+  - query: "path:90-archives/projects"
     color:
       a: 1
-      rgb: 2588065
-  - query: '["type":project]'
+      rgb: 8026746
+  - query: "path:90-archives/issues"
     color:
       a: 1
-      rgb: 15954476
-  - query: path:projects -["type":projects]
+      rgb: 5921370
+  - query: "path:90-archives"
     color:
       a: 1
-      rgb: 16291358
-  - query: path:tasks
-    color:
-      a: 1
-      rgb: 16335172
-  - query: path:issues
-    color:
-      a: 1
-      rgb: 16369488
-  - query: path:context/people
-    color:
-      rgb: 5083278
-      a: 1
-  - query: path:tmp
-    color:
-      rgb: 5731728
-      a: 1
-  - query: path:skills
-    color:
-      rgb: 10616586
-      a: 1
-  - query: path:inbox
-    color:
-      rgb: 14614282
-      a: 1
-  - query: path:archive/tasks
-    color:
-      rgb: 9119527
-      a: 1
-  - query: path:archive/issues
-    color:
-      rgb: 6770978
-      a: 1
-  - query: path:archive
-    color:
       rgb: 3158064
-      a: 1
-  - query: path:archive/projects
+  - query: "tag:#anno-hominis  OR file:human OR path:human"
     color:
       a: 1
-      rgb: 9388569
+      rgb: 16777215
+  - query: "path:wiki/people"
+    color:
+      a: 1
+      rgb: 3800968
+  - query: "path:wiki/"
+    color:
+      a: 1
+      rgb: 11060083
+  - query: "[\"type\":project]"
+    color:
+      a: 1
+      rgb: 13989439
+  - query: "path:projects path:tasks/"
+    color:
+      a: 1
+      rgb: 14916206
+  - query: "path:81-issues"
+    color:
+      a: 1
+      rgb: 13648469
+  - query: "path:80-ai"
+    color:
+      a: 1
+      rgb: 10389192
+  - query: "path:82-skills"
+    color:
+      a: 1
+      rgb: 12035544
+  - query: "path:00-inbox"
+    color:
+      a: 1
+      rgb: 15054183
+  - query: "path:01-daily"
+    color:
+      a: 1
+      rgb: 15584147
+  - query: "path:10-areas"
+    color:
+      a: 1
+      rgb: 5223423
+  - query: "path:30-resources"
+    color:
+      a: 1
+      rgb: 8364106
 collapse-display: false
 showArrow: false
 textFadeMultiplier: -1.9

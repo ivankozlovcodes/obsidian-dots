@@ -1,7 +1,14 @@
 {
   "version": "0.8.0",
   "data": {
-    "presets": {}
+    "presets": {
+      "1796930626613": {
+        "applied": 1796930722333
+      },
+      "1796759010355": {
+        "applied": 1796930761239
+      }
+    }
   },
   "preferences": {
     "enablePresetCommands": false,
@@ -13,7 +20,7 @@
     },
     "restoreZoom": true,
     "restoreCollapsedState": false,
-    "globalFilter": "-path:audit",
+    "globalFilter": "",
     "autoApplyPreset": true
   }
 }

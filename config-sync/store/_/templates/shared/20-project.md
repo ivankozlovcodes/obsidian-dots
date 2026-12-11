@@ -5,33 +5,44 @@ type: project
 status: Active
 area: ""
 description: ""
+cssclasses:
+  - wide-embeds
+  - bases-clean
+  - bd-no-props
 ---
 
 ```ik-widgets
 cockpit-header
 ```
-```ik-widgets
-project-bar
-```
+
+`BUTTON[bd-new-task, bd-herdr, bd-jump, bd-archive-project]`
 
 # Goal
 <% tp.file.cursor() %>
 
+> [!grid|1]
+> > [!cell|red toolbar] Blockers
+> > ![[_/bases/Tasks.base#Project Blockers]]
+
 # Active Tasks
-![[_/bases/Tasks.base#Project Tasks|Tasks h400]]
+> [!grid|1]
+> > [!cell|notitle h300 toolbar] Active Tasks
+> > ![[_/bases/Tasks.base#Project Active Tasks]]
 
 # Notes
-![[_/bases/shared/Notes.base#Project Notes|Notes h400]]
+> [!grid|1]
+> > [!cell|notitle h300 toolbar] Project Notes
+> > ![[_/bases/shared/Notes.base#Project Notes]]
 
-# Map
-```ik-widgets
-task-graph
-```
+> [!fold]- Done tasks
+> > [!grid|1]
+> > > [!cell|notitle h300] Done Tasks
+> > > ![[_/bases/Tasks.base#Project Done Tasks]]
 
-# Context
-```ik-widgets
-note-context
-```
-
-# Archived Tasks
-![[_/bases/shared/TaskArchive.base#Project Tasks|Archived Tasks h300]]
+> [!fold]- Archived tasks & project activity (90d)
+> > [!grid|2]
+> > > [!cell|h240] Archived Tasks
+> > > ![[_/bases/shared/TaskArchive.base#Project Tasks]]
+> >
+> > > [!cell|blue] Project Activity (90d)
+> > > ![[_/bases/shared/Vault.base#Project Activity]]
