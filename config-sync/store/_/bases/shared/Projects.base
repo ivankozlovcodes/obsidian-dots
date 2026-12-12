@@ -14,7 +14,7 @@ filters:
             - file.inFolder("projects")
             - file.folder == "projects/" + file.basename
 formulas:
-  tasks: file.backlinks.filter((value.asFile().name.startsWith("(T)") || value.asFile().path.contains("/tasks/")) && !value.asFile().inFolder("archive") && !value.asFile().inFolder("archived") && !value.asFile().inFolder("90-archives") && !value.asFile().inFolder(".trash") && !value.asFile().inFolder("80-ai") && !value.asFile().path.contains("/.artifacts/") && value.asFile().basename != "GEMINI")
+  tasks: file.backlinks.filter((value.asFile().name.startsWith("(T)") || value.asFile().path.contains("/tasks/")) && (value.asFile().folder == file.folder + "/tasks" || list(value.asFile().properties.project).contains(file.asLink())) && !value.asFile().inFolder("archive") && !value.asFile().inFolder("archived") && !value.asFile().inFolder("90-archives") && !value.asFile().inFolder(".trash") && !value.asFile().inFolder("80-ai") && !value.asFile().path.contains("/.artifacts/") && value.asFile().basename != "GEMINI")
   total_tasks: formula.tasks.length
   done_tasks: formula.tasks.filter(value.asFile().properties.status == "Done").length
   review_tasks: formula.tasks.filter(value.asFile().properties.status == "Blocked").length
@@ -47,8 +47,16 @@ properties:
     displayName: Tasks
   file.mtime:
     displayName: Modified
+  note.start:
+    displayName: Start
+  note.end:
+    displayName: End
+  note.depends-on:
+    displayName: Depends On
+  note.milestone:
+    displayName: Milestone
 views:
-  - type: table
+  - type: powerbases-table
     name: Active
     filters:
       and:
@@ -63,7 +71,10 @@ views:
       - formula.progress
       - score
       - description
+      - Area
     sort:
+      - property: status
+        direction: DESC
       - property: score
         direction: DESC
       - property: formula.open_tasks
@@ -79,6 +90,9 @@ views:
       file.name: 240
       note.description: 440
     image: file.file
+    color:note.status: value
+    color:note.Area: value
+    color:formula.progress: scale
   - type: table
     name: Active - Compact
     filters:
@@ -89,16 +103,17 @@ views:
       - formula.review_tasks
       - formula.open_tasks
     sort:
-      - property: file.name
+      - property: formula.open_tasks
+        direction: DESC
+      - property: formula.review_tasks
         direction: DESC
       - property: status
         direction: ASC
       - property: score
         direction: DESC
-      - property: formula.open_tasks
-        direction: DESC
     columnSize:
       file.name: 240
+      formula.review_tasks: 154
   - type: cards
     name: Cards
     filters:
@@ -222,3 +237,55 @@ views:
     columnSize:
       file.name: 240
       note.description: 420
+  - type: powerbases-timeline
+    name: Quarter Gantt
+    filters:
+      and:
+        - '!["Archived"].contains(status)'
+    order:
+      - file.name
+      - status
+      - start
+      - end
+      - formula.progress
+    startProp: note.start
+    endProp: note.end
+    colorProp: note.Area
+    milestoneProp: note.milestone
+    depProp: note.depends-on
+    zoom: week
+  - type: powerbases-table
+    name: Active compact
+    filters:
+      and:
+        - status == "Active"
+    order:
+      - file.name
+      - Area
+      - status
+      - formula.review_tasks
+      - formula.progress
+      - description
+    sort:
+      - property: status
+        direction: DESC
+      - property: score
+        direction: DESC
+      - property: formula.open_tasks
+        direction: DESC
+      - property: file.name
+        direction: ASC
+    summaries:
+      formula.open_tasks: Sum
+      formula.review_tasks: Sum
+      formula.done_tasks: Sum
+      formula.total_tasks: Sum
+    columnSize:
+      file.name: 240
+      note.description: 440
+    image: file.file
+    color:note.status: value
+    color:note.Area: value
+    color:formula.progress: scale
+    w:note.description: 511
+    w:note.Area: 217

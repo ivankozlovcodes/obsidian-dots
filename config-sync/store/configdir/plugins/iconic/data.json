@@ -72,6 +72,10 @@
       "icon": "lucide-archive",
       "color": "gray"
     },
+    "HOME.md": {
+      "icon": "lucide-house",
+      "color": "blue"
+    },
     "README.md": {
       "icon": "lucide-bot",
       "color": "purple"

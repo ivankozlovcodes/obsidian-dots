@@ -81,7 +81,7 @@
     "Related Projects": "multitext",
     "Related References": "multitext",
     "Source": "text",
-    "Start": "number",
+    "Start": "date",
     "Sub-Projects": "multitext",
     "Sub-task": "multitext",
     "Target": "number",
@@ -90,6 +90,13 @@
     "Topics": "multitext",
     "Type": "text",
     "URL": "text",
-    "completed-at": "date"
+    "completed-at": "date",
+    "related": "multitext",
+    "sources": "multitext",
+    "scheduled": "datetime",
+    "est": "number",
+    "completed": "date",
+    "end": "date",
+    "milestone": "checkbox"
   }
 }

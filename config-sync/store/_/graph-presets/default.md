@@ -6,7 +6,7 @@ graph-presets-plugin: basic
 ---
 ```yaml:graph-preset
 collapse-filter: false
-search: " -file:index -file:log -path:82-audit -path:tmp"
+search: -file:log -file:index -file:README
 showTags: false
 showAttachments: false
 hideUnresolved: true
@@ -25,7 +25,7 @@ colorGroups:
     color:
       a: 1
       rgb: 5921370
-  - query: path:90-archives
+  - query: "path:90-archives  "
     color:
       a: 1
       rgb: 3158064
@@ -33,7 +33,7 @@ colorGroups:
     color:
       a: 1
       rgb: 16777215
-  - query: path:wiki/people
+  - query: "path:wiki/people  "
     color:
       a: 1
       rgb: 3800968
@@ -45,49 +45,49 @@ colorGroups:
     color:
       a: 1
       rgb: 13989439
-  - query: path:projects path:tasks/
+  - query: "path:projects path:tasks/ "
     color:
       a: 1
       rgb: 14916206
-  - query: path:81-issues
+  - query: "path:81-issues  "
     color:
       a: 1
       rgb: 13648469
-  - query: path:80-ai
+  - query: "path:80-ai  "
     color:
       a: 1
       rgb: 10389192
-  - query: path:82-skills
+  - query: "path:82-skills  "
     color:
       a: 1
       rgb: 12035544
-  - query: path:00-inbox
+  - query: "path:00-inbox  "
     color:
       a: 1
       rgb: 15054183
-  - query: path:01-daily
+  - query: "path:01-daily  "
     color:
       a: 1
       rgb: 15584147
-  - query: path:10-areas
+  - query: "path:10-areas  "
     color:
       a: 1
       rgb: 5223423
-  - query: path:30-resources
+  - query: "path:30-resources  "
     color:
       a: 1
       rgb: 8364106
 collapse-display: false
-showArrow: false
+showArrow: true
 textFadeMultiplier: -1.9
 nodeSizeMultiplier: 2.2
-lineSizeMultiplier: 0.7
+lineSizeMultiplier: 1.92399559039686
 collapse-forces: false
-centerStrength: 0.296023235031278
+centerStrength: 0.126531112199902
 repelStrength: 20
-linkStrength: 0.5
-linkDistance: 185
-scale: 0.015138533681819971
+linkStrength: 0.846643802057815
+linkDistance: 445
+scale: 0.025664002579121593
 close: false
 ```
 

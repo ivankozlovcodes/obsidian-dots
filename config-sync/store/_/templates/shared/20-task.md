@@ -2,6 +2,10 @@
 type: task
 status: Backlog
 priority: Medium
+horizon: Backlog
+week: ""
+scheduled: ""
+est: ""
 created: <% tp.date.now("YYYY-MM-DD") %>
 creator: <% "human" %>
 project: ""

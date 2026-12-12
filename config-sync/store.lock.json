@@ -1,22 +1,14 @@
 {
-  "capturedAt": "2026-12-11T01:36:29.706Z",
+  "capturedAt": "2026-12-12T07:16:38.830Z",
   "items": {
     "obsidian": {
-      "app": {
-        "source": {
-          "kind": "app",
-          "version": "1.15.1"
-        },
-        "capturedAt": "2026-12-10T01:08:45.091Z",
-        "hash": "sha256:09a521a43b4eefc17db8099e6dbc1a33a33aac6bf04a7c6d9e8df63f74c137f3"
-      },
       "appearance": {
         "source": {
           "kind": "app",
           "version": "1.15.1"
         },
-        "capturedAt": "2026-12-11T01:22:27.302Z",
-        "hash": "sha256:addf5889af66b7e0d1d1f8051a01ed80c4b5672d41d254f2fdb0ec2785d71f25"
+        "capturedAt": "2026-12-12T07:16:38.687Z",
+        "hash": "sha256:34193e11fc5a3f978c03588164e7a79ad5b2fed1806d29c9aa834e88ac5c2cbf"
       },
       "appearance/themes": {
         "source": {
@@ -31,16 +23,24 @@
           "kind": "app",
           "version": "1.15.1"
         },
-        "capturedAt": "2026-12-11T01:22:27.323Z",
-        "hash": "sha256:5b7a04b84729172c6bc3a7a76558c8056aa6dbedb4ea39a6a26444fc48e5f6d3"
+        "capturedAt": "2026-12-12T07:16:38.715Z",
+        "hash": "sha256:5459b4f7f0c17996f798c266a49b544b2649107e0f86df56306b5eebb9cf800b"
       },
       "hotkeys": {
         "source": {
           "kind": "app",
           "version": "1.15.1"
         },
-        "capturedAt": "2026-12-08T12:19:54.309Z",
-        "hash": "sha256:38f5f1b6df6637257c7f705af98a7d08ae4d42c64bdc892656ec152d384f82be"
+        "capturedAt": "2026-12-12T07:16:38.731Z",
+        "hash": "sha256:79afdece209a9ef74d65817e101f2ab6b3b87134af66d1bef229af1bdfad7141"
+      },
+      "app": {
+        "source": {
+          "kind": "app",
+          "version": "1.15.1"
+        },
+        "capturedAt": "2026-12-10T01:08:45.091Z",
+        "hash": "sha256:09a521a43b4eefc17db8099e6dbc1a33a33aac6bf04a7c6d9e8df63f74c137f3"
       },
       "core-plugins": {
         "source": {
@@ -142,6 +142,17 @@
       }
     },
     "core": {
+      "properties": {
+        "source": {
+          "kind": "app",
+          "version": "1.15.1"
+        },
+        "display": {
+          "label": "Properties view"
+        },
+        "capturedAt": "2026-12-12T07:16:38.749Z",
+        "hash": "sha256:1ffe7591dfb2f45a99336bc78c8f5acf0168bd643fda473c757c7f69b82ca14a"
+      },
       "backlink": {
         "source": {
           "kind": "app",
@@ -174,17 +185,6 @@
         },
         "capturedAt": "2026-12-08T12:10:09.438Z",
         "hash": "sha256:3e1d61beb4a67767797ccd5ff5a7ea595eb90d886cc80b1a52655ffba2f2aa70"
-      },
-      "properties": {
-        "source": {
-          "kind": "app",
-          "version": "1.15.1"
-        },
-        "display": {
-          "label": "Properties view"
-        },
-        "capturedAt": "2026-12-11T01:22:27.327Z",
-        "hash": "sha256:7c85d316161ffc3230f521a30053cfb6044282b133a3c16b18d6f6dc83558c6d"
       },
       "switcher": {
         "source": {
@@ -232,6 +232,28 @@
       }
     },
     "community": {
+      "iconic": {
+        "source": {
+          "kind": "plugin",
+          "version": "1.1.11"
+        },
+        "display": {
+          "label": "Iconic"
+        },
+        "capturedAt": "2026-12-12T07:16:38.773Z",
+        "hash": "sha256:7313184b24f479111b056f563bc9bb73a2432dcfd436f0a863884d6e89910a6d"
+      },
+      "custom-folder-links": {
+        "source": {
+          "kind": "plugin",
+          "version": "1.0.1"
+        },
+        "display": {
+          "label": "Custom Folder Links"
+        },
+        "capturedAt": "2026-12-08T12:10:09.468Z",
+        "hash": "sha256:cc0a2c7f8a5dd8b85136eec9650619457282b089cf84d50ae5ef9df67a2fc59f"
+      },
       "advanced-canvas": {
         "source": {
           "kind": "plugin",
@@ -334,17 +356,6 @@
         "capturedAt": "2026-12-08T12:10:09.479Z",
         "hash": "sha256:ec3d30927652956c7d7390da4604c6b533856826f1219b3b6a64fe1b442eb54a"
       },
-      "iconic": {
-        "source": {
-          "kind": "plugin",
-          "version": "1.1.11"
-        },
-        "display": {
-          "label": "Iconic"
-        },
-        "capturedAt": "2026-12-11T01:22:27.340Z",
-        "hash": "sha256:e48f530c07135a6cd55fd523fb1b5c1f13389b603e8179258eb233a501173e38"
-      },
       "inline-review-comment": {
         "source": {
           "kind": "plugin",
@@ -411,17 +422,6 @@
         "capturedAt": "2026-12-10T09:12:03.475Z",
         "hash": "sha256:78612ea38f05dd9e7d5fd5dd3ea254e263fcf3ee7a106d315569b09dc3831419"
       },
-      "custom-folder-links": {
-        "source": {
-          "kind": "plugin",
-          "version": "1.0.1"
-        },
-        "display": {
-          "label": "Custom Folder Links"
-        },
-        "capturedAt": "2026-12-08T12:10:09.468Z",
-        "hash": "sha256:cc0a2c7f8a5dd8b85136eec9650619457282b089cf84d50ae5ef9df67a2fc59f"
-      },
       "config-sync": {
         "source": {
           "kind": "plugin",
@@ -487,16 +487,32 @@
           "kind": "app",
           "version": "1.15.1"
         },
-        "capturedAt": "2026-12-11T01:22:27.360Z",
-        "hash": "sha256:023bc2f95cf465b40862be58cc7234a78719ad484722702f5fdd464458e428b2"
+        "capturedAt": "2026-12-12T07:16:38.803Z",
+        "hash": "sha256:43fe4237def719c1e3a30b310ef3ecf2701de497d826d10a2f0ae226cddb14ac"
       },
       "setup-templates": {
         "source": {
           "kind": "app",
           "version": "1.15.1"
         },
-        "capturedAt": "2026-12-11T01:22:27.379Z",
-        "hash": "sha256:be1b5e9c8fc6680b2e38b07018a0bf3f5f586eaa6743c1dd3a4e79da76d05c40"
+        "capturedAt": "2026-12-12T07:16:38.829Z",
+        "hash": "sha256:54427be5385fb561716e214447ea544c4cdcbce0389c13086dab867813cd1f13"
+      },
+      "setup-graph-preset-default": {
+        "source": {
+          "kind": "app",
+          "version": "1.15.1"
+        },
+        "capturedAt": "2026-12-12T07:16:38.830Z",
+        "hash": "sha256:af72f78774138d7cf080ae7b327287e2625e25cc6d78e5809e36930da392e0e1"
+      },
+      "setup-graph-presets": {
+        "source": {
+          "kind": "app",
+          "version": "1.15.1"
+        },
+        "capturedAt": "2026-12-11T01:22:27.382Z",
+        "hash": "sha256:56d60b764e83b9e8194c3993a379053021f2f6d02560a656caf44a52730e85e1"
       },
       "setup-scripts": {
         "source": {
@@ -628,14 +644,6 @@
         },
         "capturedAt": "2026-12-11T01:22:27.425Z",
         "hash": "sha256:2d61dc202b1cad1052cc05698ecb70933648f30c8f894f51909b3af58207ee32"
-      },
-      "setup-graph-presets": {
-        "source": {
-          "kind": "app",
-          "version": "1.15.1"
-        },
-        "capturedAt": "2026-12-11T01:22:27.382Z",
-        "hash": "sha256:56d60b764e83b9e8194c3993a379053021f2f6d02560a656caf44a52730e85e1"
       },
       "setup-tasks-base": {
         "source": {

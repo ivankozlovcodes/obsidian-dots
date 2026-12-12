@@ -1,0 +1,48 @@
+/* @settings
+
+name: Power Bases timeline
+id: pb-timeline
+settings:
+  - id: pb-tl-namew
+    title: Name column width
+    description: Width of the left name column in Power Bases timelines. The plugin default is 220.
+    type: variable-number-slider
+    default: 360
+    min: 220
+    max: 700
+    step: 20
+    format: px
+
+*/
+
+/* Power Bases (v1.33.19) hardcodes the timeline name column at 220px in both
+   its CSS and its JS (NAMEW). This widens the column and shifts the pieces the
+   plugin positions from that constant: today line, drag guide, weekend bands. */
+
+body {
+	--pb-tl-namew: 360px;
+}
+
+.pb-tl-inner {
+	--pb-tl-shift: calc(var(--pb-tl-namew) - 220px);
+}
+
+.pb-tl-inner .pb-tl-name,
+.pb-tl-inner .pb-tl-corner {
+	flex: 0 0 var(--pb-tl-namew);
+}
+
+.pb-tl-inner > .pb-tl-months,
+.pb-tl-inner > .pb-tl-ticks,
+.pb-tl-inner > .pb-tl-row {
+	width: calc(100% + var(--pb-tl-shift));
+}
+
+.pb-tl-inner .pb-tl-today,
+.pb-tl-inner .pb-tl-guide {
+	margin-left: var(--pb-tl-shift);
+}
+
+.pb-tl-inner.pb-tl-wk {
+	background-position-x: calc(var(--pb-wkoff) + var(--pb-tl-shift));
+}

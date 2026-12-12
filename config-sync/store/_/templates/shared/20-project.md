@@ -4,6 +4,10 @@ creator: <% "human" %>
 type: project
 status: Active
 area: ""
+start: ""
+end: ""
+depends-on: ""
+milestone: false
 description: ""
 cssclasses:
   - wide-embeds

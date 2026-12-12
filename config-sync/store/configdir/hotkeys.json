@@ -333,5 +333,14 @@
       ],
       "key": "ArrowRight"
     }
+  ],
+  "workspace:move-to-new-window": [
+    {
+      "modifiers": [
+        "Alt",
+        "Ctrl"
+      ],
+      "key": "\\"
+    }
   ]
 }
