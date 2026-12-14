@@ -1,6 +1,8 @@
 # obsidian-config
 
-Version-controlled Obsidian vault configuration (`.obsidian/`), setup folder (`_/`), and the repo-local `ik-widgets` plugin (`ik-widgets/`) for syncing between vaults in both directions without tracking machine state, plugin bundles, attachments, or vault notes.
+> **Status (2026-12-14):** this repository now mainly holds the Config Sync store under `config-sync/`. Vault configuration travels through the [Config Sync](https://github.com/xooooooooox/obsidian-config-sync) plugin, and the `ik-widgets` plugin is installed and updated with [BRAT](https://github.com/TfTHacker/obsidian42-brat) from [ik-obsidian-widgets](https://github.com/ivankozlovcodes/ik-obsidian-widgets). The plugin copy that lived in `ik-widgets/` was removed. `pull.sh` and `apply.sh` below are the old manual workflow: kept for reference, no longer the way to set up a vault, and they no longer install the plugin.
+
+Version-controlled Obsidian vault configuration (`.obsidian/`) and setup folder (`_/`) for syncing between vaults in both directions without tracking machine state, plugin bundles, attachments, or vault notes.
 
 ## Layout
 
@@ -8,10 +10,10 @@ Version-controlled Obsidian vault configuration (`.obsidian/`), setup folder (`_
 - `obsidian/` — mirrored `.obsidian/` files: core JSON settings, CSS snippets, community plugin/theme `manifest.json` files, and portable plugin `data.json` settings.
 - `setup-portable.txt` — `_/` paths (relative to `_/`) for portable setup: bases, dashboard embed snippets, graph presets, task queries, portable templates, and `Vault health.md`.
 - `setup/` — mirrored `_/` files matching the active setup manifests.
-- `ik-widgets/` — repo-local Obsidian plugin (plain JS, no build step). Installed directly into `<vault>/.obsidian/plugins/ik-widgets/` by `apply.sh` (including public extensions such as `extensions/herdr/` and any work-only extensions on a private overlay branch).
+- `config-sync/` — the store written by the Config Sync plugin (`base` remote). Do not edit it by hand.
 - `lib/manifest.py` — shared manifest, glob, keep-list, `.base` `cardOrders`, and destination-safety helpers used by `pull.sh` and `apply.sh`.
 - `pull.sh` — copies matched files from `<vault>/.obsidian/` into `obsidian/` and `<vault>/_/` into `setup/` (stripping plugin UI `cardOrders` blocks from `.base` files), pruning files no longer listed. Never modifies the vault.
-- `apply.sh` — copies `obsidian/` into `<vault>/.obsidian/`, installs `ik-widgets/` into `<vault>/.obsidian/plugins/ik-widgets/` (preserving vault `data.json` and `state/`), copies `setup/` into `<vault>/_/` (preserving vault `cardOrders` in `.base` files), and downloads community plugin and theme assets from GitHub. Never deletes existing files under `<vault>/_/` unless `--prune` is passed.
+- `apply.sh` — copies `obsidian/` into `<vault>/.obsidian/`, copies `setup/` into `<vault>/_/` (preserving vault `cardOrders` in `.base` files), and downloads community plugin and theme assets from GitHub. Never deletes existing files under `<vault>/_/` unless `--prune` is passed.
 - `check-public.sh` — scans a directory tree against a private regex denylist (with an optional path-scoped allowlist). Exits 1 on any match; prints a warning and exits 0 when the private denylist is absent (as on `main`).
 - `make-public.sh` (on the private overlay branch) — builds the public `main` tree from a clean private checkout minus all paths in the private exclude list, runs `check-public.sh`, and creates a single commit on local `main` with no private history.
 
@@ -23,9 +25,9 @@ Version-controlled Obsidian vault configuration (`.obsidian/`), setup folder (`_
 
 ## What travels, what is per vault, and what never travels
 
-- **Travels both ways (portable)**: `obsidian/` settings and community plugin/theme manifests, `ik-widgets/` (one-way repo -> vault on `apply.sh`), `_/bases/*.base` and `HOME-Blocks.md`, `_/graph-presets/*.md`, `_/tasks/queries.md`, portable `_/templates/`, and `_/Vault health.md`.
+- **Travels both ways (portable)**: `obsidian/` settings and community plugin/theme manifests, `_/bases/*.base` and `HOME-Blocks.md`, `_/graph-presets/*.md`, `_/tasks/queries.md`, portable `_/templates/`, and `_/Vault health.md`.
 - **Work-only overlay (private branch only)**: work-only manifests, work-only plugin settings, work-only bases/templates/scripts, `overlay/` file replacements, and `ik-widgets/extensions/` work extensions.
-- **Widget settings**: shared defaults travel in `ik-widgets/defaults.json`. Each vault's `.obsidian/plugins/ik-widgets/data.json` keeps only the values that differ (owner, scratchpad, archive and skip folders, agent sessions, and any field changed in **Settings -> ik/widgets**), and `apply.sh` never overwrites it. A blank field uses the default.
+- **Widget settings**: the defaults ship inside the `ik-widgets` plugin release. Each vault's `.obsidian/plugins/ik-widgets/data.json` keeps only the values that differ (owner, scratchpad, archive and skip folders, agent sessions, and any field changed in **Settings -> ik/widgets**), and `apply.sh` never overwrites it. A blank field uses the default.
 - **Legacy settings notes (`_/settings/**`)**: no longer shipped or pulled. A vault that still has them keeps them; `apply.sh` never overwrites or prunes them.
 - **Never travels**: `.base` `cardOrders` UI state (stripped on `pull.sh`, preserved on `apply.sh`), `ik-widgets` vault `data.json` and `state/`, widget state (`state.json`), logs (`*.log`), attachments, `.DS_Store`, and `.obsidian/` machine state or community plugin binaries.
 

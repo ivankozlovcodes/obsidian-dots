@@ -1,5 +1,5 @@
 # Portable setup files under _/ (paths relative to _/)
-# Widgets live in the ik-widgets plugin (./ik-widgets), not under _/.
+# Widgets live in the ik-widgets plugin (installed with BRAT), not under _/.
 
 Vault health.md
 
