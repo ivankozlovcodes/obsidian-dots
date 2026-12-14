@@ -23,7 +23,7 @@
       "actions": [
         {
           "type": "command",
-          "command": "quickadd:choice:ae64fc07-8b95-42ef-a08a-cb472ced3b76"
+          "command": "ik-widgets:new-task"
         }
       ]
     },
@@ -40,7 +40,7 @@
       "actions": [
         {
           "type": "command",
-          "command": "quickadd:choice:d1a4b7c2-8e3f-4a91-b2c5-6f8e9d0a1b2c"
+          "command": "ik-widgets:new-project"
         }
       ]
     },
@@ -57,7 +57,7 @@
       "actions": [
         {
           "type": "command",
-          "command": "quickadd:choice:4e8b2c71-6a1d-4f93-9b24-1d7e5a3c8f10"
+          "command": "ik-widgets:new-issue"
         }
       ]
     },
@@ -91,7 +91,7 @@
       "actions": [
         {
           "type": "command",
-          "command": "quickadd:choice:9a4c2e81-7b3d-4f10-8e52-3c6a9d1f4b02"
+          "command": "ik-widgets:jump"
         }
       ]
     },
@@ -108,7 +108,7 @@
       "actions": [
         {
           "type": "command",
-          "command": "quickadd:choice:2c8d4e1f-9a3b-4c5d-8e7f-1a2b3c4d5e6f"
+          "command": "ik-widgets:herdr-open"
         }
       ]
     },
@@ -125,7 +125,7 @@
       "actions": [
         {
           "type": "command",
-          "command": "quickadd:choice:a6f2e8c1-4b7d-4e9a-9c31-8f5d2a1b4e07"
+          "command": "ik-widgets:archive-project"
         }
       ]
     }

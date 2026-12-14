@@ -1,7 +1,15 @@
 {
-  "capturedAt": "2026-12-12T07:16:38.830Z",
+  "capturedAt": "2026-12-14T22:02:15.866Z",
   "items": {
     "obsidian": {
+      "app": {
+        "source": {
+          "kind": "app",
+          "version": "1.15.1"
+        },
+        "capturedAt": "2026-12-10T01:08:45.091Z",
+        "hash": "sha256:09a521a43b4eefc17db8099e6dbc1a33a33aac6bf04a7c6d9e8df63f74c137f3"
+      },
       "appearance": {
         "source": {
           "kind": "app",
@@ -33,14 +41,6 @@
         },
         "capturedAt": "2026-12-12T07:16:38.731Z",
         "hash": "sha256:79afdece209a9ef74d65817e101f2ab6b3b87134af66d1bef229af1bdfad7141"
-      },
-      "app": {
-        "source": {
-          "kind": "app",
-          "version": "1.15.1"
-        },
-        "capturedAt": "2026-12-10T01:08:45.091Z",
-        "hash": "sha256:09a521a43b4eefc17db8099e6dbc1a33a33aac6bf04a7c6d9e8df63f74c137f3"
       },
       "core-plugins": {
         "source": {
@@ -134,25 +134,15 @@
             "bases-chart-views": "Bases Chart Views",
             "force-read-mode": "Force Read Mode",
             "obsidian-style-settings": "Style Settings",
-            "fileclass": "Fileclass"
+            "fileclass": "Fileclass",
+            "obsidian42-brat": "BRAT"
           }
         },
-        "capturedAt": "2026-12-11T01:36:29.703Z",
-        "hash": "sha256:2e2dc7e0786e374e5316216d33908122efadcdad2a535cde9f2040b0fee70d9d"
+        "capturedAt": "2026-12-14T22:02:14.237Z",
+        "hash": "sha256:feb4cd9cb6eae85c0a9ccfd2676af9d6d3b615282ddd2d60b4d878f15f829b39"
       }
     },
     "core": {
-      "properties": {
-        "source": {
-          "kind": "app",
-          "version": "1.15.1"
-        },
-        "display": {
-          "label": "Properties view"
-        },
-        "capturedAt": "2026-12-12T07:16:38.749Z",
-        "hash": "sha256:1ffe7591dfb2f45a99336bc78c8f5acf0168bd643fda473c757c7f69b82ca14a"
-      },
       "backlink": {
         "source": {
           "kind": "app",
@@ -185,6 +175,17 @@
         },
         "capturedAt": "2026-12-08T12:10:09.438Z",
         "hash": "sha256:3e1d61beb4a67767797ccd5ff5a7ea595eb90d886cc80b1a52655ffba2f2aa70"
+      },
+      "properties": {
+        "source": {
+          "kind": "app",
+          "version": "1.15.1"
+        },
+        "display": {
+          "label": "Properties view"
+        },
+        "capturedAt": "2026-12-12T07:16:38.749Z",
+        "hash": "sha256:1ffe7591dfb2f45a99336bc78c8f5acf0168bd643fda473c757c7f69b82ca14a"
       },
       "switcher": {
         "source": {
@@ -232,28 +233,6 @@
       }
     },
     "community": {
-      "iconic": {
-        "source": {
-          "kind": "plugin",
-          "version": "1.1.11"
-        },
-        "display": {
-          "label": "Iconic"
-        },
-        "capturedAt": "2026-12-12T07:16:38.773Z",
-        "hash": "sha256:7313184b24f479111b056f563bc9bb73a2432dcfd436f0a863884d6e89910a6d"
-      },
-      "custom-folder-links": {
-        "source": {
-          "kind": "plugin",
-          "version": "1.0.1"
-        },
-        "display": {
-          "label": "Custom Folder Links"
-        },
-        "capturedAt": "2026-12-08T12:10:09.468Z",
-        "hash": "sha256:cc0a2c7f8a5dd8b85136eec9650619457282b089cf84d50ae5ef9df67a2fc59f"
-      },
       "advanced-canvas": {
         "source": {
           "kind": "plugin",
@@ -286,6 +265,17 @@
         },
         "capturedAt": "2026-12-08T12:10:09.456Z",
         "hash": "sha256:676915c86cbef6abb93b18d69c4a5bc9ea1d7388fbbd04dc36f49c5232d146c8"
+      },
+      "obsidian42-brat": {
+        "source": {
+          "kind": "plugin",
+          "version": "2.2.0"
+        },
+        "display": {
+          "label": "BRAT"
+        },
+        "capturedAt": "2026-12-14T22:02:14.558Z",
+        "hash": "sha256:cda95559b81ad0241bd2ca3bdaa5836c805cd1f42e65c0f83b10907afa5d21d6"
       },
       "dataview": {
         "source": {
@@ -356,6 +346,17 @@
         "capturedAt": "2026-12-08T12:10:09.479Z",
         "hash": "sha256:ec3d30927652956c7d7390da4604c6b533856826f1219b3b6a64fe1b442eb54a"
       },
+      "iconic": {
+        "source": {
+          "kind": "plugin",
+          "version": "1.1.11"
+        },
+        "display": {
+          "label": "Iconic"
+        },
+        "capturedAt": "2026-12-12T07:16:38.773Z",
+        "hash": "sha256:7313184b24f479111b056f563bc9bb73a2432dcfd436f0a863884d6e89910a6d"
+      },
       "inline-review-comment": {
         "source": {
           "kind": "plugin",
@@ -375,8 +376,8 @@
         "display": {
           "label": "Meta Bind"
         },
-        "capturedAt": "2026-12-11T01:22:27.341Z",
-        "hash": "sha256:25a5d76c1b5222a55849998dcc96bb8d4146270b6e07485c325c76dc95307235"
+        "capturedAt": "2026-12-14T22:02:15.207Z",
+        "hash": "sha256:5e29d2695d4ffa8b27eb8dc83d775caba7cf225c75c1af874739d772440b695e"
       },
       "nldates-redux": {
         "source": {
@@ -397,8 +398,8 @@
         "display": {
           "label": "QuickAdd"
         },
-        "capturedAt": "2026-12-11T01:36:29.706Z",
-        "hash": "sha256:1b3e5c034e0c28aa657b4cb58f3ed91e650ca052e6be52f62b38fde821fda84f"
+        "capturedAt": "2026-12-14T22:02:15.532Z",
+        "hash": "sha256:ea733e6caafc80bb18bf99e1df4f551e0c5fe34b6abca46967aff45093f2b0dd"
       },
       "single-choice-property": {
         "source": {
@@ -421,6 +422,17 @@
         },
         "capturedAt": "2026-12-10T09:12:03.475Z",
         "hash": "sha256:78612ea38f05dd9e7d5fd5dd3ea254e263fcf3ee7a106d315569b09dc3831419"
+      },
+      "custom-folder-links": {
+        "source": {
+          "kind": "plugin",
+          "version": "1.0.1"
+        },
+        "display": {
+          "label": "Custom Folder Links"
+        },
+        "capturedAt": "2026-12-08T12:10:09.468Z",
+        "hash": "sha256:cc0a2c7f8a5dd8b85136eec9650619457282b089cf84d50ae5ef9df67a2fc59f"
       },
       "config-sync": {
         "source": {
@@ -498,6 +510,14 @@
         "capturedAt": "2026-12-12T07:16:38.829Z",
         "hash": "sha256:54427be5385fb561716e214447ea544c4cdcbce0389c13086dab867813cd1f13"
       },
+      "setup-scripts": {
+        "source": {
+          "kind": "app",
+          "version": "1.15.1"
+        },
+        "capturedAt": "2026-12-14T22:02:15.866Z",
+        "hash": "sha256:93dce1a1c8d3541268d4c90ac4a6f755d4e95cbfde3d42373d53580da3c76a5b"
+      },
       "setup-graph-preset-default": {
         "source": {
           "kind": "app",
@@ -506,22 +526,6 @@
         "capturedAt": "2026-12-12T07:16:38.830Z",
         "hash": "sha256:af72f78774138d7cf080ae7b327287e2625e25cc6d78e5809e36930da392e0e1"
       },
-      "setup-graph-presets": {
-        "source": {
-          "kind": "app",
-          "version": "1.15.1"
-        },
-        "capturedAt": "2026-12-11T01:22:27.382Z",
-        "hash": "sha256:56d60b764e83b9e8194c3993a379053021f2f6d02560a656caf44a52730e85e1"
-      },
-      "setup-scripts": {
-        "source": {
-          "kind": "app",
-          "version": "1.15.1"
-        },
-        "capturedAt": "2026-12-10T05:43:15.833Z",
-        "hash": "sha256:4f8a24c38804971f052b54c9ad5061885637cb7935cf3b1b1bbe6d2f7b7083ec"
-      },
       "setup-tasks": {
         "source": {
           "kind": "app",
@@ -529,6 +533,22 @@
         },
         "capturedAt": "2026-12-08T12:10:09.623Z",
         "hash": "sha256:c64e9d51847a9c038f9de245a7a6ffb54f452f579fc44c16c863fb53ed61128a"
+      },
+      "code-inline-vars": {
+        "source": {
+          "kind": "plugin",
+          "version": "0.1.0"
+        },
+        "capturedAt": "2026-12-08T12:10:09.684Z",
+        "hash": "sha256:25c7f9fe6952b67ff7e4c625d1a71cfda0abbebd984a1a7cbdddea87a21aee7f"
+      },
+      "code-graph-presets": {
+        "source": {
+          "kind": "plugin",
+          "version": "0.11.2"
+        },
+        "capturedAt": "2026-12-11T01:22:27.425Z",
+        "hash": "sha256:2d61dc202b1cad1052cc05698ecb70933648f30c8f894f51909b3af58207ee32"
       },
       "ikw-main-js": {
         "source": {
@@ -629,21 +649,13 @@
         "capturedAt": "2026-12-10T05:43:15.835Z",
         "hash": "sha256:02832ce7d92d6be4842c0c36dea70f34fcff44bcd49629b0f7e0ca1570f5941d"
       },
-      "code-inline-vars": {
+      "setup-graph-presets": {
         "source": {
-          "kind": "plugin",
-          "version": "0.1.0"
+          "kind": "app",
+          "version": "1.15.1"
         },
-        "capturedAt": "2026-12-08T12:10:09.684Z",
-        "hash": "sha256:25c7f9fe6952b67ff7e4c625d1a71cfda0abbebd984a1a7cbdddea87a21aee7f"
-      },
-      "code-graph-presets": {
-        "source": {
-          "kind": "plugin",
-          "version": "0.11.2"
-        },
-        "capturedAt": "2026-12-11T01:22:27.425Z",
-        "hash": "sha256:2d61dc202b1cad1052cc05698ecb70933648f30c8f894f51909b3af58207ee32"
+        "capturedAt": "2026-12-11T01:22:27.382Z",
+        "hash": "sha256:56d60b764e83b9e8194c3993a379053021f2f6d02560a656caf44a52730e85e1"
       },
       "setup-tasks-base": {
         "source": {
