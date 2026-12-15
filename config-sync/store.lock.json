@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-15T01:26:48.960Z",
+  "capturedAt": "2026-12-15T21:29:20.325Z",
   "items": {
     "obsidian": {
       "app": {
@@ -31,8 +31,8 @@
           "kind": "app",
           "version": "1.15.1"
         },
-        "capturedAt": "2026-12-12T07:16:38.715Z",
-        "hash": "sha256:5459b4f7f0c17996f798c266a49b544b2649107e0f86df56306b5eebb9cf800b"
+        "capturedAt": "2026-12-15T21:29:20.325Z",
+        "hash": "sha256:182aff591cd05ee4ace5450376b1b256c3003af3ef2cd02fd39d26128a29dee8"
       },
       "hotkeys": {
         "source": {
@@ -431,8 +431,8 @@
         "display": {
           "label": "Tasks"
         },
-        "capturedAt": "2026-12-10T09:12:03.475Z",
-        "hash": "sha256:78612ea38f05dd9e7d5fd5dd3ea254e263fcf3ee7a106d315569b09dc3831419"
+        "capturedAt": "2026-12-15T18:46:33.378Z",
+        "hash": "sha256:0fc6fecf740651bc5d5ef081bb8e941991abe31677ac85efdeca84a2f8157b58"
       },
       "custom-folder-links": {
         "source": {

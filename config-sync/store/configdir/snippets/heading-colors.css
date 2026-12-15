@@ -140,9 +140,9 @@ a.linkified:hover,
   color: color-mix(in srgb, var(--color-blue) 78%, var(--text-normal));
 }
 
-/* Inline code (green, leaving fenced code block syntax highlighting untouched) */
+/* Inline code (khaki text on the theme's code chip; fenced code blocks untouched) */
 .markdown-rendered :not(pre) > code,
 .markdown-source-view.mod-cm6 .cm-inline-code:not(.cm-formatting) {
-  color: var(--color-green);
-  background-color: color-mix(in srgb, var(--color-green) 10%, var(--background-secondary));
+  color: #C9BC98;
+  background-color: var(--code-background);
 }

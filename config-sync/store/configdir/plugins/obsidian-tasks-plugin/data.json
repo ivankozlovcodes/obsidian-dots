@@ -80,7 +80,7 @@
     "cancelled": true
   },
   "dismissedNotices": {
-    "live-preview-callout-warning": false
+    "live-preview-callout-warning": true
   },
   "debugSettings": {
     "ignoreSortInstructions": false,
