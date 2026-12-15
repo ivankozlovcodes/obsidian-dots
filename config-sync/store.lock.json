@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-14T22:02:15.866Z",
+  "capturedAt": "2026-12-15T01:26:48.960Z",
   "items": {
     "obsidian": {
       "app": {
@@ -411,6 +411,17 @@
         },
         "capturedAt": "2026-12-08T12:10:09.555Z",
         "hash": "sha256:e17c55590431e2463c85bab30cdb2f9df4f306ecba4c5c1f6e93dfceb15c87c7"
+      },
+      "obsidian-style-settings": {
+        "source": {
+          "kind": "plugin",
+          "version": "1.0.9"
+        },
+        "display": {
+          "label": "Style Settings"
+        },
+        "capturedAt": "2026-12-15T01:26:48.960Z",
+        "hash": "sha256:81530ef5c2bef6f8670fa8b40a6cbe44b119c08ce07c272cd80ddcbaf933df26"
       },
       "obsidian-tasks-plugin": {
         "source": {
