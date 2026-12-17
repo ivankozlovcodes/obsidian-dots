@@ -8,8 +8,13 @@ scheduled: ""
 est: ""
 created: <% tp.date.now("YYYY-MM-DD") %>
 creator: <% "human" %>
+modifier: ""
+assignee: ""
+reviewer: ""
+completed: ""
 project: ""
-blocker: ""
+blocker: []
+cls: []
 description: ""
 tags: []
 ---
@@ -17,7 +22,7 @@ tags: []
 <% tp.file.cursor() %>
 
 # Waiting on
-None. Fill the blocker frontmatter field whenever human approval or an external decision is required.
+None. Fill the blocker field when the task waits on something outside. Tag the task `#needs-human-review` and say here in one line what is asked when it needs the human.
 
 # Next steps
 1. First concrete step.

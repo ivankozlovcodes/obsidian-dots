@@ -13,6 +13,7 @@ filters:
     - '!file.path.contains("/openspec/")'
     - '!file.path.contains("/feedback/")'
     - '!file.name.startsWith("(T)")'
+    - type != "task"
     - '!file.name.startsWith("(F)")'
     - file.basename != "GEMINI"
     - file.basename != "AGENTS"
@@ -116,11 +117,10 @@ views:
       - created
       - description
       - file.mtime
+      - creator
     sort:
       - property: file.mtime
         direction: ASC
     columnSize:
       file.name: 380
       note.description: 420
-  - type: table
-    name: View

@@ -7,6 +7,7 @@ filters:
     - file.basename != "GEMINI"
     - or:
         - file.name.startsWith("(T)")
+        - type == "task"
         - file.path.contains("/tasks/")
 properties:
   file.name:

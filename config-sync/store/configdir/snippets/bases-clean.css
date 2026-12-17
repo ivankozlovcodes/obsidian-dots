@@ -321,12 +321,14 @@
   --bd-s-backlog: var(--color-yellow);
   --bd-s-todo: var(--color-blue);
   --bd-s-progress: var(--color-orange);
+  --bd-s-review: var(--color-purple);
   --bd-s-blocked: var(--color-red);
   --bd-s-done: var(--color-green);
 }
 .bases-clean :is(.s-backlog) { --bd-c: var(--bd-s-backlog); }
 .bases-clean :is(.s-todo) { --bd-c: var(--bd-s-todo); }
 .bases-clean :is(.s-progress) { --bd-c: var(--bd-s-progress); }
+.bases-clean :is(.s-review) { --bd-c: var(--bd-s-review); }
 .bases-clean :is(.s-blocked) { --bd-c: var(--bd-s-blocked); }
 .bases-clean :is(.s-done) { --bd-c: var(--bd-s-done); }
 .bases-clean :is(.s-muted) { --bd-c: var(--text-faint); }

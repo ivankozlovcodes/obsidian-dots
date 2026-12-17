@@ -14,10 +14,10 @@ filters:
             - file.inFolder("projects")
             - file.folder == "projects/" + file.basename
 formulas:
-  tasks: file.backlinks.filter((value.asFile().name.startsWith("(T)") || value.asFile().path.contains("/tasks/")) && (value.asFile().folder == file.folder + "/tasks" || list(value.asFile().properties.project).contains(file.asLink())) && !value.asFile().inFolder("archive") && !value.asFile().inFolder("archived") && !value.asFile().inFolder("90-archives") && !value.asFile().inFolder(".trash") && !value.asFile().inFolder("80-ai") && !value.asFile().path.contains("/.artifacts/") && value.asFile().basename != "GEMINI")
+  tasks: file.backlinks.filter((value.asFile().properties.type == "task" || value.asFile().path.contains("/tasks/")) && (value.asFile().folder == file.folder + "/tasks" || list(value.asFile().properties.project).contains(file.asLink())) && !value.asFile().inFolder("archive") && !value.asFile().inFolder("archived") && !value.asFile().inFolder("90-archives") && !value.asFile().inFolder(".trash") && !value.asFile().inFolder("80-ai") && !value.asFile().path.contains("/.artifacts/") && value.asFile().basename != "GEMINI")
   total_tasks: formula.tasks.length
   done_tasks: formula.tasks.filter(value.asFile().properties.status == "Done").length
-  review_tasks: formula.tasks.filter(value.asFile().properties.status == "Blocked").length
+  review_tasks: formula.tasks.filter(value.asFile().properties.status == "Review").length
   open_tasks: formula.tasks.filter(value.asFile().properties.status != "Done" && value.asFile().properties.status != "Cancelled").length
   progress: if(formula.total_tasks > 0, (formula.done_tasks / formula.total_tasks * 100).round(1), "")
 properties:

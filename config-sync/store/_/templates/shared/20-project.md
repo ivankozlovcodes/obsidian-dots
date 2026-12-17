@@ -36,7 +36,7 @@ cockpit-header
 # Notes
 > [!grid|1]
 > > [!cell|notitle h300 toolbar] Project Notes
-> > ![[_/bases/shared/Notes.base#Project Notes]]
+> > ![[_/bases/shared/Project Notes.base#Project Notes]]
 
 > [!fold]- Done tasks
 > > [!grid|1]

@@ -1,41 +1,26 @@
 filters:
   and:
+    - file.inFolder("01-daily")
     - file.ext == "md"
-    - or:
-        - file.mtime.format("YYYY-MM-DD") == this.file.basename
-        - if(note["Date"].isEmpty(), "", date(note["Date"]).format("YYYY-MM-DD")) == this.file.basename
-    - file.path != this.file.path
-    - '!file.inFolder(".trash")'
+    - /^\d{4}-\d{2}-\d{2}$/.matches(file.basename)
+    - /\/\d{4}$/.matches(file.folder)
 properties:
   file.name:
-    displayName: Note
+    displayName: Date
   file.folder:
     displayName: Folder
-  note.status:
-    displayName: Status
   file.mtime:
     displayName: Modified
 views:
   - type: table
-    name: Modified
+    name: All Daily Notes
     order:
       - file.name
       - file.folder
-      - status
       - file.mtime
     sort:
-      - property: file.mtime
+      - property: file.name
         direction: DESC
-  - type: table
-    name: Modified Human Only
-    filters:
-      not:
-        - file.inFolder("80-ai")
-    order:
-      - file.name
-      - file.folder
-      - creator
-      - file.mtime
-    sort:
-      - property: file.mtime
-        direction: DESC
+    columnSize:
+      file.name: 180
+      file.folder: 180

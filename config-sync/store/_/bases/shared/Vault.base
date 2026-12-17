@@ -7,9 +7,31 @@ formulas:
 properties:
   formula.one:
     displayName: Notes modified
+  file.name:
+    displayName: Note
+  file.folder:
+    displayName: Folder
+  note.status:
+    displayName: Status
+  note.governs:
+    displayName: Governs
+  note.agent-create:
+    displayName: Create
+  note.agent-read:
+    displayName: Read
+  note.agent-update:
+    displayName: Update
+  note.agent-delete:
+    displayName: Delete
+  note.description:
+    displayName: Description
+  file.mtime:
+    displayName: Modified
 views:
   - type: life-tracker
     name: Activity
+    order:
+      - formula.one
     dateAnchorProperty: file.mtime
     granularity: daily
     timeFrame: last-90-days
@@ -19,8 +41,6 @@ views:
     heatmapShowMonthLabels: true
     heatmapShowDayLabels: true
     heatmapShowStreaks: true
-    order:
-      - formula.one
     columnConfigs:
       formula.one:
         - id: activity-all--green
@@ -36,6 +56,8 @@ views:
       and:
         - or:
             - file.inFolder("00-inbox")
+    order:
+      - formula.one
     dateAnchorProperty: file.mtime
     granularity: daily
     timeFrame: last-90-days
@@ -45,8 +67,6 @@ views:
     heatmapShowMonthLabels: true
     heatmapShowDayLabels: true
     heatmapShowStreaks: true
-    order:
-      - formula.one
     columnConfigs:
       formula.one:
         - id: activity-inbox--purple
@@ -62,6 +82,8 @@ views:
       and:
         - or:
             - file.inFolder("wiki")
+    order:
+      - formula.one
     dateAnchorProperty: file.mtime
     granularity: daily
     timeFrame: last-90-days
@@ -71,8 +93,6 @@ views:
     heatmapShowMonthLabels: true
     heatmapShowDayLabels: true
     heatmapShowStreaks: true
-    order:
-      - formula.one
     columnConfigs:
       formula.one:
         - id: activity-wiki--blue
@@ -88,6 +108,8 @@ views:
       and:
         - or:
             - file.inFolder("80-ai")
+    order:
+      - formula.one
     dateAnchorProperty: file.mtime
     granularity: daily
     timeFrame: last-90-days
@@ -97,8 +119,6 @@ views:
     heatmapShowMonthLabels: true
     heatmapShowDayLabels: true
     heatmapShowStreaks: true
-    order:
-      - formula.one
     columnConfigs:
       formula.one:
         - id: activity-ai--cyan
@@ -117,6 +137,8 @@ views:
             - file.inFolder("20-projects")
             - file.inFolder("projects")
             - file.inFolder("10-areas")
+    order:
+      - formula.one
     dateAnchorProperty: file.mtime
     granularity: daily
     timeFrame: last-90-days
@@ -126,8 +148,6 @@ views:
     heatmapShowMonthLabels: true
     heatmapShowDayLabels: true
     heatmapShowStreaks: true
-    order:
-      - formula.one
     columnConfigs:
       formula.one:
         - id: activity-work--orange
@@ -143,6 +163,8 @@ views:
       and:
         - or:
             - file.inFolder("90-archives")
+    order:
+      - formula.one
     dateAnchorProperty: file.mtime
     granularity: daily
     timeFrame: last-90-days
@@ -152,8 +174,6 @@ views:
     heatmapShowMonthLabels: true
     heatmapShowDayLabels: true
     heatmapShowStreaks: true
-    order:
-      - formula.one
     columnConfigs:
       formula.one:
         - id: activity-archives--yellow
@@ -168,6 +188,8 @@ views:
     filters:
       and:
         - file.inFolder(this.file.folder)
+    order:
+      - formula.one
     dateAnchorProperty: file.mtime
     granularity: daily
     timeFrame: last-90-days
@@ -177,8 +199,6 @@ views:
     heatmapShowMonthLabels: true
     heatmapShowDayLabels: true
     heatmapShowStreaks: true
-    order:
-      - formula.one
     columnConfigs:
       formula.one:
         - id: activity-project--blue
@@ -188,3 +208,121 @@ views:
           colorScheme: green
           aggregationMethod: sum
           configuredAt: 1796776800300
+  - type: table
+    name: Needs me
+    filters:
+      and:
+        - file.hasTag("needs-human-review")
+        - status != "Done"
+        - status != "Cancelled"
+        - '!file.inFolder("_")'
+        - '!file.inFolder("90-archives")'
+    order:
+      - file.name
+      - type
+      - status
+      - file.folder
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC
+    columnSize:
+      file.name: 380
+  - type: list
+    name: Needs me (list)
+    filters:
+      and:
+        - file.hasTag("needs-human-review")
+        - status == "Review"
+        - status != "Done"
+        - status != "Cancelled"
+        - '!file.inFolder("_")'
+        - '!file.inFolder("90-archives")'
+    order:
+      - file.name
+    sort:
+      - property: file.mtime
+        direction: DESC
+  - type: table
+    name: Active AGENTS
+    filters:
+      and:
+        - file.basename == "AGENTS"
+        - '!file.inFolder("90-archives")'
+        - '!file.inFolder("archive")'
+        - '!file.inFolder("archived")'
+        - '!file.inFolder("80-ai")'
+    order:
+      - file.folder
+      - file.name
+      - governs
+      - agent-create
+      - agent-read
+      - agent-update
+      - agent-delete
+      - description
+      - file.mtime
+    sort:
+      - property: agent-create
+        direction: DESC
+      - property: file.folder
+        direction: ASC
+    columnSize:
+      file.folder: 180
+      file.name: 120
+      note.governs: 140
+      note.description: 380
+  - type: table
+    name: All AGENTS
+    filters:
+      and:
+        - file.basename == "AGENTS"
+        - '!file.inFolder("90-archives")'
+        - '!file.inFolder("archive")'
+        - '!file.inFolder("archived")'
+    order:
+      - file.folder
+      - file.name
+      - governs
+      - description
+      - file.mtime
+    sort:
+      - property: file.folder
+        direction: ASC
+    columnSize:
+      file.folder: 220
+      file.name: 120
+      note.description: 380
+  - type: table
+    name: Modified
+    filters:
+      and:
+        - or:
+            - file.mtime.format("YYYY-MM-DD") == this.file.basename
+            - if(note["Date"].isEmpty(), "", date(note["Date"]).format("YYYY-MM-DD")) == this.file.basename
+        - file.path != this.file.path
+    order:
+      - file.name
+      - file.folder
+      - status
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC
+  - type: table
+    name: Modified Human Only
+    filters:
+      and:
+        - or:
+            - file.mtime.format("YYYY-MM-DD") == this.file.basename
+            - if(note["Date"].isEmpty(), "", date(note["Date"]).format("YYYY-MM-DD")) == this.file.basename
+        - file.path != this.file.path
+        - '!file.inFolder("80-ai")'
+    order:
+      - file.name
+      - file.folder
+      - creator
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC
