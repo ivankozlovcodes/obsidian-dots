@@ -1,7 +1,88 @@
 {
-  "capturedAt": "2026-12-17T00:23:01.160Z",
+  "capturedAt": "2026-12-17T19:54:50.549Z",
   "items": {
     "obsidian": {
+      "app": {
+        "source": {
+          "kind": "app",
+          "version": "1.15.1"
+        },
+        "capturedAt": "2026-12-17T19:54:29.282Z",
+        "hash": "sha256:8e8468e2335756cf51ebb9edf5323907a1fecc4722fb88c56d7167e49de34ce9"
+      },
+      "appearance": {
+        "source": {
+          "kind": "app",
+          "version": "1.15.1"
+        },
+        "capturedAt": "2026-12-17T19:54:29.670Z",
+        "hash": "sha256:3a1f10b4a54b2b2639ff566d7aaba806cb7e5eb4633293eb12410b506432a9ba"
+      },
+      "appearance/snippets": {
+        "source": {
+          "kind": "app",
+          "version": "1.15.1"
+        },
+        "capturedAt": "2026-12-17T19:54:50.482Z",
+        "hash": "sha256:4d64cd2a0d4aa93be6a4af467bd44416239d81a1027692c81a5fd321a92a13cc"
+      },
+      "community-plugins": {
+        "source": {
+          "kind": "app",
+          "version": "1.15.1"
+        },
+        "display": {
+          "elements": {
+            "obsidian-tasks-plugin": "Tasks",
+            "dataview": "Dataview",
+            "obsidian-kanban": "Kanban",
+            "templater-obsidian": "Templater",
+            "homepage": "Homepage",
+            "linkify": "Linkify",
+            "buttons": "Buttons",
+            "better-inline-fields": "Better Inline Fields",
+            "mehrmaid": "Mehrmaid",
+            "mermaid-view": "Mermaid View",
+            "editor-width-slider": "Editor Width Slider",
+            "nldates-redux": "Natural Language Dates Redux",
+            "obsidian-graph-presets": "Graph Presets",
+            "copy-inline-code": "Copy Inline Code",
+            "drift": "Drift",
+            "syncscroll": "SyncScroll",
+            "better-backlinks": "Better Backlinks",
+            "advanced-canvas": "Advanced Canvas",
+            "obsidian-footnotes": "Footnote Shortcut",
+            "qmd-search": "QMD Semantic Search",
+            "inline-vars": "Inline Vars",
+            "kanban-bases-view": "Kanban Bases View",
+            "obsidian-columns": "Columns",
+            "single-choice-property": "Single Choice Property",
+            "bases-toolbox": "Bases Toolbox",
+            "folders2graph": "Folders to Graph",
+            "file-undo": "File Undo",
+            "quickadd": "QuickAdd",
+            "iconic": "Iconic",
+            "ik-widgets": "ik/widgets",
+            "drag-n-drop-lines": "Drag and Drop Lines",
+            "rebuild-vault-index": "Rebuild Vault Index",
+            "easy-copy": "Easy Copy",
+            "obsidian-meta-bind-plugin": "Meta Bind",
+            "contribution-graph": "Contribution Graph",
+            "tasks-map": "Tasks Map",
+            "folder-links": "Folder Links",
+            "config-sync": "Config Sync",
+            "life-tracker": "Life Tracker",
+            "bases-chart-views": "Bases Chart Views",
+            "force-read-mode": "Force Read Mode",
+            "obsidian-style-settings": "Style Settings",
+            "fileclass": "Fileclass",
+            "obsidian42-brat": "BRAT",
+            "sidemark": "Sidemark"
+          }
+        },
+        "capturedAt": "2026-12-17T19:54:50.488Z",
+        "hash": "sha256:47fdba557a7cdd251b04e2a7a428bab51889eac86ab509d9da8da54d9eadefde"
+      },
       "appearance/themes": {
         "source": {
           "kind": "app",
@@ -9,30 +90,6 @@
         },
         "capturedAt": "2026-12-08T12:10:09.392Z",
         "hash": "sha256:1831fa1bd1a9d81fe6c18318252c9e35875e3acf17b3cf46aedfd2e6458b1230"
-      },
-      "appearance/snippets": {
-        "source": {
-          "kind": "app",
-          "version": "1.15.1"
-        },
-        "capturedAt": "2026-12-16T23:49:56.875Z",
-        "hash": "sha256:babc531ea07a5c307c9ce36f4aa3728c5082185ac35d4d0ad09113697dfe521b"
-      },
-      "app": {
-        "source": {
-          "kind": "app",
-          "version": "1.15.1"
-        },
-        "capturedAt": "2026-12-10T01:08:45.091Z",
-        "hash": "sha256:09a521a43b4eefc17db8099e6dbc1a33a33aac6bf04a7c6d9e8df63f74c137f3"
-      },
-      "appearance": {
-        "source": {
-          "kind": "app",
-          "version": "1.15.1"
-        },
-        "capturedAt": "2026-12-12T07:16:38.687Z",
-        "hash": "sha256:34193e11fc5a3f978c03588164e7a79ad5b2fed1806d29c9aa834e88ac5c2cbf"
       },
       "hotkeys": {
         "source": {
@@ -83,66 +140,20 @@
         },
         "capturedAt": "2026-12-11T01:22:27.325Z",
         "hash": "sha256:5e24686c157e5c6270468f2fce1167a0d4952aa200efdac8740268df72ae1988"
-      },
-      "community-plugins": {
-        "source": {
-          "kind": "app",
-          "version": "1.15.1"
-        },
-        "display": {
-          "elements": {
-            "obsidian-tasks-plugin": "Tasks",
-            "dataview": "Dataview",
-            "obsidian-kanban": "Kanban",
-            "templater-obsidian": "Templater",
-            "homepage": "Homepage",
-            "linkify": "Linkify",
-            "buttons": "Buttons",
-            "better-inline-fields": "Better Inline Fields",
-            "mehrmaid": "Mehrmaid",
-            "mermaid-view": "Mermaid View",
-            "editor-width-slider": "Editor Width Slider",
-            "nldates-redux": "Natural Language Dates Redux",
-            "obsidian-graph-presets": "Graph Presets",
-            "copy-inline-code": "Copy Inline Code",
-            "drift": "Drift",
-            "syncscroll": "SyncScroll",
-            "better-backlinks": "Better Backlinks",
-            "advanced-canvas": "Advanced Canvas",
-            "obsidian-footnotes": "Footnote Shortcut",
-            "qmd-search": "QMD Semantic Search",
-            "inline-vars": "Inline Vars",
-            "kanban-bases-view": "Kanban Bases View",
-            "obsidian-columns": "Columns",
-            "single-choice-property": "Single Choice Property",
-            "bases-toolbox": "Bases Toolbox",
-            "folders2graph": "Folders to Graph",
-            "file-undo": "File Undo",
-            "inline-review-comment": "Inline Review Comments",
-            "quickadd": "QuickAdd",
-            "iconic": "Iconic",
-            "ik-widgets": "ik/widgets",
-            "drag-n-drop-lines": "Drag and Drop Lines",
-            "rebuild-vault-index": "Rebuild Vault Index",
-            "easy-copy": "Easy Copy",
-            "obsidian-meta-bind-plugin": "Meta Bind",
-            "contribution-graph": "Contribution Graph",
-            "tasks-map": "Tasks Map",
-            "folder-links": "Folder Links",
-            "config-sync": "Config Sync",
-            "life-tracker": "Life Tracker",
-            "bases-chart-views": "Bases Chart Views",
-            "force-read-mode": "Force Read Mode",
-            "obsidian-style-settings": "Style Settings",
-            "fileclass": "Fileclass",
-            "obsidian42-brat": "BRAT"
-          }
-        },
-        "capturedAt": "2026-12-14T22:02:14.237Z",
-        "hash": "sha256:feb4cd9cb6eae85c0a9ccfd2676af9d6d3b615282ddd2d60b4d878f15f829b39"
       }
     },
     "community": {
+      "sidemark": {
+        "source": {
+          "kind": "plugin",
+          "version": "1.7.0"
+        },
+        "display": {
+          "label": "Sidemark"
+        },
+        "capturedAt": "2026-12-17T19:54:50.549Z",
+        "hash": "sha256:8976a9fb5b016392233694d221e990ac6a2566992b22d2ce508f0df54bd01e3d"
+      },
       "custom-folder-links": {
         "source": {
           "kind": "plugin",
@@ -415,30 +426,6 @@
       }
     },
     "custom": {
-      "setup-bases": {
-        "source": {
-          "kind": "app",
-          "version": "1.15.1"
-        },
-        "capturedAt": "2026-12-17T00:23:01.156Z",
-        "hash": "sha256:f8b455bebacc8d318c80e0e43386ac8c0b77a52a1054fcc5d0bea2935aaadf8d"
-      },
-      "setup-graph-preset-default": {
-        "source": {
-          "kind": "app",
-          "version": "1.15.1"
-        },
-        "capturedAt": "2026-12-17T00:23:01.158Z",
-        "hash": "sha256:7afc4df86a4e57064b8ee2e9e50ced8733c74d8652eae4ba06c317d7283e116f"
-      },
-      "setup-graph-preset-agent-sessions": {
-        "source": {
-          "kind": "app",
-          "version": "1.15.1"
-        },
-        "capturedAt": "2026-12-17T00:23:01.160Z",
-        "hash": "sha256:192fab2cc9aa7a0282d2c9bd36e8626e7c411115752ce9878984862c623f8bca"
-      },
       "ikw-main-js": {
         "source": {
           "kind": "plugin",
@@ -545,6 +532,30 @@
         },
         "capturedAt": "2026-12-11T01:22:27.382Z",
         "hash": "sha256:56d60b764e83b9e8194c3993a379053021f2f6d02560a656caf44a52730e85e1"
+      },
+      "setup-bases": {
+        "source": {
+          "kind": "app",
+          "version": "1.15.1"
+        },
+        "capturedAt": "2026-12-17T00:23:01.156Z",
+        "hash": "sha256:f8b455bebacc8d318c80e0e43386ac8c0b77a52a1054fcc5d0bea2935aaadf8d"
+      },
+      "setup-graph-preset-default": {
+        "source": {
+          "kind": "app",
+          "version": "1.15.1"
+        },
+        "capturedAt": "2026-12-17T00:23:01.158Z",
+        "hash": "sha256:7afc4df86a4e57064b8ee2e9e50ced8733c74d8652eae4ba06c317d7283e116f"
+      },
+      "setup-graph-preset-agent-sessions": {
+        "source": {
+          "kind": "app",
+          "version": "1.15.1"
+        },
+        "capturedAt": "2026-12-17T00:23:01.160Z",
+        "hash": "sha256:192fab2cc9aa7a0282d2c9bd36e8626e7c411115752ce9878984862c623f8bca"
       },
       "setup-templates": {
         "source": {

@@ -26,7 +26,6 @@
   "bases-toolbox",
   "folders2graph",
   "file-undo",
-  "inline-review-comment",
   "quickadd",
   "iconic",
   "ik-widgets",
@@ -43,5 +42,6 @@
   "force-read-mode",
   "obsidian-style-settings",
   "fileclass",
-  "obsidian42-brat"
+  "obsidian42-brat",
+  "sidemark"
 ]

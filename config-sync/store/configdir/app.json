@@ -24,6 +24,7 @@
   "userIgnoreFilters": [
     "conv/",
     "82-audit/",
-    "issues/"
+    "issues/",
+    "/\\.review\\.yaml$/"
   ]
 }

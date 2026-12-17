@@ -1,0 +1,14 @@
+{
+  "highlightColor": "#ffd54a",
+  "highlightOpacity": 30,
+  "colorAuthorNames": true,
+  "showResolvedByDefault": true,
+  "resolveBehavior": "keep",
+  "sidebarSortOrder": "document",
+  "submitShortcut": "enter",
+  "timestampDisplay": "full",
+  "confirmDestructiveActions": true,
+  "authorColorOverrides": {},
+  "showSuggestionsInline": true,
+  "sidebarAdded": true
+}

@@ -1,0 +1,4 @@
+/* Hide Sidemark MRSF .review.yaml sidecars from File Explorer when "Detect all file extensions" is enabled. */
+.nav-file:has(> .nav-file-title[data-path$=".review.yaml"]) {
+  display: none;
+}
