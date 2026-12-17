@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-17T00:14:45.283Z",
+  "capturedAt": "2026-12-17T00:23:01.160Z",
   "items": {
     "obsidian": {
       "appearance/themes": {
@@ -420,16 +420,24 @@
           "kind": "app",
           "version": "1.15.1"
         },
-        "capturedAt": "2026-12-17T00:14:45.269Z",
-        "hash": "sha256:a5247e7fef874f239bacf9038712d0b24433fc66b7f0901e0e342b8aaeb0db43"
+        "capturedAt": "2026-12-17T00:23:01.156Z",
+        "hash": "sha256:f8b455bebacc8d318c80e0e43386ac8c0b77a52a1054fcc5d0bea2935aaadf8d"
       },
-      "setup-templates": {
+      "setup-graph-preset-default": {
         "source": {
           "kind": "app",
           "version": "1.15.1"
         },
-        "capturedAt": "2026-12-17T00:14:45.283Z",
-        "hash": "sha256:70c54182958a8b852d4cca5f636d442d0005a0641d31267aed1ed0eb25b5b445"
+        "capturedAt": "2026-12-17T00:23:01.158Z",
+        "hash": "sha256:7afc4df86a4e57064b8ee2e9e50ced8733c74d8652eae4ba06c317d7283e116f"
+      },
+      "setup-graph-preset-agent-sessions": {
+        "source": {
+          "kind": "app",
+          "version": "1.15.1"
+        },
+        "capturedAt": "2026-12-17T00:23:01.160Z",
+        "hash": "sha256:192fab2cc9aa7a0282d2c9bd36e8626e7c411115752ce9878984862c623f8bca"
       },
       "ikw-main-js": {
         "source": {
@@ -538,6 +546,14 @@
         "capturedAt": "2026-12-11T01:22:27.382Z",
         "hash": "sha256:56d60b764e83b9e8194c3993a379053021f2f6d02560a656caf44a52730e85e1"
       },
+      "setup-templates": {
+        "source": {
+          "kind": "app",
+          "version": "1.15.1"
+        },
+        "capturedAt": "2026-12-17T00:14:45.283Z",
+        "hash": "sha256:70c54182958a8b852d4cca5f636d442d0005a0641d31267aed1ed0eb25b5b445"
+      },
       "setup-scripts": {
         "source": {
           "kind": "app",
@@ -545,14 +561,6 @@
         },
         "capturedAt": "2026-12-14T22:02:15.866Z",
         "hash": "sha256:93dce1a1c8d3541268d4c90ac4a6f755d4e95cbfde3d42373d53580da3c76a5b"
-      },
-      "setup-graph-preset-default": {
-        "source": {
-          "kind": "app",
-          "version": "1.15.1"
-        },
-        "capturedAt": "2026-12-12T07:16:38.830Z",
-        "hash": "sha256:af72f78774138d7cf080ae7b327287e2625e25cc6d78e5809e36930da392e0e1"
       },
       "setup-tasks": {
         "source": {

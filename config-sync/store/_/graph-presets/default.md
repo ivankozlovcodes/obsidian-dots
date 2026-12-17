@@ -6,7 +6,7 @@ graph-presets-plugin: basic
 ---
 ```yaml:graph-preset
 collapse-filter: false
-search: -file:log -file:index -file:README
+search: -file:log -file:index -file:README -path:80-ai/sessions
 showTags: false
 showAttachments: false
 hideUnresolved: true

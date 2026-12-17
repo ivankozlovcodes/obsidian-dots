@@ -1,0 +1,127 @@
+filters:
+  and:
+    - file.ext == "md"
+    - file.inFolder("80-ai/sessions")
+    - type == "agent-session"
+formulas:
+  session_link: link(file.path, if(title, title, file.basename.slice(0, 8)))
+  writes_count: list(writes).length
+  reads_count: list(reads).length
+  skills_count: list(skills).length
+  role: if(list(writes).contains(this.file.asLink()), "wrote", if(list(skills).contains(this.file.asLink()), "used skill", if(list(reads).contains(this.file.asLink()), "read", "")))
+properties:
+  formula.session_link:
+    displayName: Session
+  formula.role:
+    displayName: Access
+  formula.writes_count:
+    displayName: Writes
+  formula.reads_count:
+    displayName: Reads
+  formula.skills_count:
+    displayName: Skills
+  note.updated:
+    displayName: Updated
+  note.machine:
+    displayName: Machine
+  note.model:
+    displayName: Model
+  note.writes:
+    displayName: Written notes
+  note.reads:
+    displayName: Read notes
+  note.skills:
+    displayName: Vault skills
+views:
+  - type: table
+    name: All sessions
+    order:
+      - formula.session_link
+      - updated
+      - machine
+      - model
+      - formula.writes_count
+      - formula.reads_count
+      - formula.skills_count
+      - skills
+    sort:
+      - property: updated
+        direction: DESC
+    columnSize:
+      formula.session_link: 340
+      note.updated: 135
+      note.machine: 130
+      note.model: 170
+  - type: table
+    name: Sessions for this note
+    filters:
+      or:
+        - list(writes).contains(this.file.asLink())
+        - list(reads).contains(this.file.asLink())
+        - list(skills).contains(this.file.asLink())
+    order:
+      - formula.session_link
+      - formula.role
+      - updated
+      - machine
+      - model
+      - skills
+    sort:
+      - property: updated
+        direction: DESC
+    columnSize:
+      formula.session_link: 340
+      formula.role: 95
+      note.updated: 135
+  - type: table
+    name: Sessions using this skill
+    filters:
+      and:
+        - list(skills).contains(this.file.asLink())
+    order:
+      - formula.session_link
+      - updated
+      - machine
+      - model
+      - writes
+      - reads
+    sort:
+      - property: updated
+        direction: DESC
+    columnSize:
+      formula.session_link: 320
+      note.writes: 360
+  - type: table
+    name: Recent writes
+    filters:
+      and:
+        - list(writes).length > 0
+    order:
+      - formula.session_link
+      - updated
+      - machine
+      - writes
+      - skills
+    sort:
+      - property: updated
+        direction: DESC
+    columnSize:
+      formula.session_link: 300
+      note.writes: 380
+  - type: table
+    name: By machine
+    groupBy:
+      property: machine
+      direction: ASC
+    order:
+      - formula.session_link
+      - updated
+      - model
+      - formula.writes_count
+      - formula.reads_count
+      - formula.skills_count
+    sort:
+      - property: updated
+        direction: DESC
+    columnSize:
+      formula.session_link: 340
